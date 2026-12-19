@@ -4,8 +4,8 @@
 > service and not a validated product. Results hold only for the setup, data and versions described
 > here: 80 questions, 150 news articles, one run. License: MIT (code and text); data: ODC-BY.
 
-📄 Report: [results/report.html](results/report.html)
-🔎 Explorer: [results/explorer.html](results/explorer.html): vector space and knowledge graphs with
+📄 Report: [web page](https://minkuanishere.github.io/ontology-rag-lab/results/report.html) ([results/report.html](results/report.html))
+🔎 Explorer: [web page](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html) ([results/explorer.html](results/explorer.html)): vector space and knowledge graphs with
 each question's retrieval highlighted, a trace browser for every question × condition, and the
 timeline of design decisions.
 

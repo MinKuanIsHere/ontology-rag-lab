@@ -14,14 +14,18 @@ from pathlib import Path
 
 RES = Path(__file__).resolve().parent.parent / "results"
 HOST = re.compile(r"(?<=host )[a-z0-9.-]+\.[a-z]{2,}|(?<=://)[a-z0-9.-]+\.[a-z]{2,}", re.I)  # "host X:443", "https://X/"
+IP = re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}\b")  # "Connect call failed ('<ip>', 443)" also reveals the endpoint
+TEAM = re.compile(r"(?<=for team: )[0-9a-f-]{36}", re.I)  # the provider-side account ID in rate-limit errors
 
 
 def redact(row: dict) -> int:
     err = row.get("error")
     if not isinstance(err, str):
         return 0
-    row["error"], n = HOST.subn("<provider-host>", err)
-    return n
+    err, a = HOST.subn("<provider-host>", err)
+    err, b = IP.subn("<provider-ip>", err)
+    row["error"], c = TEAM.subn("<team-id>", err)
+    return a + b + c
 
 
 def main() -> None:
