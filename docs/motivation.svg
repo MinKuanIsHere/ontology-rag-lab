@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1200" font-family="system-ui, 'Noto Sans TC', sans-serif">
+<rect width="1500" height="1200" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<text x="750.0" y="32" font-size="20" fill="#191919" font-weight="600" text-anchor="middle" xml:space="preserve">When the answer is spread across documents: what each pipeline has to connect</text>
+<text x="750.0" y="53" font-size="12" fill="#b04a12" font-weight="normal" text-anchor="middle" xml:space="preserve">Queries, outlets, dates and evidence are real (MultiHop-RAG [1]). What each pipeline retrieves below is drawn by hand to explain the mechanism; it is not an experimental result.</text>
+<text x="20" y="84" font-size="12" fill="#555" font-weight="700" text-anchor="start" xml:space="preserve">① ONE QUESTION, THREE ARTICLES</text>
+<rect x="300" y="66" width="900" height="46" rx="12" fill="#191919" stroke="#191919" stroke-width="1"/>
+<text x="750" y="85" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" xml:space="preserve">“Who is the individual in the crypto industry facing a criminal trial on fraud and conspiracy charges,</text>
+<text x="750" y="102" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle" xml:space="preserve">as reported by both The Verge and TechCrunch, and accused of committing fraud for personal gain?”</text>
+<rect x="30" y="120" width="465" height="140" rx="8" fill="#fff" stroke="#d9480f" stroke-width="2"/>
+<rect x="30" y="120" width="465" height="26" rx="8" fill="#d9480f" stroke="#d9480f" stroke-width="1"/>
+<rect x="30" y="136" width="465" height="10" rx="0" fill="#d9480f" stroke="#d9480f" stroke-width="1"/>
+<text x="42" y="138" font-size="12" fill="#fff" font-weight="700" text-anchor="start" xml:space="preserve">The Verge  ·  2023-09-28  ·  technology</text>
+<text x="483" y="138" font-size="11" fill="#fff" font-weight="normal" text-anchor="end" xml:space="preserve">doc V</text>
+<text x="42" y="166" font-size="12" fill="#191919" font-weight="600" text-anchor="start" xml:space="preserve">The FTX trial is bigger than Sam Bankman-Fried</text>
+<text x="42" y="190" font-size="11.5" fill="#333" font-weight="normal" text-anchor="start" font-style="italic" xml:space="preserve">“Before his fall, Bankman-Fried made himself out to be</text>
+<text x="42" y="207" font-size="11.5" fill="#333" font-weight="normal" text-anchor="start" font-style="italic" xml:space="preserve">the Good Boy of crypto — the trustworthy face …”</text>
+<text x="42" y="246" font-size="11.5" fill="#d9480f" font-weight="700" text-anchor="start" xml:space="preserve">supplies: who he is</text>
+<line x1="262" y1="260" x2="750" y2="288" stroke="#d9480f" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="515" y="120" width="465" height="140" rx="8" fill="#fff" stroke="#a61e4d" stroke-width="2"/>
+<rect x="515" y="120" width="465" height="26" rx="8" fill="#a61e4d" stroke="#a61e4d" stroke-width="1"/>
+<rect x="515" y="136" width="465" height="10" rx="0" fill="#a61e4d" stroke="#a61e4d" stroke-width="1"/>
+<text x="527" y="138" font-size="12" fill="#fff" font-weight="700" text-anchor="start" xml:space="preserve">TechCrunch  ·  2023-10-01  ·  technology</text>
+<text x="968" y="138" font-size="11" fill="#fff" font-weight="normal" text-anchor="end" xml:space="preserve">doc T1</text>
+<text x="527" y="166" font-size="12" fill="#191919" font-weight="600" text-anchor="start" xml:space="preserve">SBF’s trial starts soon, but how did he — and FTX — get here</text>
+<text x="527" y="190" font-size="11.5" fill="#333" font-weight="normal" text-anchor="start" font-style="italic" xml:space="preserve">“The highly anticipated criminal trial for Sam Bankman-</text>
+<text x="527" y="207" font-size="11.5" fill="#333" font-weight="normal" text-anchor="start" font-style="italic" xml:space="preserve">Fried, former CEO of bankrupt crypto exchange FTX …”</text>
+<text x="527" y="246" font-size="11.5" fill="#a61e4d" font-weight="700" text-anchor="start" xml:space="preserve">supplies: the criminal trial</text>
+<line x1="747" y1="260" x2="750" y2="288" stroke="#a61e4d" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="1000" y="120" width="465" height="140" rx="8" fill="#fff" stroke="#5c940d" stroke-width="2"/>
+<rect x="1000" y="120" width="465" height="26" rx="8" fill="#5c940d" stroke="#5c940d" stroke-width="1"/>
+<rect x="1000" y="136" width="465" height="10" rx="0" fill="#5c940d" stroke="#5c940d" stroke-width="1"/>
+<text x="1012" y="138" font-size="12" fill="#fff" font-weight="700" text-anchor="start" xml:space="preserve">TechCrunch  ·  2023-10-07  ·  technology</text>
+<text x="1453" y="138" font-size="11" fill="#fff" font-weight="normal" text-anchor="end" xml:space="preserve">doc T2</text>
+<text x="1012" y="166" font-size="12" fill="#191919" font-weight="600" text-anchor="start" xml:space="preserve">Sam Altman backs teens’ startup, Google unveils the Pixel 8 …</text>
+<text x="1012" y="190" font-size="11.5" fill="#333" font-weight="normal" text-anchor="start" font-style="italic" xml:space="preserve">“The prosecution painted Bankman-Fried as someone who</text>
+<text x="1012" y="207" font-size="11.5" fill="#333" font-weight="normal" text-anchor="start" font-style="italic" xml:space="preserve">knowingly committed fraud to achieve great wealth …”</text>
+<text x="1012" y="246" font-size="11.5" fill="#5c940d" font-weight="700" text-anchor="start" xml:space="preserve">supplies: fraud for personal gain</text>
+<line x1="1232" y1="260" x2="750" y2="288" stroke="#5c940d" stroke-width="1.3" marker-end="url(#a)"/>
+<rect x="400" y="290" width="700" height="32" rx="16" fill="#e9f7ef" stroke="#2b8a3e" stroke-width="1"/>
+<text x="750" y="311" font-size="12" fill="#2b8a3e" font-weight="700" text-anchor="middle" xml:space="preserve">Answer: Sam Bankman-Fried  —  needs all three articles, and to see they describe one person</text>
+<text x="20" y="356" font-size="12" fill="#555" font-weight="700" text-anchor="start" xml:space="preserve">② HOW EACH PIPELINE CONNECTS DOCUMENTS</text>
+<text x="470" y="356" font-size="11" fill="#888" font-weight="700" text-anchor="start" xml:space="preserve">WHAT LINKS THE THREE ARTICLES</text>
+<text x="760" y="356" font-size="11" fill="#888" font-weight="700" text-anchor="start" xml:space="preserve">CAN HELP WHEN</text>
+<text x="1120" y="356" font-size="11" fill="#888" font-weight="700" text-anchor="start" xml:space="preserve">CAN FAIL WHEN</text>
+<rect x="10" y="366" width="1480" height="118" rx="10" fill="#fff" stroke="#e3e3e3" stroke-width="1"/>
+<rect x="20" y="376" width="130" height="98" rx="8" fill="#257de0" stroke="#257de0" stroke-width="1"/>
+<text x="85" y="412" font-size="16" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">A / A+</text>
+<text x="85" y="434" font-size="11.5" fill="#fff" font-weight="600" text-anchor="middle" xml:space="preserve">Vector RAG</text>
+<text x="85" y="448" font-size="11.5" fill="#fff" font-weight="600" text-anchor="middle" xml:space="preserve">(+ rerank)</text>
+<rect x="10" y="494" width="1480" height="118" rx="10" fill="#fff" stroke="#e3e3e3" stroke-width="1"/>
+<rect x="20" y="504" width="130" height="98" rx="8" fill="#7a4fd6" stroke="#7a4fd6" stroke-width="1"/>
+<text x="85" y="540" font-size="20" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">B</text>
+<text x="85" y="562" font-size="11.5" fill="#fff" font-weight="600" text-anchor="middle" xml:space="preserve">GraphRAG</text>
+<rect x="10" y="622" width="1480" height="118" rx="10" fill="#fff" stroke="#e3e3e3" stroke-width="1"/>
+<rect x="20" y="632" width="130" height="98" rx="8" fill="#1f9d55" stroke="#1f9d55" stroke-width="1"/>
+<text x="85" y="668" font-size="20" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">C</text>
+<text x="85" y="690" font-size="11.5" fill="#fff" font-weight="600" text-anchor="middle" xml:space="preserve">Ontology KG</text>
+<text x="85" y="704" font-size="11.5" fill="#fff" font-weight="600" text-anchor="middle" xml:space="preserve">+ chunk</text>
+<rect x="10" y="750" width="1480" height="118" rx="10" fill="#fff" stroke="#e3e3e3" stroke-width="1"/>
+<rect x="20" y="760" width="130" height="98" rx="8" fill="#0b7285" stroke="#0b7285" stroke-width="1"/>
+<text x="85" y="796" font-size="16" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">C + meta</text>
+<text x="85" y="818" font-size="11.5" fill="#fff" font-weight="600" text-anchor="middle" xml:space="preserve">Ontology KG</text>
+<text x="85" y="832" font-size="11.5" fill="#fff" font-weight="600" text-anchor="middle" xml:space="preserve">+ metadata</text>
+<text x="170" y="388" font-size="11.5" fill="#444" font-weight="normal" text-anchor="start" xml:space="preserve">nothing: each chunk (with its article header) is matched on its own</text>
+<rect x="170" y="402" width="32" height="20" rx="4" fill="#fff" stroke="#d9480f" stroke-width="1.2"/>
+<text x="186.0" y="416" font-size="10" fill="#d9480f" font-weight="700" text-anchor="middle" xml:space="preserve">V</text>
+<rect x="206" y="402" width="32" height="20" rx="4" fill="#fff" stroke="#d9480f" stroke-width="1.2"/>
+<text x="222.0" y="416" font-size="10" fill="#d9480f" font-weight="700" text-anchor="middle" xml:space="preserve">·</text>
+<rect x="242" y="402" width="32" height="20" rx="4" fill="#fff" stroke="#d9480f" stroke-width="1.2"/>
+<text x="258.0" y="416" font-size="10" fill="#d9480f" font-weight="700" text-anchor="middle" xml:space="preserve">·</text>
+<rect x="278" y="402" width="32" height="20" rx="4" fill="#fff" stroke="#d9480f" stroke-width="1.2"/>
+<text x="294.0" y="416" font-size="10" fill="#d9480f" font-weight="700" text-anchor="middle" xml:space="preserve">·</text>
+<rect x="320" y="402" width="32" height="20" rx="4" fill="#fff" stroke="#a61e4d" stroke-width="1.2"/>
+<text x="336.0" y="416" font-size="10" fill="#a61e4d" font-weight="700" text-anchor="middle" xml:space="preserve">T1</text>
+<rect x="356" y="402" width="32" height="20" rx="4" fill="#fff" stroke="#a61e4d" stroke-width="1.2"/>
+<text x="372.0" y="416" font-size="10" fill="#a61e4d" font-weight="700" text-anchor="middle" xml:space="preserve">·</text>
+<rect x="392" y="402" width="32" height="20" rx="4" fill="#fff" stroke="#a61e4d" stroke-width="1.2"/>
+<text x="408.0" y="416" font-size="10" fill="#a61e4d" font-weight="700" text-anchor="middle" xml:space="preserve">·</text>
+<rect x="428" y="402" width="32" height="20" rx="4" fill="#fff" stroke="#a61e4d" stroke-width="1.2"/>
+<text x="444.0" y="416" font-size="10" fill="#a61e4d" font-weight="700" text-anchor="middle" xml:space="preserve">·</text>
+<rect x="470" y="402" width="32" height="20" rx="4" fill="#5c940d" stroke="#5c940d" stroke-width="2"/>
+<text x="486.0" y="416" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">T2</text>
+<rect x="506" y="402" width="32" height="20" rx="4" fill="#5c940d" stroke="#5c940d" stroke-width="2"/>
+<text x="522.0" y="416" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">·</text>
+<rect x="542" y="402" width="32" height="20" rx="4" fill="#5c940d" stroke="#5c940d" stroke-width="2"/>
+<text x="558.0" y="416" font-size="10" fill="#fff" font-weight="700" text-anchor="middle" xml:space="preserve">·</text>
+<rect x="578" y="402" width="32" height="20" rx="4" fill="#fff" stroke="#5c940d" stroke-width="1.2"/>
+<text x="594.0" y="416" font-size="10" fill="#5c940d" font-weight="700" text-anchor="middle" xml:space="preserve">·</text>
+<text x="170" y="442" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">top-3 by similarity (bold) can all come from one article (T2):</text>
+<text x="170" y="459" font-size="11.5" fill="#c92a2a" font-weight="normal" text-anchor="start" xml:space="preserve">“fraud” and “crypto” repeat there, The Verge piece is never retrieved</text>
+<text x="760" y="406" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">the wording of the question matches</text>
+<text x="760" y="423" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">one passage closely; A+&#x27;s reranker reads</text>
+<text x="760" y="440" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">question and passage together</text>
+<text x="1120" y="406" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">top-k fills with passages from the same</text>
+<text x="1120" y="423" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">article; the 2nd and 3rd document never</text>
+<text x="1120" y="440" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">enter the context</text>
+<text x="170" y="516" font-size="11.5" fill="#444" font-weight="normal" text-anchor="start" xml:space="preserve">one entity node shared by all articles (same name → merged); outlets may become entities</text>
+<circle cx="380" cy="560" r="38" fill="#efe8fb" stroke="#7a4fd6" stroke-width="1.5"/>
+<text x="380" y="552.0" font-size="9" fill="#191919" font-weight="normal" text-anchor="middle" xml:space="preserve">SAM</text>
+<text x="380" y="564.0" font-size="9" fill="#191919" font-weight="normal" text-anchor="middle" xml:space="preserve">BANKMAN-</text>
+<text x="380" y="576.0" font-size="9" fill="#191919" font-weight="normal" text-anchor="middle" xml:space="preserve">FRIED</text>
+<rect x="180" y="582" width="40" height="20" rx="4" fill="#fff" stroke="#d9480f" stroke-width="1.2"/>
+<text x="200.0" y="596" font-size="10" fill="#d9480f" font-weight="700" text-anchor="middle" xml:space="preserve">V</text>
+<line x1="220" y1="590" x2="343" y2="572" stroke="#d9480f" stroke-width="1.3" stroke-dasharray="3 2"/>
+<rect x="240" y="582" width="40" height="20" rx="4" fill="#fff" stroke="#a61e4d" stroke-width="1.2"/>
+<text x="260.0" y="596" font-size="10" fill="#a61e4d" font-weight="700" text-anchor="middle" xml:space="preserve">T1</text>
+<line x1="280" y1="590" x2="343" y2="572" stroke="#a61e4d" stroke-width="1.3" stroke-dasharray="3 2"/>
+<rect x="300" y="582" width="40" height="20" rx="4" fill="#fff" stroke="#5c940d" stroke-width="1.2"/>
+<text x="320.0" y="596" font-size="10" fill="#5c940d" font-weight="700" text-anchor="middle" xml:space="preserve">T2</text>
+<line x1="340" y1="590" x2="343" y2="572" stroke="#5c940d" stroke-width="1.3" stroke-dasharray="3 2"/>
+<circle cx="490" cy="552" r="18" fill="#fff" stroke="#aaa" stroke-width="1.5" stroke-dasharray="3 2"/>
+<text x="490" y="556.0" font-size="9" fill="#191919" font-weight="normal" text-anchor="middle" xml:space="preserve">SBF</text>
+<text x="490" y="588" font-size="10" fill="#888" font-weight="normal" text-anchor="middle" xml:space="preserve">alias not merged</text>
+<rect x="560" y="532" width="160" height="50" rx="5" fill="#faf7fe" stroke="#7a4fd6" stroke-width="1"/>
+<text x="570" y="550" font-size="11" fill="#7a4fd6" font-weight="600" text-anchor="start" xml:space="preserve">community report</text>
+<text x="570" y="568" font-size="10.5" fill="#555" font-weight="normal" text-anchor="start" font-style="italic" xml:space="preserve">“FTX collapse …”</text>
+<text x="760" y="534" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">a shared entity pulls passages from</text>
+<text x="760" y="551" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">every article that mentions it</text>
+<text x="1120" y="534" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">names differ across outlets (SBF vs</text>
+<text x="1120" y="551" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">Sam Bankman-Fried) and are not merged;</text>
+<text x="1120" y="568" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">reports use the context budget</text>
+<text x="170" y="644" font-size="11.5" fill="#444" font-weight="normal" text-anchor="start" xml:space="preserve">typed entities from the ontology, with chunk nodes pointing back to text</text>
+<circle cx="300" cy="692" r="36" fill="#e5f5ec" stroke="#1f9d55" stroke-width="1.5"/>
+<text x="300" y="684.0" font-size="9" fill="#191919" font-weight="normal" text-anchor="middle" xml:space="preserve">Person</text>
+<text x="300" y="696.0" font-size="9" fill="#191919" font-weight="normal" text-anchor="middle" xml:space="preserve">Bankman-</text>
+<text x="300" y="708.0" font-size="9" fill="#191919" font-weight="normal" text-anchor="middle" xml:space="preserve">Fried</text>
+<circle cx="450" cy="678" r="22" fill="#e5f5ec" stroke="#1f9d55" stroke-width="1.5"/>
+<text x="450" y="676.0" font-size="8.5" fill="#191919" font-weight="normal" text-anchor="middle" xml:space="preserve">Event</text>
+<text x="450" y="688.0" font-size="8.5" fill="#191919" font-weight="normal" text-anchor="middle" xml:space="preserve">trial</text>
+<circle cx="450" cy="720" r="18" fill="#e5f5ec" stroke="#1f9d55" stroke-width="1.5"/>
+<text x="450" y="718.0" font-size="8" fill="#191919" font-weight="normal" text-anchor="middle" xml:space="preserve">Org</text>
+<text x="450" y="730.0" font-size="8" fill="#191919" font-weight="normal" text-anchor="middle" xml:space="preserve">FTX</text>
+<line x1="336" y1="684" x2="426" y2="679" stroke="#1f9d55" stroke-width="1.3" marker-end="url(#a)"/>
+<line x1="334" y1="704" x2="430" y2="718" stroke="#1f9d55" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="345" y="676" font-size="9.5" fill="#1f9d55" font-weight="600" text-anchor="start" xml:space="preserve">defendantIn</text>
+<text x="342" y="726" font-size="9.5" fill="#1f9d55" font-weight="600" text-anchor="start" xml:space="preserve">ceoOf</text>
+<polygon points="560,678 580,694 560,710 540,694" fill="#fff" stroke="#d9480f" stroke-width="1.6"/>
+<text x="560" y="698" font-size="9.5" fill="#d9480f" font-weight="700" text-anchor="middle" xml:space="preserve">V</text>
+<polygon points="612,678 632,694 612,710 592,694" fill="#fff" stroke="#a61e4d" stroke-width="1.6"/>
+<text x="612" y="698" font-size="9.5" fill="#a61e4d" font-weight="700" text-anchor="middle" xml:space="preserve">T1</text>
+<polygon points="664,678 684,694 664,710 644,694" fill="#fff" stroke="#5c940d" stroke-width="1.6"/>
+<text x="664" y="698" font-size="9.5" fill="#5c940d" font-weight="700" text-anchor="middle" xml:space="preserve">T2</text>
+<line x1="540" y1="694" x2="338" y2="694" stroke="#888" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<text x="760" y="662" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">typed relations (defendant in, CEO of) link</text>
+<text x="760" y="679" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">facts from different articles into one</text>
+<text x="760" y="696" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">path, and chunk nodes carry the source text</text>
+<text x="1120" y="662" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">the ontology lacks the right types, or the</text>
+<text x="1120" y="679" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">subgraph is so large that its text does</text>
+<text x="1120" y="696" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">not fit the context budget</text>
+<text x="170" y="772" font-size="11.5" fill="#444" font-weight="normal" text-anchor="start" xml:space="preserve">C plus metadata stored as typed nodes, built from the data fields (not extracted)</text>
+<rect x="170" y="782" width="170" height="22" rx="4" fill="#e3fafc" stroke="#0b7285" stroke-width="1"/>
+<text x="180" y="797" font-size="10.5" fill="#0b7285" font-weight="700" text-anchor="start" xml:space="preserve">Article V</text>
+<text x="330" y="797" font-size="10" fill="#555" font-weight="normal" text-anchor="end" xml:space="preserve">2023-09-28</text>
+<rect x="170" y="808" width="170" height="22" rx="4" fill="#e3fafc" stroke="#0b7285" stroke-width="1"/>
+<text x="180" y="823" font-size="10.5" fill="#0b7285" font-weight="700" text-anchor="start" xml:space="preserve">Article T1</text>
+<text x="330" y="823" font-size="10" fill="#555" font-weight="normal" text-anchor="end" xml:space="preserve">2023-10-01</text>
+<rect x="170" y="834" width="170" height="22" rx="4" fill="#e3fafc" stroke="#0b7285" stroke-width="1"/>
+<text x="180" y="849" font-size="10.5" fill="#0b7285" font-weight="700" text-anchor="start" xml:space="preserve">Article T2</text>
+<text x="330" y="849" font-size="10" fill="#555" font-weight="normal" text-anchor="end" xml:space="preserve">2023-10-07</text>
+<rect x="560" y="786" width="100" height="22" rx="11" fill="#fff" stroke="#0b7285" stroke-width="1"/>
+<text x="610" y="801" font-size="10.5" fill="#0b7285" font-weight="600" text-anchor="middle" xml:space="preserve">The Verge</text>
+<rect x="560" y="828" width="100" height="22" rx="11" fill="#fff" stroke="#0b7285" stroke-width="1"/>
+<text x="610" y="843" font-size="10.5" fill="#0b7285" font-weight="600" text-anchor="middle" xml:space="preserve">TechCrunch</text>
+<line x1="340" y1="793" x2="558" y2="797" stroke="#0b7285" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#a)"/>
+<line x1="340" y1="819" x2="558" y2="836" stroke="#0b7285" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#a)"/>
+<line x1="340" y1="845" x2="558" y2="841" stroke="#0b7285" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#a)"/>
+<text x="450" y="862" font-size="10" fill="#0b7285" font-weight="normal" text-anchor="middle" xml:space="preserve">publishedBy / publishedOn / inCategory</text>
+<text x="760" y="790" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">the question names outlets or dates; a typed</text>
+<text x="760" y="807" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">path (Article → TechCrunch, Article → date)</text>
+<text x="760" y="824" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">beats the same facts written as header text</text>
+<text x="1120" y="790" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">metadata nodes add edges that crowd the</text>
+<text x="1120" y="807" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">subgraph; a question with no outlet or</text>
+<text x="1120" y="824" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">date gains nothing from them</text>
+<text x="20" y="890" font-size="12" fill="#555" font-weight="700" text-anchor="start" xml:space="preserve">③ ORDER IN TIME LIVES IN METADATA</text>
+<rect x="10" y="900" width="1480" height="250" rx="10" fill="#fafafa" stroke="#e3e3e3" stroke-width="1"/>
+<text x="30" y="928" font-size="12" fill="#191919" font-weight="normal" text-anchor="start" font-style="italic" xml:space="preserve">“Was the news about Taylor Swift’s relationship with Travis Kelce inconsistent with the later report from</text>
+<text x="30" y="946" font-size="12" fill="#191919" font-weight="normal" text-anchor="start" font-style="italic" xml:space="preserve">The Independent - Life and Style on December 6, 2023?”   Answer: no</text>
+<line x1="60" y1="1030" x2="860" y2="1030" stroke="#555" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="80" y="1050" font-size="11" fill="#666" font-weight="normal" text-anchor="start" xml:space="preserve">Oct 2023</text>
+<text x="340" y="1050" font-size="11" fill="#666" font-weight="normal" text-anchor="start" xml:space="preserve">Nov 2023</text>
+<text x="600" y="1050" font-size="11" fill="#666" font-weight="normal" text-anchor="start" xml:space="preserve">Dec 2023</text>
+<circle cx="170" cy="1030" r="7" fill="#fff" stroke="#0b7285" stroke-width="2"/>
+<text x="170" y="968" font-size="11.5" fill="#191919" font-weight="700" text-anchor="middle" xml:space="preserve">CBSSports.com · 2023-10-12</text>
+<text x="170" y="984" font-size="10.5" fill="#555" font-weight="normal" text-anchor="middle" xml:space="preserve">sports  “Swift-Kelce timeline …”</text>
+<circle cx="530" cy="1030" r="7" fill="#fff" stroke="#0b7285" stroke-width="2"/>
+<text x="530" y="1068" font-size="11.5" fill="#191919" font-weight="700" text-anchor="middle" xml:space="preserve">The Independent · 2023-11-25</text>
+<text x="530" y="1084" font-size="10.5" fill="#555" font-weight="normal" text-anchor="middle" xml:space="preserve">entertainment  “Kelce invited the singer …”</text>
+<circle cx="640" cy="1030" r="7" fill="#0b7285" stroke="#0b7285" stroke-width="2"/>
+<text x="640" y="968" font-size="11.5" fill="#0b7285" font-weight="700" text-anchor="middle" xml:space="preserve">The Independent · 2023-12-06</text>
+<text x="640" y="984" font-size="10.5" fill="#555" font-weight="normal" text-anchor="middle" xml:space="preserve">entertainment  “nothing to hide …” (the later report)</text>
+<rect x="900" y="964" width="570" height="170" rx="8" fill="#fff" stroke="#0b7285" stroke-width="1"/>
+<text x="916" y="988" font-size="13" fill="#0b7285" font-weight="700" text-anchor="start" xml:space="preserve">Every pipeline gets the metadata</text>
+<text x="916" y="1012" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">• “Later” and “The Independent” are answered by the article’s date</text>
+<text x="916" y="1029" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">   and outlet: document metadata, often absent from the body text.</text>
+<text x="916" y="1046" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">• So every chunk, in every pipeline, starts with the same header:</text>
+<text x="916" y="1063" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">   [The Independent | 2023-12-06 | entertainment | title]</text>
+<text x="916" y="1080" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">• C + meta adds one thing: the same metadata also stored as</text>
+<text x="916" y="1097" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve">   typed graph nodes, to test structure against plain text.</text>
+<text x="916" y="1114" font-size="11.5" fill="#191919" font-weight="normal" text-anchor="start" xml:space="preserve"></text>
+<text x="20" y="1182" font-size="11" fill="#666" font-weight="normal" text-anchor="start" xml:space="preserve">[1] Y. Tang, Y. Yang. MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries. COLM 2024 (dataset: ODC-BY). doc V / T1 / T2 = the three evidence articles above.</text>
+</svg>

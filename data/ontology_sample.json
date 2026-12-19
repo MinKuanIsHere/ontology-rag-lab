@@ -1,0 +1,21 @@
+{
+  "doc_ids": [
+    "d008",
+    "d031",
+    "d036",
+    "d061",
+    "d084",
+    "d103",
+    "d104",
+    "d119",
+    "d125",
+    "d133"
+  ],
+  "quota": {
+    "entertainment": 2,
+    "technology": 3,
+    "sports": 3,
+    "science": 1,
+    "business": 1
+  }
+}

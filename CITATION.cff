@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this experiment, please cite it as below."
+title: "Cross-document RAG: do knowledge graphs and ontologies help when the evidence is spread over several articles?"
+type: software
+authors:
+  - alias: "MinKuanIsHere"
+repository-code: "https://github.com/MinKuanIsHere/ontology-rag-lab"
+license: MIT
+date-released: "2026-12-19"
+keywords:
+  - retrieval-augmented generation
+  - GraphRAG
+  - ontology
+  - knowledge graph
+  - MultiHop-RAG
+  - ablation-study
+abstract: >-
+  Personal experiment: seven retrieval pipelines compared on 80 MultiHop-RAG questions over 150
+  news articles with the same metadata, generator, prompt and context budget. Vector retrieval
+  answered 0.78 of questions with or without reranking; GraphRAG local search 0.53; an
+  ontology-guided knowledge graph 0.66, no different from the same graph without an ontology.

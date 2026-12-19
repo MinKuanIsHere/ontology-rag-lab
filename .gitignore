@@ -1,0 +1,16 @@
+# secrets: the env file, its editor swap/backup copies and any variant (env.sample is kept)
+.env
+.env.*
+*.swp
+*.swo
+*~
+# python / caches
+__pycache__/
+*.pyc
+.venv/
+cache/
+# generated working data (Qdrant storage, graphs, GraphRAG output, retrieval records)
+work/
+# raw gateway traces (over 100 MB; published as .gz by scripts/pack_traces.py)
+results/traces.jsonl
+results/traces_aborted_attempt.jsonl

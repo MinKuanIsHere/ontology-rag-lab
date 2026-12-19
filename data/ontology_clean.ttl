@@ -1,0 +1,7321 @@
+@prefix : <http://example.org/ontology-clean#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+:AbsorbentDisk a owl:Class .
+
+:AbsorbentGel a owl:Class .
+
+:AbsorbentMaterial a owl:Class .
+
+:Absorber a owl:Class .
+
+:AcademicField a owl:Class .
+
+:Academy a owl:Class .
+
+:Accommodation a owl:Class .
+
+:AccountBalance a owl:Class .
+
+:AccountHolder a owl:Class .
+
+:AccountRecord a owl:Class .
+
+:Action a owl:Class .
+
+:ActiveNoiseCancellation a owl:Class .
+
+:Activity a owl:Class .
+
+:ActivityLevel a owl:Class .
+
+:Actor a owl:Class .
+
+:AdmissionRule a owl:Class .
+
+:AdsorbentMaterial a owl:Class .
+
+:Advertisement a owl:Class .
+
+:AdvertisingPurchaseCategory a owl:Class .
+
+:AdvertisingSystem a owl:Class .
+
+:Advice a owl:Class .
+
+:AffiliateDisclosure a owl:Class .
+
+:AgriculturalCrop a owl:Class .
+
+:AgriculturalFacility a owl:Class .
+
+:AgriculturalLandUse a owl:Class .
+
+:AgriculturalPractice a owl:Class .
+
+:AgriculturalWaterSupply a owl:Class .
+
+:Airline a owl:Class .
+
+:AirlineCreditCard a owl:Class .
+
+:AirplaneSeat a owl:Class .
+
+:AirplaneTrayTable a owl:Class .
+
+:Airport a owl:Class .
+
+:AirportLounge a owl:Class .
+
+:AlcoholicBeverage a owl:Class .
+
+:Alien a owl:Class .
+
+:AllNightDanceParty a owl:Class .
+
+:Allegation a owl:Class .
+
+:Altercation a owl:Class .
+
+:AmericanFootball a owl:Class .
+
+:AmericanFootballGame a owl:Class .
+
+:AmericanFootballLeague a owl:Class .
+
+:AmericanFootballPlayer a owl:Class .
+
+:AmericanFootballQuarterback a owl:Class .
+
+:AmericanFootballTeam a owl:Class .
+
+:Animal a owl:Class .
+
+:AnkleInjury a owl:Class .
+
+:Announcement a owl:Class .
+
+:AnnouncementStatus a owl:Class .
+
+:AnnualFee a owl:Class .
+
+:AnomalousZone a owl:Class .
+
+:Apartment a owl:Class .
+
+:AridEnvironment a owl:Class .
+
+:AridRegion a owl:Class .
+
+:Arrest a owl:Class .
+
+:ArthouseFilm a owl:Class .
+
+:Article a owl:Class .
+
+:AssetTransferRequest a owl:Class .
+
+:AssistantReferee a owl:Class .
+
+:Assumption a owl:Class .
+
+:Athlete a owl:Class .
+
+:AtmosphericMoisture a owl:Class .
+
+:AtmosphericWaterHarvestingMaterial a owl:Class .
+
+:AtmosphericWaterHarvestingProcess a owl:Class .
+
+:AtmosphericWaterVapor a owl:Class .
+
+:AttemptedAction a owl:Class .
+
+:AttendanceCount a owl:Class .
+
+:AttendanceFigure a owl:Class .
+
+:Attendee a owl:Class .
+
+:Audience a owl:Class .
+
+:AudioCaptureFeature a owl:Class .
+
+:AudioComponent a owl:Class .
+
+:AudioDevice a owl:Class .
+
+:AudioHeadset a owl:Class .
+
+:AudioOutput a owl:Class .
+
+:AudiovisualWork a owl:Class .
+
+:Author a owl:Class .
+
+:Award a owl:Class .
+
+:AwardCandidate a owl:Class .
+
+:AwardCategory a owl:Class .
+
+:AwardDeal a owl:Class .
+
+:AwayTeam a owl:Class .
+
+:BackEnd a owl:Class .
+
+:Backpack a owl:Class .
+
+:BackstopFund a owl:Class .
+
+:BackstopLiquidityProvider a owl:Class .
+
+:BackupQuarterback a owl:Class .
+
+:Baggage a owl:Class .
+
+:BaggageFee a owl:Class .
+
+:BaggageIncident a owl:Class .
+
+:BaggageIncidentEvent a owl:Class .
+
+:BaggageInsurance a owl:Class .
+
+:BalanceSheet a owl:Class .
+
+:Ball a owl:Class .
+
+:Bank a owl:Class .
+
+:Bankruptcy a owl:Class .
+
+:Basement a owl:Class .
+
+:BatteryCapacity a owl:Class .
+
+:Bed a owl:Class .
+
+:BenefitLevel a owl:Class .
+
+:BenefitUsageThreshold a owl:Class .
+
+:Bet a owl:Class .
+
+:BetEnd a owl:Class .
+
+:BetStakeSize a owl:Class .
+
+:BettingActivity a owl:Class .
+
+:BettingFavorite a owl:Class .
+
+:BettingLine a owl:Class .
+
+:BettingLongshot a owl:Class .
+
+:BettingMarket a owl:Class .
+
+:BettingOdds a owl:Class .
+
+:BettingRecommendation a owl:Class .
+
+:Bettor a owl:Class .
+
+:Beverage a owl:Class .
+
+:Biographer a owl:Class .
+
+:BiometricAuthenticationFeature a owl:Class .
+
+:BiometricSensor a owl:Class .
+
+:BirthdayCelebration a owl:Class .
+
+:BlueLink a owl:Class .
+
+:BluetoothTracker a owl:Class .
+
+:BoardingGroup a owl:Class .
+
+:Boat a owl:Class .
+
+:Body a owl:Class .
+
+:BodyHorrorFilm a owl:Class .
+
+:BodyModificationPractice a owl:Class .
+
+:BodyPart a owl:Class .
+
+:BonusBet a owl:Class .
+
+:BonusPointsBenefit a owl:Class .
+
+:BonusSpendingCategory a owl:Class .
+
+:Book a owl:Class .
+
+:Booking a owl:Class .
+
+:Bookmaker a owl:Class .
+
+:Box a owl:Class .
+
+:BoxOfficePerformance a owl:Class .
+
+:Brand a owl:Class .
+
+:BreachOfContractLawsuit a owl:Class .
+
+:BrowsingHistory a owl:Class .
+
+:Buckle a owl:Class .
+
+:Building a owl:Class .
+
+:BuiltInFan a owl:Class .
+
+:BusinessCreditCard a owl:Class .
+
+:BusinessFigure a owl:Class .
+
+:BusinessOperation a owl:Class .
+
+:BusinessOwner a owl:Class .
+
+:BuyingGuide a owl:Class .
+
+:CabinClass a owl:Class .
+
+:CableServiceCategory a owl:Class .
+
+:CalendarDay a owl:Class .
+
+:CalendarMonth a owl:Class .
+
+:CameraModule a owl:Class .
+
+:Camp a owl:Class .
+
+:CarCrash a owl:Class .
+
+:CarMount a owl:Class .
+
+:CarRentalBooking a owl:Class .
+
+:CarRentalInsurance a owl:Class .
+
+:CardApplicationCriterion a owl:Class .
+
+:CardBenefit a owl:Class .
+
+:CardDetails a owl:Class .
+
+:CardEligibility a owl:Class .
+
+:CardFee a owl:Class .
+
+:CardIssuer a owl:Class .
+
+:CardOffer a owl:Class .
+
+:Career a owl:Class .
+
+:Caretaker a owl:Class .
+
+:CaseUnderReview a owl:Class .
+
+:CatalystRole a owl:Class .
+
+:Celebration a owl:Class .
+
+:CelestialBody a owl:Class .
+
+:Cenobite a owl:Class .
+
+:Certification a owl:Class .
+
+:ChampionSlot a owl:Class .
+
+:CharacterGroup a owl:Class .
+
+:ChargingCable a owl:Class .
+
+:ChargingCapability a owl:Class .
+
+:ChargingCase a owl:Class .
+
+:ChargingFeature a owl:Class .
+
+:ChargingMode a owl:Class .
+
+:ChargingPort a owl:Class .
+
+:ChargingShelf a owl:Class .
+
+:ChargingSpecification a owl:Class .
+
+:ChargingSpeedSpecification a owl:Class .
+
+:ChargingStandard a owl:Class .
+
+:ChargingSurface a owl:Class .
+
+:ChargingTechnology a owl:Class .
+
+:ChargingTimeSpecification a owl:Class .
+
+:ChargingTree a owl:Class .
+
+:ChatRoom a owl:Class .
+
+:CheckedBag a owl:Class .
+
+:CheckedBaggageBenefit a owl:Class .
+
+:Chemical a owl:Class .
+
+:ChemicalProperty a owl:Class .
+
+:ChemicalSubstance a owl:Class .
+
+:ChiefExecutiveOfficer a owl:Class .
+
+:ChiefTechnologyOfficer a owl:Class .
+
+:Child a owl:Class .
+
+:Choreographer a owl:Class .
+
+:Church a owl:Class .
+
+:Cinematographer a owl:Class .
+
+:Cinematography a owl:Class .
+
+:City a owl:Class .
+
+:CitySquare a owl:Class .
+
+:Claim a owl:Class .
+
+:ClaimedTimeConstraint a owl:Class .
+
+:Clasp a owl:Class .
+
+:CleanWaterResource a owl:Class .
+
+:Clearance a owl:Class .
+
+:ClimateChange a owl:Class .
+
+:ClimateImpact a owl:Class .
+
+:ClosedCircuitFootage a owl:Class .
+
+:ClosingStretchOfPlay a owl:Class .
+
+:ClothingItem a owl:Class .
+
+:CoChampSlot a owl:Class .
+
+:CoFounder a owl:Class .
+
+:Coach a owl:Class .
+
+:CoachTenure a owl:Class .
+
+:ColdSurface a owl:Class .
+
+:Collateral a owl:Class .
+
+:CollegeStudent a owl:Class .
+
+:CollisionDamageWaiver a owl:Class .
+
+:ColorPalette a owl:Class .
+
+:ComebackPlayerOfTheYearAward a owl:Class .
+
+:ComedyFilm a owl:Class .
+
+:ComicBook a owl:Class .
+
+:CommitmentStatement a owl:Class .
+
+:Community a owl:Class .
+
+:Company a owl:Class .
+
+:CompensationPackage a owl:Class .
+
+:Competition a owl:Class .
+
+:CompetitionStage a owl:Class .
+
+:CompetitiveOpportunity a owl:Class .
+
+:CompetitiveSignificance a owl:Class .
+
+:Composer a owl:Class .
+
+:ComputerDock a owl:Class .
+
+:ComputerHardware a owl:Class .
+
+:ComputerPeripheral a owl:Class .
+
+:ComputerPort a owl:Class .
+
+:ComputerProcessor a owl:Class .
+
+:CondensationProcess a owl:Class .
+
+:CondensedWater a owl:Class .
+
+:ConnectivityPort a owl:Class .
+
+:Connector a owl:Class .
+
+:ConnectorType a owl:Class .
+
+:Consequence a owl:Class .
+
+:Consort a owl:Class .
+
+:Consumer a owl:Class .
+
+:ConsumerElectronicsBrand a owl:Class .
+
+:ConsumerProduct a owl:Class .
+
+:ContainedSettingFilm a owl:Class .
+
+:Container a owl:Class .
+
+:Contaminant a owl:Class .
+
+:ContentTopic a owl:Class .
+
+:Contest a owl:Class .
+
+:ContestFormat a owl:Class .
+
+:ContestResult a owl:Class .
+
+:ContestScore a owl:Class .
+
+:ContinentalFootballChampionship a owl:Class .
+
+:ControlCustomizationFeature a owl:Class .
+
+:Conversation a owl:Class .
+
+:CoolingFunction a owl:Class .
+
+:CooperationAgreement a owl:Class .
+
+:CopyrightStatus a owl:Class .
+
+:CornerKick a owl:Class .
+
+:CorporateAsset a owl:Class .
+
+:CorporateExecutive a owl:Class .
+
+:CorporateMemo a owl:Class .
+
+:Cosmonaut a owl:Class .
+
+:CostumeDesign a owl:Class .
+
+:CostumeElement a owl:Class .
+
+:Couch a owl:Class .
+
+:Country a owl:Class .
+
+:Countryside a owl:Class .
+
+:Court a owl:Class .
+
+:CourtObjection a owl:Class .
+
+:CourtTestimony a owl:Class .
+
+:Creature a owl:Class .
+
+:CreatureDesign a owl:Class .
+
+:CreatureFeatureFilm a owl:Class .
+
+:CreditCard a owl:Class .
+
+:CreditScore a owl:Class .
+
+:Crew a owl:Class .
+
+:CricketBowler a owl:Class .
+
+:CricketDelivery a owl:Class .
+
+:CricketFielder a owl:Class .
+
+:CricketPlayer a owl:Class .
+
+:CriminalCharge a owl:Class .
+
+:Crop a owl:Class .
+
+:Cross a owl:Class .
+
+:CrossPass a owl:Class .
+
+:CryptoNetwork a owl:Class .
+
+:CryptocurrencyExchange a owl:Class .
+
+:CryptocurrencyToken a owl:Class .
+
+:Cult a owl:Class .
+
+:Currency a owl:Class .
+
+:Customer a owl:Class .
+
+:CuttingProcedure a owl:Class .
+
+:DailyFantasySportsCompany a owl:Class .
+
+:DailyFantasySportsContest a owl:Class .
+
+:DailyFantasySportsLineup a owl:Class .
+
+:DamageInsurance a owl:Class .
+
+:DanceParty a owl:Class .
+
+:DancePerformance a owl:Class .
+
+:Dancer a owl:Class .
+
+:Dare a owl:Class .
+
+:DashboardPad a owl:Class .
+
+:DataCollectionPractice a owl:Class .
+
+:DataHandlingPractice a owl:Class .
+
+:Database a owl:Class .
+
+:DatabaseColumn a owl:Class .
+
+:DatabaseTable a owl:Class .
+
+:Date a owl:Class .
+
+:Day a owl:Class .
+
+:Daytime a owl:Class .
+
+:Deadline a owl:Class .
+
+:DealAssessment a owl:Class .
+
+:Death a owl:Class .
+
+:DeathEvent a owl:Class .
+
+:DebutFilm a owl:Class .
+
+:Decision a owl:Class .
+
+:DecliningTrend a owl:Class .
+
+:DefaultSetting a owl:Class .
+
+:DefenseSpecialTeamsUnit a owl:Class .
+
+:DefensiveLapse a owl:Class .
+
+:DefensivePlayerOfTheYearAward a owl:Class .
+
+:DefensiveRanking a owl:Class .
+
+:DefensiveStrategy a owl:Class .
+
+:DelayEvent a owl:Class .
+
+:Desert a owl:Class .
+
+:DeskMat a owl:Class .
+
+:DeskSurface a owl:Class .
+
+:DesktopComputer a owl:Class .
+
+:Detective a owl:Class .
+
+:Device a owl:Class .
+
+:DeviceBezel a owl:Class .
+
+:DeviceCompatibility a owl:Class .
+
+:DeviceComponent a owl:Class .
+
+:DeviceControlFeature a owl:Class .
+
+:DeviceFormFactor a owl:Class .
+
+:DeviceOrientation a owl:Class .
+
+:DeviceSide a owl:Class .
+
+:DeviceSpecification a owl:Class .
+
+:DeviceStand a owl:Class .
+
+:DeviceStandBase a owl:Class .
+
+:Dew a owl:Class .
+
+:DialogueLine a owl:Class .
+
+:DiceRollBet a owl:Class .
+
+:DigitalBookingChannel a owl:Class .
+
+:DigitalService a owl:Class .
+
+:Director a owl:Class .
+
+:DisciplinaryAction a owl:Class .
+
+:DisclaimerNotice a owl:Class .
+
+:DiscountRate a owl:Class .
+
+:DisplayInterfaceStandard a owl:Class .
+
+:DisplayOutputCapacity a owl:Class .
+
+:DisplayPortStandard a owl:Class .
+
+:DisplaySpecification a owl:Class .
+
+:DisplayTechnology a owl:Class .
+
+:DisplayedMetric a owl:Class .
+
+:DistributorError a owl:Class .
+
+:Document a owl:Class .
+
+:DocumentaryFilm a owl:Class .
+
+:Dog a owl:Class .
+
+:DomesticServant a owl:Class .
+
+:DramaFilm a owl:Class .
+
+:DramaTelevisionSeries a owl:Class .
+
+:DramatisedEvent a owl:Class .
+
+:DrawResult a owl:Class .
+
+:Dream a owl:Class .
+
+:DrinkingWaterSupply a owl:Class .
+
+:DrinksBreak a owl:Class .
+
+:Drinkware a owl:Class .
+
+:Drought a owl:Class .
+
+:DryPlace a owl:Class .
+
+:DryingProcedure a owl:Class .
+
+:Duke a owl:Class .
+
+:DurabilityCharacteristic a owl:Class .
+
+:EaseOfUse a owl:Class .
+
+:EccentricStyle a owl:Class .
+
+:Editor a owl:Class .
+
+:EditorialPick a owl:Class .
+
+:EditorialRecommendation a owl:Class .
+
+:Educator a owl:Class .
+
+:ElastomerMaterial a owl:Class .
+
+:ElectricalOutlet a owl:Class .
+
+:EligibilityCriteria a owl:Class .
+
+:EligiblePurchaseCategory a owl:Class .
+
+:EmailAddress a owl:Class .
+
+:EmailNewsletter a owl:Class .
+
+:EmailSubscription a owl:Class .
+
+:Emotion a owl:Class .
+
+:EmotionalState a owl:Class .
+
+:EncryptedChatMessage a owl:Class .
+
+:EnergySource a owl:Class .
+
+:EngagedPerson a owl:Class .
+
+:Engagement a owl:Class .
+
+:EnrollmentRequirement a owl:Class .
+
+:EnvironmentalCondition a owl:Class .
+
+:EnvironmentalPhenomenon a owl:Class .
+
+:EqualiserGoal a owl:Class .
+
+:EquityOwnership a owl:Class .
+
+:ErrorMessage a owl:Class .
+
+:EthicalThoughtExperiment a owl:Class .
+
+:Event a owl:Class .
+
+:EvidenceExhibit a owl:Class .
+
+:EvolutionaryActivist a owl:Class .
+
+:ExchangeInfrastructure a owl:Class .
+
+:ExecutiveRole a owl:Class .
+
+:Expense a owl:Class .
+
+:Experience a owl:Class .
+
+:ExperimentalProcedure a owl:Class .
+
+:Explanation a owl:Class .
+
+:ExposureMedium a owl:Class .
+
+:FabricMaterial a owl:Class .
+
+:FabricatedObject a owl:Class .
+
+:Facility a owl:Class .
+
+:FadeShot a owl:Class .
+
+:FairnessConcern a owl:Class .
+
+:FakeNumber a owl:Class .
+
+:Family a owl:Class .
+
+:FamilyUnit a owl:Class .
+
+:Fan a owl:Class .
+
+:FantasyLineup a owl:Class .
+
+:FantasyPlayer a owl:Class .
+
+:FantasyRosterSlot a owl:Class .
+
+:FantasySportsCompany a owl:Class .
+
+:FantasySportsContest a owl:Class .
+
+:FantasySportsContestEntry a owl:Class .
+
+:FantasySportsEntry a owl:Class .
+
+:FantasySportsLeague a owl:Class .
+
+:FantasySportsLineup a owl:Class .
+
+:FantasySportsPlatform a owl:Class .
+
+:FantasySportsPlayer a owl:Class .
+
+:FantasySportsSalary a owl:Class .
+
+:FantasySportsScoringCategory a owl:Class .
+
+:FantasySportsService a owl:Class .
+
+:FantasySportsTeam a owl:Class .
+
+:FantasySportsTournament a owl:Class .
+
+:FashionModel a owl:Class .
+
+:FastChargingFeature a owl:Class .
+
+:Father a owl:Class .
+
+:Fauna a owl:Class .
+
+:FavoriteCandidate a owl:Class .
+
+:Fee a owl:Class .
+
+:FeeBillingPeriod a owl:Class .
+
+:FeeSavings a owl:Class .
+
+:FemalePerson a owl:Class .
+
+:Feud a owl:Class .
+
+:Fiancee a owl:Class .
+
+:FictionalSetting a owl:Class .
+
+:FieldCondition a owl:Class .
+
+:FieldGoal a owl:Class .
+
+:FightSequence a owl:Class .
+
+:Film a owl:Class .
+
+:FilmAct a owl:Class .
+
+:FilmAward a owl:Class .
+
+:FilmCharacter a owl:Class .
+
+:FilmCriticism a owl:Class .
+
+:FilmDistributionStatus a owl:Class .
+
+:FilmDistributor a owl:Class .
+
+:FilmEditor a owl:Class .
+
+:FilmEnding a owl:Class .
+
+:FilmFestival a owl:Class .
+
+:FilmFinale a owl:Class .
+
+:FilmGenre a owl:Class .
+
+:FilmLibrary a owl:Class .
+
+:FilmPlotElement a owl:Class .
+
+:FilmPremise a owl:Class .
+
+:FilmProducer a owl:Class .
+
+:FilmProductionCompany a owl:Class .
+
+:FilmProductionElement a owl:Class .
+
+:FilmRatingSystem a owl:Class .
+
+:FilmRecommendationList a owl:Class .
+
+:FilmReview a owl:Class .
+
+:FilmRole a owl:Class .
+
+:FilmSeries a owl:Class .
+
+:FilmStudio a owl:Class .
+
+:FilmTechnicalAspect a owl:Class .
+
+:FinancialActivity a owl:Class .
+
+:FinancialExchange a owl:Class .
+
+:FinancialLoss a owl:Class .
+
+:FinancialProduct a owl:Class .
+
+:FinancialRevenue a owl:Class .
+
+:FishMonster a owl:Class .
+
+:FitTestFeature a owl:Class .
+
+:FlexRosterSlot a owl:Class .
+
+:Flight a owl:Class .
+
+:FlightBooking a owl:Class .
+
+:FlightCredit a owl:Class .
+
+:FlightReservation a owl:Class .
+
+:Flora a owl:Class .
+
+:FollowUpQuestion a owl:Class .
+
+:Food a owl:Class .
+
+:FoodProduction a owl:Class .
+
+:FootballAction a owl:Class .
+
+:FootballAward a owl:Class .
+
+:FootballBall a owl:Class .
+
+:FootballCoach a owl:Class .
+
+:FootballCompetition a owl:Class .
+
+:FootballDelivery a owl:Class .
+
+:FootballFederation a owl:Class .
+
+:FootballFormation a owl:Class .
+
+:FootballGame a owl:Class .
+
+:FootballGoal a owl:Class .
+
+:FootballGoverningBody a owl:Class .
+
+:FootballKit a owl:Class .
+
+:FootballManager a owl:Class .
+
+:FootballMatch a owl:Class .
+
+:FootballMatchEvent a owl:Class .
+
+:FootballPitch a owl:Class .
+
+:FootballPitchZone a owl:Class .
+
+:FootballPlayer a owl:Class .
+
+:FootballPosition a owl:Class .
+
+:FootballShot a owl:Class .
+
+:FootballSubstitution a owl:Class .
+
+:FootballTeam a owl:Class .
+
+:FootballTie a owl:Class .
+
+:FootballTournament a owl:Class .
+
+:ForeignTransactionFee a owl:Class .
+
+:FoulPlayAccusation a owl:Class .
+
+:FoundFootageFilm a owl:Class .
+
+:FranchiseQuarterback a owl:Class .
+
+:FreeKick a owl:Class .
+
+:FreeKickEvent a owl:Class .
+
+:FreeTrialPeriod a owl:Class .
+
+:FrequentFlyerProgram a owl:Class .
+
+:FreshwaterSupply a owl:Class .
+
+:FrontEnd a owl:Class .
+
+:Function a owl:Class .
+
+:Funds a owl:Class .
+
+:FuneralService a owl:Class .
+
+:Furniture a owl:Class .
+
+:FuturesTrade a owl:Class .
+
+:Gadget a owl:Class .
+
+:GamblingStrategy a owl:Class .
+
+:Game a owl:Class .
+
+:GameDay a owl:Class .
+
+:GamePerformance a owl:Class .
+
+:GameSchedule a owl:Class .
+
+:GameStatistic a owl:Class .
+
+:GeographicArea a owl:Class .
+
+:GeographicLocation a owl:Class .
+
+:GeographicRegion a owl:Class .
+
+:GialloFilm a owl:Class .
+
+:Girl a owl:Class .
+
+:Goal a owl:Class .
+
+:GoalDecision a owl:Class .
+
+:GoalEvent a owl:Class .
+
+:GoalPost a owl:Class .
+
+:GoalScoringOpportunity a owl:Class .
+
+:GoalkeepingAction a owl:Class .
+
+:GovernmentAgency a owl:Class .
+
+:GovernmentEmployee a owl:Class .
+
+:Grandstand a owl:Class .
+
+:Grass a owl:Class .
+
+:Greenhouse a owl:Class .
+
+:Group a owl:Class .
+
+:GroupOfPeople a owl:Class .
+
+:GuestPassenger a owl:Class .
+
+:GuiltyPlea a owl:Class .
+
+:Gymnasium a owl:Class .
+
+:Hamstring a owl:Class .
+
+:HamstringInjury a owl:Class .
+
+:HardwareFeature a owl:Class .
+
+:HardwarePort a owl:Class .
+
+:Hashtag a owl:Class .
+
+:HauntedMansion a owl:Class .
+
+:HazardousWaste a owl:Class .
+
+:HdmiPort a owl:Class .
+
+:HdmiStandard a owl:Class .
+
+:HeadCoach a owl:Class .
+
+:Headphone a owl:Class .
+
+:HeadphoneJack a owl:Class .
+
+:HealthAndFitnessFeature a owl:Class .
+
+:HighSchoolStudent a owl:Class .
+
+:Historian a owl:Class .
+
+:HistoricalEvent a owl:Class .
+
+:HistoricalPeriod a owl:Class .
+
+:HomeKit a owl:Class .
+
+:HorrorFilm a owl:Class .
+
+:HospitalFacility a owl:Class .
+
+:HotWeatherCondition a owl:Class .
+
+:Hotel a owl:Class .
+
+:HotelRoom a owl:Class .
+
+:HouseholdItem a owl:Class .
+
+:HowToGuide a owl:Class .
+
+:HumanAbility a owl:Class .
+
+:HumanBody a owl:Class .
+
+:HumanBodySubstance a owl:Class .
+
+:HumanFluid a owl:Class .
+
+:HumanOrgan a owl:Class .
+
+:Humanity a owl:Class .
+
+:HumidityLevel a owl:Class .
+
+:HydrogelTube a owl:Class .
+
+:HygroscopicProperty a owl:Class .
+
+:IdealPosition a owl:Class .
+
+:ImaginedWorld a owl:Class .
+
+:InFlightFoodPurchase a owl:Class .
+
+:InFlightPurchaseDiscount a owl:Class .
+
+:IncreasingTrend a owl:Class .
+
+:Information a owl:Class .
+
+:InformationContent a owl:Class .
+
+:InformationNeed a owl:Class .
+
+:Ingredient a owl:Class .
+
+:Injury a owl:Class .
+
+:Inquest a owl:Class .
+
+:InsuranceClaim a owl:Class .
+
+:InsuranceCompany a owl:Class .
+
+:InsuranceCoverage a owl:Class .
+
+:InsuranceFund a owl:Class .
+
+:Interception a owl:Class .
+
+:InternationalFootballCompetition a owl:Class .
+
+:InternationalFootballMatch a owl:Class .
+
+:InternetServiceCategory a owl:Class .
+
+:InterpersonalConflict a owl:Class .
+
+:IntroductoryFeeOffer a owl:Class .
+
+:Investor a owl:Class .
+
+:IrrigationApplication a owl:Class .
+
+:IrrigationInput a owl:Class .
+
+:Jeweller a owl:Class .
+
+:Jewellery a owl:Class .
+
+:JewelleryShop a owl:Class .
+
+:Journal a owl:Class .
+
+:Journalist a owl:Class .
+
+:Judge a owl:Class .
+
+:Jury a owl:Class .
+
+:KeySet a owl:Class .
+
+:Keyboard a owl:Class .
+
+:KeywordMatchingSystem a owl:Class .
+
+:KickOffEvent a owl:Class .
+
+:Kicker a owl:Class .
+
+:KickoffCountdown a owl:Class .
+
+:KickoffTime a owl:Class .
+
+:KitColor a owl:Class .
+
+:KnockoutTie a owl:Class .
+
+:LandscapeOrientation a owl:Class .
+
+:Language a owl:Class .
+
+:LaptopComputer a owl:Class .
+
+:LaptopStand a owl:Class .
+
+:Lawyer a owl:Class .
+
+:LeafyGreenVegetable a owl:Class .
+
+:LedIndicator a owl:Class .
+
+:LegalProceeding a owl:Class .
+
+:LegalRemedy a owl:Class .
+
+:LegalTrial a owl:Class .
+
+:Lender a owl:Class .
+
+:Licence a owl:Class .
+
+:Lighthouse a owl:Class .
+
+:LineOfCredit a owl:Class .
+
+:LineOfPlayers a owl:Class .
+
+:Lineup a owl:Class .
+
+:LiquidWater a owl:Class .
+
+:LiquidationProcess a owl:Class .
+
+:LiquidationSystem a owl:Class .
+
+:Liquidator a owl:Class .
+
+:LiveCoverageArticle a owl:Class .
+
+:LiveInformation a owl:Class .
+
+:LiveStreamBroadcast a owl:Class .
+
+:LiveSurgeryPerformance a owl:Class .
+
+:LiveUpdateFeed a owl:Class .
+
+:LivingBeing a owl:Class .
+
+:LivingCreature a owl:Class .
+
+:Location a owl:Class .
+
+:LocationData a owl:Class .
+
+:LongshotBet a owl:Class .
+
+:LongshotCandidate a owl:Class .
+
+:LoungeAccessBenefit a owl:Class .
+
+:LowestTrackedPrice a owl:Class .
+
+:LoyaltyMemberNumber a owl:Class .
+
+:Lsd a owl:Class .
+
+:Luggage a owl:Class .
+
+:MachineLearningModel a owl:Class .
+
+:Magazine a owl:Class .
+
+:MagneticTab a owl:Class .
+
+:Manager a owl:Class .
+
+:MarketCompetitor a owl:Class .
+
+:MarketDominance a owl:Class .
+
+:MarketMaker a owl:Class .
+
+:MarketingClaim a owl:Class .
+
+:MarriageProposal a owl:Class .
+
+:MartialArtsFilm a owl:Class .
+
+:MassMeasurement a owl:Class .
+
+:Match a owl:Class .
+
+:MatchAction a owl:Class .
+
+:MatchAdministrationAction a owl:Class .
+
+:MatchArea a owl:Class .
+
+:MatchCancellation a owl:Class .
+
+:MatchCommentary a owl:Class .
+
+:MatchCountdown a owl:Class .
+
+:MatchDate a owl:Class .
+
+:MatchDecision a owl:Class .
+
+:MatchDelay a owl:Class .
+
+:MatchEquipment a owl:Class .
+
+:MatchEvent a owl:Class .
+
+:MatchGoal a owl:Class .
+
+:MatchGoalEvent a owl:Class .
+
+:MatchHalf a owl:Class .
+
+:MatchIncident a owl:Class .
+
+:MatchInterruption a owl:Class .
+
+:MatchLeg a owl:Class .
+
+:MatchLineup a owl:Class .
+
+:MatchLocation a owl:Class .
+
+:MatchMinute a owl:Class .
+
+:MatchMinuteEvent a owl:Class .
+
+:MatchOfficial a owl:Class .
+
+:MatchPeriod a owl:Class .
+
+:MatchPhase a owl:Class .
+
+:MatchPostponement a owl:Class .
+
+:MatchRecord a owl:Class .
+
+:MatchReport a owl:Class .
+
+:MatchReschedulingDecision a owl:Class .
+
+:MatchResult a owl:Class .
+
+:MatchSchedule a owl:Class .
+
+:MatchScheduleChange a owl:Class .
+
+:MatchScheduleStatus a owl:Class .
+
+:MatchScheduleTime a owl:Class .
+
+:MatchScore a owl:Class .
+
+:MatchScoreline a owl:Class .
+
+:MatchSignal a owl:Class .
+
+:MatchStage a owl:Class .
+
+:MatchStatus a owl:Class .
+
+:MatchTechnologyReview a owl:Class .
+
+:MatchTime a owl:Class .
+
+:MatchViability a owl:Class .
+
+:Matchup a owl:Class .
+
+:MatchupBasedSleeper a owl:Class .
+
+:Material a owl:Class .
+
+:MaterialPerformanceMetric a owl:Class .
+
+:MaterialProperty a owl:Class .
+
+:MaterialsScientist a owl:Class .
+
+:MeaningMatchingSystem a owl:Class .
+
+:Measurement a owl:Class .
+
+:MeasurementFrequency a owl:Class .
+
+:MeasurementProcedure a owl:Class .
+
+:MeasurementUnit a owl:Class .
+
+:MechanicalEngineer a owl:Class .
+
+:MedicalCondition a owl:Class .
+
+:MedicalDisorder a owl:Class .
+
+:MedicalStaff a owl:Class .
+
+:MedicalTreatment a owl:Class .
+
+:Meeting a owl:Class .
+
+:MemoryRecall a owl:Class .
+
+:MentalState a owl:Class .
+
+:MeshComponent a owl:Class .
+
+:MeshStructure a owl:Class .
+
+:Message a owl:Class .
+
+:MessageDeletionSetting a owl:Class .
+
+:MeteorologicalPhenomenon a owl:Class .
+
+:Microchip a owl:Class .
+
+:Microphone a owl:Class .
+
+:MilitaryBase a owl:Class .
+
+:MissingCustomerFunds a owl:Class .
+
+:MissingPersonEvent a owl:Class .
+
+:Mission a owl:Class .
+
+:MobileApplication a owl:Class .
+
+:Moisture a owl:Class .
+
+:MoistureReleaseEvent a owl:Class .
+
+:Molecule a owl:Class .
+
+:Monarch a owl:Class .
+
+:MonetaryAmount a owl:Class .
+
+:MonetaryExtraction a owl:Class .
+
+:MonetisationPractice a owl:Class .
+
+:Monitor a owl:Class .
+
+:Monster a owl:Class .
+
+:MonsterFilm a owl:Class .
+
+:Month a owl:Class .
+
+:MortalPlaneOfExistence a owl:Class .
+
+:MostValuablePlayerAward a owl:Class .
+
+:Mother a owl:Class .
+
+:Motivation a owl:Class .
+
+:Motor a owl:Class .
+
+:MotorVehicleCrash a owl:Class .
+
+:MountingComponent a owl:Class .
+
+:Mourner a owl:Class .
+
+:Mousepad a owl:Class .
+
+:MovableMechanicalPart a owl:Class .
+
+:MovableRoof a owl:Class .
+
+:MovieWatchingActivity a owl:Class .
+
+:MultiMonitorUser a owl:Class .
+
+:MultiplierRange a owl:Class .
+
+:MuscleInjury a owl:Class .
+
+:MusicBand a owl:Class .
+
+:MusicSoundtrack a owl:Class .
+
+:MusicVideo a owl:Class .
+
+:MutatedCreature a owl:Class .
+
+:Narrative a owl:Class .
+
+:Nation a owl:Class .
+
+:NationalFootballTeam a owl:Class .
+
+:NationalTeam a owl:Class .
+
+:NationalTheaterCompany a owl:Class .
+
+:Nationality a owl:Class .
+
+:NaturalFeature a owl:Class .
+
+:NaturalLocation a owl:Class .
+
+:NaturalPhenomenon a owl:Class .
+
+:NatureType a owl:Class .
+
+:NewsArticle a owl:Class .
+
+:NewsOutlet a owl:Class .
+
+:Newsletter a owl:Class .
+
+:Night a owl:Class .
+
+:NightAir a owl:Class .
+
+:Nightmare a owl:Class .
+
+:Nightstand a owl:Class .
+
+:NorwegianMan a owl:Class .
+
+:NotificationEvent a owl:Class .
+
+:Novel a owl:Class .
+
+:Novella a owl:Class .
+
+:Object a owl:Class .
+
+:Objection a owl:Class .
+
+:Odds a owl:Class .
+
+:OffensiveAward a owl:Class .
+
+:OffensiveStrategy a owl:Class .
+
+:OffensiveUnit a owl:Class .
+
+:Office a owl:Class .
+
+:OfficialAttendanceRecord a owl:Class .
+
+:OfficialProtest a owl:Class .
+
+:OfficialStatement a owl:Class .
+
+:OffsideDecision a owl:Class .
+
+:OffsideFlag a owl:Class .
+
+:OnlineHarmPractice a owl:Class .
+
+:OpenPlanOffice a owl:Class .
+
+:OperatingSystem a owl:Class .
+
+:OpponentTeam a owl:Class .
+
+:Organ a owl:Class .
+
+:OrganicSearchResult a owl:Class .
+
+:Organism a owl:Class .
+
+:Organization a owl:Class .
+
+:OutOfPrintStatus a owl:Class .
+
+:Outcome a owl:Class .
+
+:OutdoorSport a owl:Class .
+
+:OverTheCounterTrade a owl:Class .
+
+:PainSensation a owl:Class .
+
+:Paparazzo a owl:Class .
+
+:Parent a owl:Class .
+
+:Party a owl:Class .
+
+:PassDefense a owl:Class .
+
+:PassingStatistic a owl:Class .
+
+:PassthroughCharging a owl:Class .
+
+:Patron a owl:Class .
+
+:PaymentCard a owl:Class .
+
+:Payout a owl:Class .
+
+:Performance a owl:Class .
+
+:PerformanceArtPractice a owl:Class .
+
+:PerformanceArtist a owl:Class .
+
+:PerformanceBonus a owl:Class .
+
+:PerformanceCharacteristic a owl:Class .
+
+:PerformanceComparison a owl:Class .
+
+:Performer a owl:Class .
+
+:PeriodOfGrief a owl:Class .
+
+:Person a owl:Class .
+
+:PersonalInformation a owl:Class .
+
+:PersonalItem a owl:Class .
+
+:PersonalRelationship a owl:Class .
+
+:Personalisation a owl:Class .
+
+:PersonalityTrait a owl:Class .
+
+:Phenomenon a owl:Class .
+
+:PhoneCase a owl:Class .
+
+:PhoneServiceCategory a owl:Class .
+
+:Photograph a owl:Class .
+
+:Photographer a owl:Class .
+
+:PhysicalEffect a owl:Class .
+
+:PhysicalEntity a owl:Class .
+
+:PhysicalFormFactor a owl:Class .
+
+:PhysicalObject a owl:Class .
+
+:PhysicalProcess a owl:Class .
+
+:PhysicalReadinessState a owl:Class .
+
+:PitchArea a owl:Class .
+
+:PitchCondition a owl:Class .
+
+:PitchZone a owl:Class .
+
+:Place a owl:Class .
+
+:PlaceOfWorship a owl:Class .
+
+:Planet a owl:Class .
+
+:Plant a owl:Class .
+
+:PlantRoot a owl:Class .
+
+:Player a owl:Class .
+
+:PlayerPerformance a owl:Class .
+
+:PlayerPosition a owl:Class .
+
+:PlayerSafetyConcern a owl:Class .
+
+:PlayerSquad a owl:Class .
+
+:PlayerStatisticalLine a owl:Class .
+
+:PlayerValue a owl:Class .
+
+:PlayingActivity a owl:Class .
+
+:PlayingField a owl:Class .
+
+:PlayingPitch a owl:Class .
+
+:PlayingPosition a owl:Class .
+
+:PlayingSurface a owl:Class .
+
+:PlayoffMatchup a owl:Class .
+
+:PlotElement a owl:Class .
+
+:Plug a owl:Class .
+
+:PointsScored a owl:Class .
+
+:Pollutant a owl:Class .
+
+:PollutionIncident a owl:Class .
+
+:Polymer a owl:Class .
+
+:PolymerMaterial a owl:Class .
+
+:Pompom a owl:Class .
+
+:PopulationGroup a owl:Class .
+
+:PortSpecification a owl:Class .
+
+:PortabilityFeature a owl:Class .
+
+:PortableMonitor a owl:Class .
+
+:PortraitOrientation a owl:Class .
+
+:Position a owl:Class .
+
+:PowerAdapter a owl:Class .
+
+:PowerBank a owl:Class .
+
+:PowerButton a owl:Class .
+
+:PowerCharger a owl:Class .
+
+:PowerOutputSpecification a owl:Class .
+
+:PowerSource a owl:Class .
+
+:PrePurchasedMeal a owl:Class .
+
+:Precipitation a owl:Class .
+
+:Prediction a owl:Class .
+
+:PressConference a owl:Class .
+
+:Price a owl:Class .
+
+:PricePoint a owl:Class .
+
+:PriceTrackingRecord a owl:Class .
+
+:PrimeMinister a owl:Class .
+
+:Prince a owl:Class .
+
+:Princess a owl:Class .
+
+:PriorityBoardingBenefit a owl:Class .
+
+:PrivacyAdvocate a owl:Class .
+
+:PrivacyConcern a owl:Class .
+
+:PrivacyNotice a owl:Class .
+
+:Privilege a owl:Class .
+
+:Process a owl:Class .
+
+:Product a owl:Class .
+
+:ProductAccessory a owl:Class .
+
+:ProductAttribute a owl:Class .
+
+:ProductBundle a owl:Class .
+
+:ProductCategory a owl:Class .
+
+:ProductComponent a owl:Class .
+
+:ProductDeal a owl:Class .
+
+:ProductDesign a owl:Class .
+
+:ProductDesignAttribute a owl:Class .
+
+:ProductDesignCharacteristic a owl:Class .
+
+:ProductDiscount a owl:Class .
+
+:ProductFamily a owl:Class .
+
+:ProductFeature a owl:Class .
+
+:ProductGeneration a owl:Class .
+
+:ProductLaunchEvent a owl:Class .
+
+:ProductLifespan a owl:Class .
+
+:ProductLine a owl:Class .
+
+:ProductPackage a owl:Class .
+
+:ProductPrice a owl:Class .
+
+:ProductQuality a owl:Class .
+
+:ProductRating a owl:Class .
+
+:ProductRecommendation a owl:Class .
+
+:ProductReview a owl:Class .
+
+:ProductSpecification a owl:Class .
+
+:ProductTesting a owl:Class .
+
+:ProductVariant a owl:Class .
+
+:ProductVersion a owl:Class .
+
+:ProductionDesign a owl:Class .
+
+:ProfessionalAthlete a owl:Class .
+
+:ProfessionalCommitment a owl:Class .
+
+:ProfessionalFootballTeam a owl:Class .
+
+:ProgrammingLanguage a owl:Class .
+
+:PromoCode a owl:Class .
+
+:Prosecutor a owl:Class .
+
+:Psychedelic a owl:Class .
+
+:Psychiatrist a owl:Class .
+
+:PsychoactiveDrug a owl:Class .
+
+:PsychoactiveSubstance a owl:Class .
+
+:PsychologicalHorrorFilm a owl:Class .
+
+:PublicCriticism a owl:Class .
+
+:PublicDomain a owl:Class .
+
+:PublicOfficial a owl:Class .
+
+:PublicServiceSentiment a owl:Class .
+
+:PublicStatement a owl:Class .
+
+:Publication a owl:Class .
+
+:PublicationYear a owl:Class .
+
+:PublishDate a owl:Class .
+
+:PurchaseApr a owl:Class .
+
+:PurchaseCategory a owl:Class .
+
+:PuzzleBox a owl:Class .
+
+:QualificationOpportunity a owl:Class .
+
+:QualificationProcess a owl:Class .
+
+:QualificationSlot a owl:Class .
+
+:QualificationSpot a owl:Class .
+
+:QualityAssessment a owl:Class .
+
+:QualityTest a owl:Class .
+
+:Queen a owl:Class .
+
+:QueryInput a owl:Class .
+
+:QuestionMeaning a owl:Class .
+
+:Quotation a owl:Class .
+
+:Rain a owl:Class .
+
+:RangeOfMovement a owl:Class .
+
+:RankingCriterion a owl:Class .
+
+:RapidlyChangingWorld a owl:Class .
+
+:RealLifeEvent a owl:Class .
+
+:RealWorldContent a owl:Class .
+
+:Realization a owl:Class .
+
+:Reason a owl:Class .
+
+:RecallCertainty a owl:Class .
+
+:RecalledEntity a owl:Class .
+
+:Receipt a owl:Class .
+
+:ReceivingYardsStatistic a owl:Class .
+
+:Recognition a owl:Class .
+
+:ReconciliationAttempt a owl:Class .
+
+:Referee a owl:Class .
+
+:Regulator a owl:Class .
+
+:ReleaseTerritory a owl:Class .
+
+:RelevanceAssessment a owl:Class .
+
+:ReligiousService a owl:Class .
+
+:Reminder a owl:Class .
+
+:RemoteWorker a owl:Class .
+
+:RentalAgreement a owl:Class .
+
+:RentalCarAgency a owl:Class .
+
+:RentalVehicle a owl:Class .
+
+:RequestEvent a owl:Class .
+
+:RescheduledDate a owl:Class .
+
+:ResearchClaim a owl:Class .
+
+:ResearchField a owl:Class .
+
+:ResearchFinding a owl:Class .
+
+:ResearchInstitute a owl:Class .
+
+:ResearchResult a owl:Class .
+
+:ResearchStation a owl:Class .
+
+:ResearchStudy a owl:Class .
+
+:ResearchTeam a owl:Class .
+
+:ResearchTestProcedure a owl:Class .
+
+:Researcher a owl:Class .
+
+:Residence a owl:Class .
+
+:ResidentialProperty a owl:Class .
+
+:ResortTown a owl:Class .
+
+:ResourceStress a owl:Class .
+
+:Restaurant a owl:Class .
+
+:ResultQuality a owl:Class .
+
+:RetailSaleEvent a owl:Class .
+
+:Retailer a owl:Class .
+
+:ReturnLegMatch a owl:Class .
+
+:Reward a owl:Class .
+
+:RewardMiles a owl:Class .
+
+:RewardPoints a owl:Class .
+
+:RewardRate a owl:Class .
+
+:RewardsProgram a owl:Class .
+
+:Ring a owl:Class .
+
+:River a owl:Class .
+
+:Role a owl:Class .
+
+:RomanticPair a owl:Class .
+
+:RomanticRelationship a owl:Class .
+
+:Roof a owl:Class .
+
+:RosterPosition a owl:Class .
+
+:RosterRestriction a owl:Class .
+
+:RosterSlot a owl:Class .
+
+:Rowboat a owl:Class .
+
+:RoyalResidence a owl:Class .
+
+:RoyalTitle a owl:Class .
+
+:Royalty a owl:Class .
+
+:Rumor a owl:Class .
+
+:RunningTime a owl:Class .
+
+:SadomasochisticMutilation a owl:Class .
+
+:SafetyAssessment a owl:Class .
+
+:SafetyFeature a owl:Class .
+
+:Salary a owl:Class .
+
+:SalaryBoost a owl:Class .
+
+:SalaryMultiplier a owl:Class .
+
+:SaltAdditive a owl:Class .
+
+:SaltContent a owl:Class .
+
+:SaltinessLevel a owl:Class .
+
+:Sangria a owl:Class .
+
+:Sanity a owl:Class .
+
+:ScareElement a owl:Class .
+
+:Schedule a owl:Class .
+
+:ScheduledEvent a owl:Class .
+
+:School a owl:Class .
+
+:SchoolGirl a owl:Class .
+
+:ScienceFictionFilm a owl:Class .
+
+:ScientificPublication a owl:Class .
+
+:Scientist a owl:Class .
+
+:ScoringChance a owl:Class .
+
+:ScoringMechanism a owl:Class .
+
+:ScoringMultiplier a owl:Class .
+
+:ScoringOpportunity a owl:Class .
+
+:ScoringPlay a owl:Class .
+
+:ScoringRule a owl:Class .
+
+:ScoringSystem a owl:Class .
+
+:ScreenProtector a owl:Class .
+
+:ScreenRefreshRate a owl:Class .
+
+:Screenwriter a owl:Class .
+
+:Sea a owl:Class .
+
+:SearchAlgorithm a owl:Class .
+
+:SearchBar a owl:Class .
+
+:SearchEngine a owl:Class .
+
+:SearchEngineCompany a owl:Class .
+
+:SearchEngineUser a owl:Class .
+
+:SearchEvent a owl:Class .
+
+:SearchIndex a owl:Class .
+
+:SearchLiaison a owl:Class .
+
+:SearchMethod a owl:Class .
+
+:SearchProcess a owl:Class .
+
+:SearchQualityRater a owl:Class .
+
+:SearchQuery a owl:Class .
+
+:SearchQuerySubstitution a owl:Class .
+
+:SearchQueryTerm a owl:Class .
+
+:SearchRequest a owl:Class .
+
+:SearchResult a owl:Class .
+
+:SearchResultComparison a owl:Class .
+
+:SearchResultRanking a owl:Class .
+
+:SearchResults a owl:Class .
+
+:SearchResultsList a owl:Class .
+
+:SearchService a owl:Class .
+
+:SearchSession a owl:Class .
+
+:SearchSystem a owl:Class .
+
+:Season a owl:Class .
+
+:SeasonEvaluation a owl:Class .
+
+:SeasonStanding a owl:Class .
+
+:SeasonWeek a owl:Class .
+
+:SeatingArea a owl:Class .
+
+:Secret a owl:Class .
+
+:SecretPrivilege a owl:Class .
+
+:Secretary a owl:Class .
+
+:Seed a owl:Class .
+
+:Segment a owl:Class .
+
+:SelfSurrender a owl:Class .
+
+:SemiCult a owl:Class .
+
+:SemifinalStage a owl:Class .
+
+:Sentencing a owl:Class .
+
+:Server a owl:Class .
+
+:SharedMediaLink a owl:Class .
+
+:ShippingPurchaseCategory a owl:Class .
+
+:Shock a owl:Class .
+
+:Shot a owl:Class .
+
+:ShotOnTarget a owl:Class .
+
+:ShotShape a owl:Class .
+
+:SignupForm a owl:Class .
+
+:SketchingActivity a owl:Class .
+
+:Skill a owl:Class .
+
+:SlasherFilm a owl:Class .
+
+:SleeperFantasyPlayer a owl:Class .
+
+:SmallAccessory a owl:Class .
+
+:SmallBusinessOwner a owl:Class .
+
+:SmartSpeaker a owl:Class .
+
+:Smartphone a owl:Class .
+
+:Smartwatch a owl:Class .
+
+:SoakingProcedure a owl:Class .
+
+:SocialMediaAccount a owl:Class .
+
+:SocialMediaAdministrator a owl:Class .
+
+:SocialMediaHandle a owl:Class .
+
+:SocialMediaPlatform a owl:Class .
+
+:SocialMediaPost a owl:Class .
+
+:Software a owl:Class .
+
+:SoftwareArtifact a owl:Class .
+
+:SoftwareDeveloper a owl:Class .
+
+:SoftwareFeature a owl:Class .
+
+:SoftwareFeatureToggle a owl:Class .
+
+:SoftwareService a owl:Class .
+
+:SoftwareSystem a owl:Class .
+
+:SoftwareUpdate a owl:Class .
+
+:Soil a owl:Class .
+
+:SoilAmendmentMixture a owl:Class .
+
+:SolarEnergy a owl:Class .
+
+:SolarHeatingEvent a owl:Class .
+
+:SolarPoweredMotor a owl:Class .
+
+:SolarRadiation a owl:Class .
+
+:Solution a owl:Class .
+
+:SourceCodeCommit a owl:Class .
+
+:SpaceMission a owl:Class .
+
+:SpecialGuest a owl:Class .
+
+:Spectator a owl:Class .
+
+:SpeculativeAssessment a owl:Class .
+
+:SpellingMistake a owl:Class .
+
+:SpendingCap a owl:Class .
+
+:SpokenQuestion a owl:Class .
+
+:SpokenStatement a owl:Class .
+
+:SponsoredLink a owl:Class .
+
+:Sport a owl:Class .
+
+:SportLeague a owl:Class .
+
+:SportingEvent a owl:Class .
+
+:SportsAward a owl:Class .
+
+:SportsBettingBoard a owl:Class .
+
+:SportsBettingMarket a owl:Class .
+
+:SportsBettingSite a owl:Class .
+
+:SportsBook a owl:Class .
+
+:SportsClub a owl:Class .
+
+:SportsCommentator a owl:Class .
+
+:SportsCompetition a owl:Class .
+
+:SportsCompetitionStage a owl:Class .
+
+:SportsConference a owl:Class .
+
+:SportsContest a owl:Class .
+
+:SportsEvent a owl:Class .
+
+:SportsFan a owl:Class .
+
+:SportsGame a owl:Class .
+
+:SportsGoverningBody a owl:Class .
+
+:SportsLeague a owl:Class .
+
+:SportsLeagueSeasonWeek a owl:Class .
+
+:SportsLineup a owl:Class .
+
+:SportsMatch a owl:Class .
+
+:SportsMatchEvent a owl:Class .
+
+:SportsPlay a owl:Class .
+
+:SportsPlayer a owl:Class .
+
+:SportsPlayoffRound a owl:Class .
+
+:SportsPosition a owl:Class .
+
+:SportsQualificationSpot a owl:Class .
+
+:SportsRecord a owl:Class .
+
+:SportsSchedule a owl:Class .
+
+:SportsSeason a owl:Class .
+
+:SportsSquad a owl:Class .
+
+:SportsStrategy a owl:Class .
+
+:SportsSupporter a owl:Class .
+
+:SportsSupporterGroup a owl:Class .
+
+:SportsTeam a owl:Class .
+
+:SportsTeamGroup a owl:Class .
+
+:SportsTeamPerformance a owl:Class .
+
+:SportsTeamRoster a owl:Class .
+
+:SportsTeamUnit a owl:Class .
+
+:SportsTie a owl:Class .
+
+:SportsTournament a owl:Class .
+
+:SportsVenue a owl:Class .
+
+:Spreadsheet a owl:Class .
+
+:Spy a owl:Class .
+
+:SquadAbsence a owl:Class .
+
+:Stadium a owl:Class .
+
+:StageOfPlay a owl:Class .
+
+:StagePlay a owl:Class .
+
+:Stands a owl:Class .
+
+:Star a owl:Class .
+
+:StartingLineup a owl:Class .
+
+:Statement a owl:Class .
+
+:StatementCredit a owl:Class .
+
+:StatementStatus a owl:Class .
+
+:StaticWebsite a owl:Class .
+
+:StatisticalCategory a owl:Class .
+
+:StatusUpdate a owl:Class .
+
+:StorageChamber a owl:Class .
+
+:StorageCompartment a owl:Class .
+
+:StorageSpace a owl:Class .
+
+:StorageUnit a owl:Class .
+
+:Story a owl:Class .
+
+:StorySeries a owl:Class .
+
+:StreamingChannel a owl:Class .
+
+:StreamingCompany a owl:Class .
+
+:StreamingPlatform a owl:Class .
+
+:Structure a owl:Class .
+
+:StudFantasyContributor a owl:Class .
+
+:Student a owl:Class .
+
+:Stylus a owl:Class .
+
+:Substance a owl:Class .
+
+:SubstitutionEvent a owl:Class .
+
+:SuctionCup a owl:Class .
+
+:SuctionCupMount a owl:Class .
+
+:SuperDraftLineup a owl:Class .
+
+:SuperFlexSlot a owl:Class .
+
+:SupernaturalBeing a owl:Class .
+
+:SupernaturalEntity a owl:Class .
+
+:SupernaturalHorrorFilm a owl:Class .
+
+:SupervisionActivity a owl:Class .
+
+:Supporter a owl:Class .
+
+:SupporterGroup a owl:Class .
+
+:Surface a owl:Class .
+
+:SurfaceCondition a owl:Class .
+
+:Surprise a owl:Class .
+
+:Survivor a owl:Class .
+
+:Suspect a owl:Class .
+
+:SwimmingCostume a owl:Class .
+
+:Synonym a owl:Class .
+
+:TabletComputer a owl:Class .
+
+:Tarp a owl:Class .
+
+:TaxesAndFees a owl:Class .
+
+:TeamBench a owl:Class .
+
+:TeamCompetitiveness a owl:Class .
+
+:TeamDefense a owl:Class .
+
+:TeamOffense a owl:Class .
+
+:TeamOffensiveUnit a owl:Class .
+
+:TeamPerformance a owl:Class .
+
+:TeamSeasonPerformance a owl:Class .
+
+:TeamSelectionDecision a owl:Class .
+
+:TeamTurnaround a owl:Class .
+
+:TeamUnit a owl:Class .
+
+:TeamWeakness a owl:Class .
+
+:Technology a owl:Class .
+
+:TechnologyCompany a owl:Class .
+
+:TeenHorrorFilm a owl:Class .
+
+:TelevisionBroadcastEvent a owl:Class .
+
+:TelevisionEpisode a owl:Class .
+
+:TelevisionSeason a owl:Class .
+
+:TelevisionSeries a owl:Class .
+
+:Temperature a owl:Class .
+
+:TenderBoat a owl:Class .
+
+:Test a owl:Class .
+
+:TestDuration a owl:Class .
+
+:TestObservation a owl:Class .
+
+:TestProcedure a owl:Class .
+
+:TheftInsurance a owl:Class .
+
+:ThematicElement a owl:Class .
+
+:ThermalManagementComponent a owl:Class .
+
+:ThoughtExperiment a owl:Class .
+
+:ThrillerFilm a owl:Class .
+
+:Ticket a owl:Class .
+
+:TimeDuration a owl:Class .
+
+:TimeInterval a owl:Class .
+
+:TimeOfDay a owl:Class .
+
+:TimePeriod a owl:Class .
+
+:TimePoint a owl:Class .
+
+:TimeSlot a owl:Class .
+
+:Timezone a owl:Class .
+
+:TitaniumMaterial a owl:Class .
+
+:TournamentSeed a owl:Class .
+
+:TournamentStage a owl:Class .
+
+:Tracksuit a owl:Class .
+
+:Trader a owl:Class .
+
+:TradingAccount a owl:Class .
+
+:TradingFirm a owl:Class .
+
+:TradingLoss a owl:Class .
+
+:TradingVolumeMetric a owl:Class .
+
+:TransportTicket a owl:Class .
+
+:TransportationMode a owl:Class .
+
+:TravelAccessory a owl:Class .
+
+:TravelBookingService a owl:Class .
+
+:TravelGuest a owl:Class .
+
+:TravelKit a owl:Class .
+
+:TravelTicket a owl:Class .
+
+:TravelUpgrade a owl:Class .
+
+:Trend a owl:Class .
+
+:TrialDay a owl:Class .
+
+:TrialRecord a owl:Class .
+
+:TripType a owl:Class .
+
+:Turnover a owl:Class .
+
+:TypingActivity a owl:Class .
+
+:UncertaintyAssessment a owl:Class .
+
+:University a owl:Class .
+
+:UnsuccessfulOutcome a owl:Class .
+
+:UsageConstraint a owl:Class .
+
+:UsageScenario a owl:Class .
+
+:UsbAPort a owl:Class .
+
+:UsbHub a owl:Class .
+
+:UsbPort a owl:Class .
+
+:User a owl:Class .
+
+:UserBenefit a owl:Class .
+
+:UserConsent a owl:Class .
+
+:UserQuestion a owl:Class .
+
+:Vegetable a owl:Class .
+
+:Vegetation a owl:Class .
+
+:Vehicle a owl:Class .
+
+:VehicleComponent a owl:Class .
+
+:VehicleRoof a owl:Class .
+
+:VehicleTire a owl:Class .
+
+:VentureCapitalFirm a owl:Class .
+
+:Venue a owl:Class .
+
+:Vessel a owl:Class .
+
+:Victim a owl:Class .
+
+:VideoCallingFeature a owl:Class .
+
+:VideoMatchReviewEquipment a owl:Class .
+
+:VideoOnDemandService a owl:Class .
+
+:VideoOutput a owl:Class .
+
+:Viewer a owl:Class .
+
+:Visit a owl:Class .
+
+:VisualStyle a owl:Class .
+
+:VitalityAssessment a owl:Class .
+
+:Voter a owl:Class .
+
+:Wager a owl:Class .
+
+:WaitingAction a owl:Class .
+
+:WaitingPeriod a owl:Class .
+
+:WatchBand a owl:Class .
+
+:WaterAbsorbingMaterial a owl:Class .
+
+:WaterAbsorptionCapacity a owl:Class .
+
+:WaterAbsorptionMeasurement a owl:Class .
+
+:WaterCollectionProcess a owl:Class .
+
+:WaterDroplet a owl:Class .
+
+:WaterHarvestingDevice a owl:Class .
+
+:WaterHarvestingGel a owl:Class .
+
+:WaterHarvestingMaterial a owl:Class .
+
+:WaterHarvestingSystem a owl:Class .
+
+:WaterHarvestingTechnology a owl:Class .
+
+:WaterOutputCapacity a owl:Class .
+
+:WaterRequirementReduction a owl:Class .
+
+:WaterResistanceRating a owl:Class .
+
+:WaterResource a owl:Class .
+
+:WaterScarcityProjection a owl:Class .
+
+:WaterShortage a owl:Class .
+
+:WaterStress a owl:Class .
+
+:WaterStressedRegion a owl:Class .
+
+:WaterSupply a owl:Class .
+
+:Waterbody a owl:Class .
+
+:Watercraft a owl:Class .
+
+:WearableDevice a owl:Class .
+
+:WeatherCondition a owl:Class .
+
+:WeatherEvent a owl:Class .
+
+:WebBrowser a owl:Class .
+
+:WebCrawlingSoftware a owl:Class .
+
+:WebHistory a owl:Class .
+
+:Website a owl:Class .
+
+:WeddingEvent a owl:Class .
+
+:WelcomeBonus a owl:Class .
+
+:Widow a owl:Class .
+
+:Wig a owl:Class .
+
+:Windshield a owl:Class .
+
+:WinningChance a owl:Class .
+
+:WirelessCharger a owl:Class .
+
+:WirelessChargingStandard a owl:Class .
+
+:WirelessEarbud a owl:Class .
+
+:Witch a owl:Class .
+
+:WithdrawalRequest a owl:Class .
+
+:Witness a owl:Class .
+
+:Workplace a owl:Class .
+
+:WorldWideWeb a owl:Class .
+
+:WrittenWork a owl:Class .
+
+:Yacht a owl:Class .
+
+:Yardage a owl:Class .
+
+:Year a owl:Class .
+
+:ZombieFilm a owl:Class .
+
+:abandons a owl:ObjectProperty .
+
+:aboutEvent a owl:ObjectProperty .
+
+:aboutPerson a owl:ObjectProperty .
+
+:aboutProduct a owl:ObjectProperty .
+
+:aboutSubject a owl:ObjectProperty .
+
+:absorbedSubstance a owl:ObjectProperty .
+
+:absorbs a owl:ObjectProperty .
+
+:absorbsFromSource a owl:ObjectProperty .
+
+:absorbsMoisture a owl:ObjectProperty .
+
+:absorbsMoreThan a owl:ObjectProperty .
+
+:absorbsSubstance a owl:ObjectProperty .
+
+:acceptsBet a owl:ObjectProperty .
+
+:acceptsCustomerMoney a owl:ObjectProperty .
+
+:acceptsDare a owl:ObjectProperty .
+
+:accompaniedBy a owl:ObjectProperty .
+
+:accordingTo a owl:ObjectProperty .
+
+:accountOperatedOnExchange a owl:ObjectProperty .
+
+:accusedOfFoulPlay a owl:ObjectProperty .
+
+:achievedFirstWinInCountry a owl:ObjectProperty .
+
+:acquiredBy a owl:ObjectProperty .
+
+:acquires a owl:ObjectProperty .
+
+:actsAsCatalystFor a owl:ObjectProperty .
+
+:actsAsMiddleman a owl:ObjectProperty .
+
+:adaptedFrom a owl:ObjectProperty .
+
+:adaptedFromWork a owl:ObjectProperty .
+
+:adaptsToContextOf a owl:ObjectProperty .
+
+:addedToStreamingPlatform a owl:ObjectProperty .
+
+:addressedTo a owl:ObjectProperty .
+
+:addresses a owl:ObjectProperty .
+
+:addressesChangingWorld a owl:ObjectProperty .
+
+:addressesReader a owl:ObjectProperty .
+
+:addsBulkTo a owl:ObjectProperty .
+
+:addsColumn a owl:ObjectProperty .
+
+:addsColumnToDatabase a owl:ObjectProperty .
+
+:addsToExistingNumber a owl:ObjectProperty .
+
+:adjacentToZone a owl:ObjectProperty .
+
+:adjudgedBy a owl:ObjectProperty .
+
+:administeredBy a owl:ObjectProperty .
+
+:admissionRuleFor a owl:ObjectProperty .
+
+:admitsTo a owl:ObjectProperty .
+
+:advancesTo a owl:ObjectProperty .
+
+:advancesToStage a owl:ObjectProperty .
+
+:advancesTowards a owl:ObjectProperty .
+
+:advertisedBy a owl:ObjectProperty .
+
+:advertises a owl:ObjectProperty .
+
+:affectedByCondition a owl:ObjectProperty .
+
+:affectedEntity a owl:ObjectProperty .
+
+:affects a owl:ObjectProperty .
+
+:affectsBodyPart a owl:ObjectProperty .
+
+:affectsDefenseStrategy a owl:ObjectProperty .
+
+:affectsEvent a owl:ObjectProperty .
+
+:affectsOtherCustomers a owl:ObjectProperty .
+
+:affectsPlayingSurface a owl:ObjectProperty .
+
+:affectsPopulation a owl:ObjectProperty .
+
+:affiliatedWith a owl:ObjectProperty .
+
+:affiliatedWithFederation a owl:ObjectProperty .
+
+:affiliatedWithInstitute a owl:ObjectProperty .
+
+:affiliatedWithOrganization a owl:ObjectProperty .
+
+:agencyOfBooking a owl:ObjectProperty .
+
+:allegedlyDefrauded a owl:ObjectProperty .
+
+:alleges a owl:ObjectProperty .
+
+:allegesAgainst a owl:ObjectProperty .
+
+:allegesExploitation a owl:ObjectProperty .
+
+:allegesQualitySacrifice a owl:ObjectProperty .
+
+:allowedBy a owl:ObjectProperty .
+
+:allowedToEnter a owl:ObjectProperty .
+
+:allowsAdjustmentOf a owl:ObjectProperty .
+
+:allowsGrowthWithoutWatering a owl:ObjectProperty .
+
+:allowsNegativeBalance a owl:ObjectProperty .
+
+:allowsUserAction a owl:ObjectProperty .
+
+:alludesTo a owl:ObjectProperty .
+
+:almostAssisted a owl:ObjectProperty .
+
+:alternativeRetailerFor a owl:ObjectProperty .
+
+:analogousTo a owl:ObjectProperty .
+
+:announcedAbout a owl:ObjectProperty .
+
+:announcedAtEvent a owl:ObjectProperty .
+
+:announcedBy a owl:ObjectProperty .
+
+:announcedTitle a owl:ObjectProperty .
+
+:announces a owl:ObjectProperty .
+
+:announcesCondition a owl:ObjectProperty .
+
+:announcesUpdate a owl:ObjectProperty .
+
+:appearedInSeries a owl:ObjectProperty .
+
+:appearsIn a owl:ObjectProperty .
+
+:appearsInFilm a owl:ObjectProperty .
+
+:appearsInFilmRecommendationList a owl:ObjectProperty .
+
+:appearsInList a owl:ObjectProperty .
+
+:appearsInSearchResults a owl:ObjectProperty .
+
+:appearsInSeries a owl:ObjectProperty .
+
+:appearsOnRankingList a owl:ObjectProperty .
+
+:applauds a owl:ObjectProperty .
+
+:appliedTo a owl:ObjectProperty .
+
+:appliedToMaterial a owl:ObjectProperty .
+
+:appliedToMedium a owl:ObjectProperty .
+
+:appliesAlgorithm a owl:ObjectProperty .
+
+:appliesFor a owl:ObjectProperty .
+
+:appliesTo a owl:ObjectProperty .
+
+:appliesToAirline a owl:ObjectProperty .
+
+:appliesToBenefit a owl:ObjectProperty .
+
+:appliesToCardholder a owl:ObjectProperty .
+
+:appliesToCustomer a owl:ObjectProperty .
+
+:appliesToEvent a owl:ObjectProperty .
+
+:appliesToEveryGame a owl:ObjectProperty .
+
+:appliesToPlayer a owl:ObjectProperty .
+
+:appliesToProduct a owl:ObjectProperty .
+
+:appliesToPurchaseCategory a owl:ObjectProperty .
+
+:arrivesOnDate a owl:ObjectProperty .
+
+:arrivesOnPlatform a owl:ObjectProperty .
+
+:askedAbout a owl:ObjectProperty .
+
+:askedPriceQuestionOf a owl:ObjectProperty .
+
+:askedQuestionOf a owl:ObjectProperty .
+
+:asks a owl:ObjectProperty .
+
+:asksQuestion a owl:ObjectProperty .
+
+:assessedBy a owl:ObjectProperty .
+
+:assessesQualityOf a owl:ObjectProperty .
+
+:assessesRelevanceOf a owl:ObjectProperty .
+
+:assessesSentimentOf a owl:ObjectProperty .
+
+:assetHeldBy a owl:ObjectProperty .
+
+:assignedScoringMultiplier a owl:ObjectProperty .
+
+:assignedToSlot a owl:ObjectProperty .
+
+:assignedToTradingFirm a owl:ObjectProperty .
+
+:assistanceInfluencesSentencing a owl:ObjectProperty .
+
+:assistedBy a owl:ObjectProperty .
+
+:assumesCause a owl:ObjectProperty .
+
+:attachesChargingCableTo a owl:ObjectProperty .
+
+:attachesTo a owl:ObjectProperty .
+
+:attachesToScreenOf a owl:ObjectProperty .
+
+:attemptedBy a owl:ObjectProperty .
+
+:attemptsToBeat a owl:ObjectProperty .
+
+:attemptsToKill a owl:ObjectProperty .
+
+:attendedMeeting a owl:ObjectProperty .
+
+:attendedService a owl:ObjectProperty .
+
+:attendsEvent a owl:ObjectProperty .
+
+:attendsSchool a owl:ObjectProperty .
+
+:attractsAttentionOf a owl:ObjectProperty .
+
+:attractsMoisture a owl:ObjectProperty .
+
+:attractsSubstance a owl:ObjectProperty .
+
+:augmentedBy a owl:ObjectProperty .
+
+:authored a owl:ObjectProperty .
+
+:authoredBy a owl:ObjectProperty .
+
+:authoredCode a owl:ObjectProperty .
+
+:authoredWork a owl:ObjectProperty .
+
+:availableAt a owl:ObjectProperty .
+
+:availableInCountry a owl:ObjectProperty .
+
+:availableOn a owl:ObjectProperty .
+
+:availableOnPlatform a owl:ObjectProperty .
+
+:availableOnStreamingPlatform a owl:ObjectProperty .
+
+:availableToAccountHolder a owl:ObjectProperty .
+
+:availableToCustomer a owl:ObjectProperty .
+
+:availableToStreamVia a owl:ObjectProperty .
+
+:availableVia a owl:ObjectProperty .
+
+:awaitsDelivery a owl:ObjectProperty .
+
+:awaitsDepartureOf a owl:ObjectProperty .
+
+:awaitsOfficialStatement a owl:ObjectProperty .
+
+:awakensEmotionalState a owl:ObjectProperty .
+
+:awardedBy a owl:ObjectProperty .
+
+:awardedTo a owl:ObjectProperty .
+
+:awardedToTeam a owl:ObjectProperty .
+
+:awayTeam a owl:ObjectProperty .
+
+:awayTeamOf a owl:ObjectProperty .
+
+:backedCollateralBy a owl:ObjectProperty .
+
+:backstopsWithFund a owl:ObjectProperty .
+
+:balanceHeldOnExchange a owl:ObjectProperty .
+
+:balanceOnExchange a owl:ObjectProperty .
+
+:basedInCity a owl:ObjectProperty .
+
+:basedOnMatchup a owl:ObjectProperty .
+
+:basedOnRealEvents a owl:ObjectProperty .
+
+:basedOnRecentProduction a owl:ObjectProperty .
+
+:basedOnSeasonAverage a owl:ObjectProperty .
+
+:basedOnValue a owl:ObjectProperty .
+
+:basedOnWrittenWork a owl:ObjectProperty .
+
+:beatsMan a owl:ObjectProperty .
+
+:becameQueenBeforeDeathOf a owl:ObjectProperty .
+
+:becomesAsOffKilterAs a owl:ObjectProperty .
+
+:becomesCloserTo a owl:ObjectProperty .
+
+:belongsToAccount a owl:ObjectProperty .
+
+:belongsToBrand a owl:ObjectProperty .
+
+:belongsToDatabase a owl:ObjectProperty .
+
+:belongsToFilmSeries a owl:ObjectProperty .
+
+:belongsToGeneration a owl:ObjectProperty .
+
+:belongsToOrganization a owl:ObjectProperty .
+
+:belongsToPerson a owl:ObjectProperty .
+
+:belongsToPlatform a owl:ObjectProperty .
+
+:belongsToProductFamily a owl:ObjectProperty .
+
+:belongsToProductLine a owl:ObjectProperty .
+
+:belongsToResearchField a owl:ObjectProperty .
+
+:belongsToSeries a owl:ObjectProperty .
+
+:belongsToTeam a owl:ObjectProperty .
+
+:belongsToTeamArea a owl:ObjectProperty .
+
+:benefitGrantedTo a owl:ObjectProperty .
+
+:benefitedParty a owl:ObjectProperty .
+
+:benefitsFrom a owl:ObjectProperty .
+
+:betweenParties a owl:ObjectProperty .
+
+:blames a owl:ObjectProperty .
+
+:bookFlightWith a owl:ObjectProperty .
+
+:bookedAtAgency a owl:ObjectProperty .
+
+:bookedInCompetition a owl:ObjectProperty .
+
+:bookingThroughAirline a owl:ObjectProperty .
+
+:booksRental a owl:ObjectProperty .
+
+:boostedInWriteUp a owl:ObjectProperty .
+
+:boostsOutlookFor a owl:ObjectProperty .
+
+:borrowsFightSequenceFrom a owl:ObjectProperty .
+
+:boughtTicket a owl:ObjectProperty .
+
+:buildsOnRelationshipWith a owl:ObjectProperty .
+
+:calledUpFor a owl:ObjectProperty .
+
+:canAbsorb a owl:ObjectProperty .
+
+:canBeCooledWithout a owl:ObjectProperty .
+
+:canBeRemovedFrom a owl:ObjectProperty .
+
+:canContinueToProduce a owl:ObjectProperty .
+
+:canExploitWeakness a owl:ObjectProperty .
+
+:canGrowCropsIn a owl:ObjectProperty .
+
+:canObtainCoverage a owl:ObjectProperty .
+
+:canPlaceOrdersFasterThan a owl:ObjectProperty .
+
+:canRoster a owl:ObjectProperty .
+
+:canSwitchFromSearchProvider a owl:ObjectProperty .
+
+:canTransformInto a owl:ObjectProperty .
+
+:cancelsLeg a owl:ObjectProperty .
+
+:captures a owl:ObjectProperty .
+
+:capturesFrom a owl:ObjectProperty .
+
+:capturesFromMedium a owl:ObjectProperty .
+
+:capturesHumidity a owl:ObjectProperty .
+
+:capturesWaterVapor a owl:ObjectProperty .
+
+:careerStymiedBy a owl:ObjectProperty .
+
+:carriesItem a owl:ObjectProperty .
+
+:cartoonVersionOf a owl:ObjectProperty .
+
+:catches a owl:ObjectProperty .
+
+:causedBy a owl:ObjectProperty .
+
+:causedByEmotionalState a owl:ObjectProperty .
+
+:causedByProperty a owl:ObjectProperty .
+
+:causedConcernFor a owl:ObjectProperty .
+
+:causedLossTo a owl:ObjectProperty .
+
+:causesDelayOf a owl:ObjectProperty .
+
+:causesProblemsFor a owl:ObjectProperty .
+
+:celebrates a owl:ObjectProperty .
+
+:celebratesBirthdayOf a owl:ObjectProperty .
+
+:centeredOnCharacter a owl:ObjectProperty .
+
+:changedDefaultTo a owl:ObjectProperty .
+
+:characterAppearsInFilm a owl:ObjectProperty .
+
+:characterizesAsMisleadingAndInaccurate a owl:ObjectProperty .
+
+:charges a owl:ObjectProperty .
+
+:chargesAccusedOf a owl:ObjectProperty .
+
+:chargesBaggageFee a owl:ObjectProperty .
+
+:chargesDevice a owl:ObjectProperty .
+
+:chargesWithCharger a owl:ObjectProperty .
+
+:checkedDatabase a owl:ObjectProperty .
+
+:cheersOn a owl:ObjectProperty .
+
+:childhoodFriendOf a owl:ObjectProperty .
+
+:choreographedAction a owl:ObjectProperty .
+
+:cinematographyBy a owl:ObjectProperty .
+
+:claimCompanion a owl:ObjectProperty .
+
+:claimConcernsField a owl:ObjectProperty .
+
+:claimConcernsMaterial a owl:ObjectProperty .
+
+:claimConcernsSubstance a owl:ObjectProperty .
+
+:claimPhotographer a owl:ObjectProperty .
+
+:claimSubject a owl:ObjectProperty .
+
+:claimed a owl:ObjectProperty .
+
+:claims a owl:ObjectProperty .
+
+:closes a owl:ObjectProperty .
+
+:closesInOnGoal a owl:ObjectProperty .
+
+:coBrandedWithAirline a owl:ObjectProperty .
+
+:coFounded a owl:ObjectProperty .
+
+:coOwnsCompany a owl:ObjectProperty .
+
+:coWroteFilm a owl:ObjectProperty .
+
+:coaches a owl:ObjectProperty .
+
+:coachesTeam a owl:ObjectProperty .
+
+:codeBelongsTo a owl:ObjectProperty .
+
+:codeCouldBeFoundBy a owl:ObjectProperty .
+
+:codedBy a owl:ObjectProperty .
+
+:collaboratedWith a owl:ObjectProperty .
+
+:collectsDataFor a owl:ObjectProperty .
+
+:collectsDataFrom a owl:ObjectProperty .
+
+:collectsField a owl:ObjectProperty .
+
+:collectsFromLoser a owl:ObjectProperty .
+
+:collectsUserQuery a owl:ObjectProperty .
+
+:collectsWaterFromAir a owl:ObjectProperty .
+
+:combinesCharger a owl:ObjectProperty .
+
+:comesToRealize a owl:ObjectProperty .
+
+:comesUnderPressureFrom a owl:ObjectProperty .
+
+:commandsSpotlight a owl:ObjectProperty .
+
+:commentedOnBy a owl:ObjectProperty .
+
+:commitsToRole a owl:ObjectProperty .
+
+:companyOwnedBy a owl:ObjectProperty .
+
+:comparedAgainstPreviousVersion a owl:ObjectProperty .
+
+:comparedTo a owl:ObjectProperty .
+
+:comparedToProduct a owl:ObjectProperty .
+
+:comparedWith a owl:ObjectProperty .
+
+:compares a owl:ObjectProperty .
+
+:comparesProduct a owl:ObjectProperty .
+
+:compatibleWith a owl:ObjectProperty .
+
+:compatibleWithDevice a owl:ObjectProperty .
+
+:compensatedByBackstopFund a owl:ObjectProperty .
+
+:competesAgainst a owl:ObjectProperty .
+
+:competesAlongside a owl:ObjectProperty .
+
+:competesForAward a owl:ObjectProperty .
+
+:competesIn a owl:ObjectProperty .
+
+:competesInLeague a owl:ObjectProperty .
+
+:competesOnDevice a owl:ObjectProperty .
+
+:competesWith a owl:ObjectProperty .
+
+:complainsAbout a owl:ObjectProperty .
+
+:composedBy a owl:ObjectProperty .
+
+:composedOfLargeMolecules a owl:ObjectProperty .
+
+:concernedBy a owl:ObjectProperty .
+
+:concerns a owl:ObjectProperty .
+
+:concernsAccount a owl:ObjectProperty .
+
+:concernsAdviceAbout a owl:ObjectProperty .
+
+:concernsCompany a owl:ObjectProperty .
+
+:concernsCustomer a owl:ObjectProperty .
+
+:concernsDeathOf a owl:ObjectProperty .
+
+:concernsEntity a owl:ObjectProperty .
+
+:concernsEvent a owl:ObjectProperty .
+
+:concernsMatch a owl:ObjectProperty .
+
+:concernsPitch a owl:ObjectProperty .
+
+:concernsPlayer a owl:ObjectProperty .
+
+:concernsPlayersOf a owl:ObjectProperty .
+
+:concernsVenue a owl:ObjectProperty .
+
+:concernsWithdrawalFrom a owl:ObjectProperty .
+
+:condensesInto a owl:ObjectProperty .
+
+:conditionOfBenefit a owl:ObjectProperty .
+
+:conditionalOn a owl:ObjectProperty .
+
+:conductedBy a owl:ObjectProperty .
+
+:conductsQualityTest a owl:ObjectProperty .
+
+:conferenceHasGoverningBody a owl:ObjectProperty .
+
+:conferencePartOfLeague a owl:ObjectProperty .
+
+:configuresDefaultSettingsOn a owl:ObjectProperty .
+
+:confirmsReport a owl:ObjectProperty .
+
+:confronts a owl:ObjectProperty .
+
+:confusesWith a owl:ObjectProperty .
+
+:conjuredToPlaneOfExistence a owl:ObjectProperty .
+
+:conjuresToPlaneOfExistence a owl:ObjectProperty .
+
+:connectsTo a owl:ObjectProperty .
+
+:connectsToMonitor a owl:ObjectProperty .
+
+:connectsViaCable a owl:ObjectProperty .
+
+:consentsToEmailUpdates a owl:ObjectProperty .
+
+:consideredShutdown a owl:ObjectProperty .
+
+:considersFactor a owl:ObjectProperty .
+
+:consistsOf a owl:ObjectProperty .
+
+:consumedBeverage a owl:ObjectProperty .
+
+:consumesSubstance a owl:ObjectProperty .
+
+:contains a owl:ObjectProperty .
+
+:containsBlueLink a owl:ObjectProperty .
+
+:containsComponent a owl:ObjectProperty .
+
+:containsCriticism a owl:ObjectProperty .
+
+:containsInformation a owl:ObjectProperty .
+
+:containsMaterial a owl:ObjectProperty .
+
+:containsMediaLink a owl:ObjectProperty .
+
+:containsSearchResult a owl:ObjectProperty .
+
+:containsSubstance a owl:ObjectProperty .
+
+:containsWater a owl:ObjectProperty .
+
+:contrastsWithContestFormat a owl:ObjectProperty .
+
+:contributedToGoal a owl:ObjectProperty .
+
+:contributedToTurnaroundOf a owl:ObjectProperty .
+
+:controlsColumn a owl:ObjectProperty .
+
+:conversationsConcern a owl:ObjectProperty .
+
+:convertsDeviceInto a owl:ObjectProperty .
+
+:conveysInformation a owl:ObjectProperty .
+
+:coolsEmotionOf a owl:ObjectProperty .
+
+:costsCardholder a owl:ObjectProperty .
+
+:couldBeLifesaverFor a owl:ObjectProperty .
+
+:couldCatchUpWith a owl:ObjectProperty .
+
+:couldNotShutDown a owl:ObjectProperty .
+
+:couldStealAwardFrom a owl:ObjectProperty .
+
+:counters a owl:ObjectProperty .
+
+:coveredBy a owl:ObjectProperty .
+
+:coveredByAgreement a owl:ObjectProperty .
+
+:coveredByLiquidationProcess a owl:ObjectProperty .
+
+:coversCost a owl:ObjectProperty .
+
+:coversProduct a owl:ObjectProperty .
+
+:coversRiskType a owl:ObjectProperty .
+
+:crashesVehicle a owl:ObjectProperty .
+
+:crawls a owl:ObjectProperty .
+
+:createdBy a owl:ObjectProperty .
+
+:createdSpreadsheet a owl:ObjectProperty .
+
+:creatorOf a owl:ObjectProperty .
+
+:creditedTo a owl:ObjectProperty .
+
+:criticizedFor a owl:ObjectProperty .
+
+:criticizes a owl:ObjectProperty .
+
+:curatesFor a owl:ObjectProperty .
+
+:daredPerson a owl:ObjectProperty .
+
+:daredToSpendNightIn a owl:ObjectProperty .
+
+:dealAppliesToBrand a owl:ObjectProperty .
+
+:dealAppliesToProduct a owl:ObjectProperty .
+
+:dealForProduct a owl:ObjectProperty .
+
+:dealsAvailableAt a owl:ObjectProperty .
+
+:deceives a owl:ObjectProperty .
+
+:decidedBy a owl:ObjectProperty .
+
+:declinesWaiver a owl:ObjectProperty .
+
+:deemedVitalBy a owl:ObjectProperty .
+
+:defeated a owl:ObjectProperty .
+
+:defeats a owl:ObjectProperty .
+
+:defendsAgainst a owl:ObjectProperty .
+
+:deflectsOff a owl:ObjectProperty .
+
+:degradesProductQuality a owl:ObjectProperty .
+
+:delaysEvent a owl:ObjectProperty .
+
+:delaysMatch a owl:ObjectProperty .
+
+:deliveredBy a owl:ObjectProperty .
+
+:deliveredIntoArea a owl:ObjectProperty .
+
+:deliveredIntoZone a owl:ObjectProperty .
+
+:deliveredTo a owl:ObjectProperty .
+
+:deliversBall a owl:ObjectProperty .
+
+:deliversCross a owl:ObjectProperty .
+
+:deliversCrossTo a owl:ObjectProperty .
+
+:demonises a owl:ObjectProperty .
+
+:deniedClaim a owl:ObjectProperty .
+
+:denies a owl:ObjectProperty .
+
+:deniesAction a owl:ObjectProperty .
+
+:deniesEverAltering a owl:ObjectProperty .
+
+:deniesInferringPersonalInformation a owl:ObjectProperty .
+
+:deniesLeavingForSomeoneElse a owl:ObjectProperty .
+
+:dependsOnAssessment a owl:ObjectProperty .
+
+:depictedIn a owl:ObjectProperty .
+
+:depictedInProduction a owl:ObjectProperty .
+
+:depicts a owl:ObjectProperty .
+
+:depictsDeath a owl:ObjectProperty .
+
+:depictsHistoricalEvents a owl:ObjectProperty .
+
+:depictsHumanity a owl:ObjectProperty .
+
+:depictsPerson a owl:ObjectProperty .
+
+:depictsPlotElement a owl:ObjectProperty .
+
+:depictsProduct a owl:ObjectProperty .
+
+:depictsPurchase a owl:ObjectProperty .
+
+:depictsTheme a owl:ObjectProperty .
+
+:depositedMoneyInto a owl:ObjectProperty .
+
+:depositedUnwittinglyInto a owl:ObjectProperty .
+
+:describedInFilmReview a owl:ObjectProperty .
+
+:describesBenefit a owl:ObjectProperty .
+
+:describesConditionOf a owl:ObjectProperty .
+
+:describesFinding a owl:ObjectProperty .
+
+:describesPerformance a owl:ObjectProperty .
+
+:deservesRecognition a owl:ObjectProperty .
+
+:designatesAsEditorialPick a owl:ObjectProperty .
+
+:designedForDevice a owl:ObjectProperty .
+
+:designs a owl:ObjectProperty .
+
+:determinedBy a owl:ObjectProperty .
+
+:determinesMeaningOf a owl:ObjectProperty .
+
+:determinesQualificationFor a owl:ObjectProperty .
+
+:developedBy a owl:ObjectProperty .
+
+:developedForPurpose a owl:ObjectProperty .
+
+:develops a owl:ObjectProperty .
+
+:developsDisorder a owl:ObjectProperty .
+
+:developsMaterial a owl:ObjectProperty .
+
+:developsSoftware a owl:ObjectProperty .
+
+:didNotPursueIssueFurther a owl:ObjectProperty .
+
+:diedBefore a owl:ObjectProperty .
+
+:directed a owl:ObjectProperty .
+
+:directedAssignmentTo a owl:ObjectProperty .
+
+:directedBy a owl:ObjectProperty .
+
+:directedCustomerFundsTransferTo a owl:ObjectProperty .
+
+:directedFilm a owl:ObjectProperty .
+
+:directedKickTo a owl:ObjectProperty .
+
+:directedToTransferFundsTo a owl:ObjectProperty .
+
+:directs a owl:ObjectProperty .
+
+:directsTeamMate a owl:ObjectProperty .
+
+:discountAppliedTo a owl:ObjectProperty .
+
+:discountAvailability a owl:ObjectProperty .
+
+:discoveredAccountBalance a owl:ObjectProperty .
+
+:discovers a owl:ObjectProperty .
+
+:discoversSecret a owl:ObjectProperty .
+
+:discussedWith a owl:ObjectProperty .
+
+:discusses a owl:ObjectProperty .
+
+:discussesRoleWith a owl:ObjectProperty .
+
+:discussingPlan a owl:ObjectProperty .
+
+:disorderAffectsBody a owl:ObjectProperty .
+
+:disorderCausesOrganGrowth a owl:ObjectProperty .
+
+:displayedBy a owl:ObjectProperty .
+
+:displayedOnWebsite a owl:ObjectProperty .
+
+:displaysMode a owl:ObjectProperty .
+
+:distinguishesBetween a owl:ObjectProperty .
+
+:distributedBy a owl:ObjectProperty .
+
+:distributedOnPlatform a owl:ObjectProperty .
+
+:dividesByBillion a owl:ObjectProperty .
+
+:documentsConditionsAt a owl:ObjectProperty .
+
+:dodgesCorporatePleading a owl:ObjectProperty .
+
+:doesNotAttend a owl:ObjectProperty .
+
+:doesNotProvideAccessTo a owl:ObjectProperty .
+
+:doublesAs a owl:ObjectProperty .
+
+:drainsLifeForce a owl:ObjectProperty .
+
+:dramatises a owl:ObjectProperty .
+
+:driedMaterial a owl:ObjectProperty .
+
+:droppedLawsuit a owl:ObjectProperty .
+
+:earnedOnAirline a owl:ObjectProperty .
+
+:earnedOnPurchaseCategory a owl:ObjectProperty .
+
+:earnsCommissionFrom a owl:ObjectProperty .
+
+:earnsMiles a owl:ObjectProperty .
+
+:earnsMilesInProgram a owl:ObjectProperty .
+
+:earnsRewardMiles a owl:ObjectProperty .
+
+:earnsRewardPoints a owl:ObjectProperty .
+
+:earnsRewardType a owl:ObjectProperty .
+
+:editedBy a owl:ObjectProperty .
+
+:eligibleForBenefit a owl:ObjectProperty .
+
+:emitsRadiation a owl:ObjectProperty .
+
+:employedBy a owl:ObjectProperty .
+
+:employedByFirm a owl:ObjectProperty .
+
+:employsStrategy a owl:ObjectProperty .
+
+:enabledBy a owl:ObjectProperty .
+
+:enabledByFeatureToggle a owl:ObjectProperty .
+
+:enabledWithdrawalOf a owl:ObjectProperty .
+
+:enablesBettingBetween a owl:ObjectProperty .
+
+:enablesFeature a owl:ObjectProperty .
+
+:enablesFoodProduction a owl:ObjectProperty .
+
+:enablesMultiMonitorSetup a owl:ObjectProperty .
+
+:enablesPersonalisation a owl:ObjectProperty .
+
+:endedRunOfConsecutiveDefeats a owl:ObjectProperty .
+
+:endorsedBy a owl:ObjectProperty .
+
+:engagedTo a owl:ObjectProperty .
+
+:engagesInRiskyBets a owl:ObjectProperty .
+
+:engagesSearchQualityRaters a owl:ObjectProperty .
+
+:engagesWithContemporaryAnxieties a owl:ObjectProperty .
+
+:ensuresQualityOf a owl:ObjectProperty .
+
+:entangledWithCompany a owl:ObjectProperty .
+
+:enteredBy a owl:ObjectProperty .
+
+:enteredCooperationAgreement a owl:ObjectProperty .
+
+:enteredInContest a owl:ObjectProperty .
+
+:equalisedWith a owl:ObjectProperty .
+
+:equallyRecommendedAs a owl:ObjectProperty .
+
+:equippedWithFeature a owl:ObjectProperty .
+
+:equityStakeHeldBy a owl:ObjectProperty .
+
+:equityStakeOfCompany a owl:ObjectProperty .
+
+:equitySubject a owl:ObjectProperty .
+
+:estimatedCreditor a owl:ObjectProperty .
+
+:estimatedDebtor a owl:ObjectProperty .
+
+:evaluatedBy a owl:ObjectProperty .
+
+:evaluatedByQualityRater a owl:ObjectProperty .
+
+:evaluates a owl:ObjectProperty .
+
+:evaluatesSearchResults a owl:ObjectProperty .
+
+:eventHostedBy a owl:ObjectProperty .
+
+:exacerbates a owl:ObjectProperty .
+
+:exceedsBenefitUsageThreshold a owl:ObjectProperty .
+
+:exceedsRequestedPriceLimit a owl:ObjectProperty .
+
+:excludedScoringPlay a owl:ObjectProperty .
+
+:excludesAccessory a owl:ObjectProperty .
+
+:excludesFromLiquidation a owl:ObjectProperty .
+
+:excludesProduct a owl:ObjectProperty .
+
+:exemplifiesStyleOf a owl:ObjectProperty .
+
+:exhibitsCharacteristic a owl:ObjectProperty .
+
+:existsBetweenPersons a owl:ObjectProperty .
+
+:expectedScoringPlay a owl:ObjectProperty .
+
+:experiencedBankruptcy a owl:ObjectProperty .
+
+:experiencedBy a owl:ObjectProperty .
+
+:experiencedDefensiveLapse a owl:ObjectProperty .
+
+:experiencedLossFrom a owl:ObjectProperty .
+
+:experiencesBankruptcy a owl:ObjectProperty .
+
+:experiencesEmotionalState a owl:ObjectProperty .
+
+:experiencesEvent a owl:ObjectProperty .
+
+:explainedTo a owl:ObjectProperty .
+
+:explains a owl:ObjectProperty .
+
+:explainsTo a owl:ObjectProperty .
+
+:exploitsUbiquity a owl:ObjectProperty .
+
+:exposedToRadiationOf a owl:ObjectProperty .
+
+:exposesAsMisrepresentation a owl:ObjectProperty .
+
+:exposesToSubstance a owl:ObjectProperty .
+
+:exposureRoute a owl:ObjectProperty .
+
+:expressedBy a owl:ObjectProperty .
+
+:expressedIn a owl:ObjectProperty .
+
+:expressesEmotion a owl:ObjectProperty .
+
+:expressesOpinionAbout a owl:ObjectProperty .
+
+:expressesSentiment a owl:ObjectProperty .
+
+:extendsBenefitToGuests a owl:ObjectProperty .
+
+:extendsLineOfCreditTo a owl:ObjectProperty .
+
+:extendsToGuest a owl:ObjectProperty .
+
+:extractsMoneyFrom a owl:ObjectProperty .
+
+:extractsWaterFrom a owl:ObjectProperty .
+
+:facesLegalCase a owl:ObjectProperty .
+
+:facesOpponent a owl:ObjectProperty .
+
+:facesTaskToReachStage a owl:ObjectProperty .
+
+:failsToRemember a owl:ObjectProperty .
+
+:fallsInto a owl:ObjectProperty .
+
+:favoursCompetitor a owl:ObjectProperty .
+
+:featuredIn a owl:ObjectProperty .
+
+:featuredInBuyingGuide a owl:ObjectProperty .
+
+:featuredInList a owl:ObjectProperty .
+
+:features a owl:ObjectProperty .
+
+:featuresCharacter a owl:ObjectProperty .
+
+:featuresCharacterGroup a owl:ObjectProperty .
+
+:featuresContributor a owl:ObjectProperty .
+
+:featuresMonster a owl:ObjectProperty .
+
+:featuresProduct a owl:ObjectProperty .
+
+:featuresProductCategory a owl:ObjectProperty .
+
+:featuresTeam a owl:ObjectProperty .
+
+:fieldingSide a owl:ObjectProperty .
+
+:filedByCardholder a owl:ObjectProperty .
+
+:findsComfortIn a owl:ObjectProperty .
+
+:finishesSeasonWith a owl:ObjectProperty .
+
+:firstParticipationIn a owl:ObjectProperty .
+
+:fitsInBackpack a owl:ObjectProperty .
+
+:fitsOnAirplaneTrayTable a owl:ObjectProperty .
+
+:followUpTo a owl:ObjectProperty .
+
+:followingDeathOf a owl:ObjectProperty .
+
+:follows a owl:ObjectProperty .
+
+:followsCharacter a owl:ObjectProperty .
+
+:followsCompany a owl:ObjectProperty .
+
+:followsDelay a owl:ObjectProperty .
+
+:followsFromQuery a owl:ObjectProperty .
+
+:followsGamblingStrategy a owl:ObjectProperty .
+
+:forcesTurnover a owl:ObjectProperty .
+
+:formerPartnerOf a owl:ObjectProperty .
+
+:formerVicePresidentOf a owl:ObjectProperty .
+
+:formerlyPlayedFor a owl:ObjectProperty .
+
+:formsLineOfPlayers a owl:ObjectProperty .
+
+:formsOn a owl:ObjectProperty .
+
+:gaveTestimony a owl:ObjectProperty .
+
+:generatesMetric a owl:ObjectProperty .
+
+:givenInProceeding a owl:ObjectProperty .
+
+:goalAssistedBy a owl:ObjectProperty .
+
+:goalScoredBy a owl:ObjectProperty .
+
+:goesToSee a owl:ObjectProperty .
+
+:governedBy a owl:ObjectProperty .
+
+:governedByBody a owl:ObjectProperty .
+
+:governedByFederation a owl:ObjectProperty .
+
+:governsCompetition a owl:ObjectProperty .
+
+:governsMatch a owl:ObjectProperty .
+
+:governsTeam a owl:ObjectProperty .
+
+:grantedBy a owl:ObjectProperty .
+
+:grantsAccessTo a owl:ObjectProperty .
+
+:grantsAccessToLounge a owl:ObjectProperty .
+
+:grantsQualificationSpot a owl:ObjectProperty .
+
+:grewCloseTo a owl:ObjectProperty .
+
+:grownIn a owl:ObjectProperty .
+
+:grows a owl:ObjectProperty .
+
+:growsCrop a owl:ObjectProperty .
+
+:growsFood a owl:ObjectProperty .
+
+:growsSuspiciousOf a owl:ObjectProperty .
+
+:guideCoversBrand a owl:ObjectProperty .
+
+:guideCoversProduct a owl:ObjectProperty .
+
+:hadAffairWith a owl:ObjectProperty .
+
+:hadAllegedMotivation a owl:ObjectProperty .
+
+:hadAltercationWith a owl:ObjectProperty .
+
+:hadConversationsWith a owl:ObjectProperty .
+
+:hadDinnerAt a owl:ObjectProperty .
+
+:hadKnowledgeOf a owl:ObjectProperty .
+
+:hadPoorStart a owl:ObjectProperty .
+
+:happenedAt a owl:ObjectProperty .
+
+:harvestsSubstance a owl:ObjectProperty .
+
+:harvestsWater a owl:ObjectProperty .
+
+:hasAbility a owl:ObjectProperty .
+
+:hasAccessory a owl:ObjectProperty .
+
+:hasAccount a owl:ObjectProperty .
+
+:hasAccountBalance a owl:ObjectProperty .
+
+:hasAccountHolder a owl:ObjectProperty .
+
+:hasAccountRecord a owl:ObjectProperty .
+
+:hasAct a owl:ObjectProperty .
+
+:hasActiveNoiseCancellation a owl:ObjectProperty .
+
+:hasActor a owl:ObjectProperty .
+
+:hasAdaptation a owl:ObjectProperty .
+
+:hasAdjustableComponent a owl:ObjectProperty .
+
+:hasAffiliateDisclosure a owl:ObjectProperty .
+
+:hasAirHumidityLevel a owl:ObjectProperty .
+
+:hasAirline a owl:ObjectProperty .
+
+:hasAirlinePartner a owl:ObjectProperty .
+
+:hasAlternativeConnectorType a owl:ObjectProperty .
+
+:hasAlternativeProductRecommendation a owl:ObjectProperty .
+
+:hasAngle a owl:ObjectProperty .
+
+:hasAnnouncementStatus a owl:ObjectProperty .
+
+:hasAnnualFee a owl:ObjectProperty .
+
+:hasApplication a owl:ObjectProperty .
+
+:hasApplicationDomain a owl:ObjectProperty .
+
+:hasArrest a owl:ObjectProperty .
+
+:hasArrival a owl:ObjectProperty .
+
+:hasArtist a owl:ObjectProperty .
+
+:hasAttendanceCount a owl:ObjectProperty .
+
+:hasAttendanceFigure a owl:ObjectProperty .
+
+:hasAttendee a owl:ObjectProperty .
+
+:hasAttractionSource a owl:ObjectProperty .
+
+:hasAudience a owl:ObjectProperty .
+
+:hasAuthor a owl:ObjectProperty .
+
+:hasAwardCandidate a owl:ObjectProperty .
+
+:hasAwardCategory a owl:ObjectProperty .
+
+:hasAwayTeam a owl:ObjectProperty .
+
+:hasBackstopFund a owl:ObjectProperty .
+
+:hasBaggage a owl:ObjectProperty .
+
+:hasBaggageInsurance a owl:ObjectProperty .
+
+:hasBalanceSheet a owl:ObjectProperty .
+
+:hasBankLocation a owl:ObjectProperty .
+
+:hasBatteryCapacity a owl:ObjectProperty .
+
+:hasBenefit a owl:ObjectProperty .
+
+:hasBenefitLevel a owl:ObjectProperty .
+
+:hasBenefitUsageThreshold a owl:ObjectProperty .
+
+:hasBestChanceFor a owl:ObjectProperty .
+
+:hasBetType a owl:ObjectProperty .
+
+:hasBettingOdds a owl:ObjectProperty .
+
+:hasBezelDesign a owl:ObjectProperty .
+
+:hasBiometricAuthenticationFeature a owl:ObjectProperty .
+
+:hasBirthdayCelebration a owl:ObjectProperty .
+
+:hasBoardingGroup a owl:ObjectProperty .
+
+:hasBody a owl:ObjectProperty .
+
+:hasBonusCategory a owl:ObjectProperty .
+
+:hasBonusMiles a owl:ObjectProperty .
+
+:hasBook a owl:ObjectProperty .
+
+:hasBoxOfficePerformance a owl:ObjectProperty .
+
+:hasBrand a owl:ObjectProperty .
+
+:hasBroadcast a owl:ObjectProperty .
+
+:hasBusinessOperation a owl:ObjectProperty .
+
+:hasBuyingGuide a owl:ObjectProperty .
+
+:hasCabinClass a owl:ObjectProperty .
+
+:hasCallQuality a owl:ObjectProperty .
+
+:hasCapability a owl:ObjectProperty .
+
+:hasCarRentalInsurance a owl:ObjectProperty .
+
+:hasCardBenefit a owl:ObjectProperty .
+
+:hasCardholder a owl:ObjectProperty .
+
+:hasCastMember a owl:ObjectProperty .
+
+:hasCertification a owl:ObjectProperty .
+
+:hasCharacter a owl:ObjectProperty .
+
+:hasCharacterAppearance a owl:ObjectProperty .
+
+:hasCharacterInFilm a owl:ObjectProperty .
+
+:hasCharacterOccupation a owl:ObjectProperty .
+
+:hasCharacterRole a owl:ObjectProperty .
+
+:hasChargingAccessory a owl:ObjectProperty .
+
+:hasChargingCapability a owl:ObjectProperty .
+
+:hasChargingCase a owl:ObjectProperty .
+
+:hasChargingPort a owl:ObjectProperty .
+
+:hasChargingSpace a owl:ObjectProperty .
+
+:hasChargingSpeedSpecification a owl:ObjectProperty .
+
+:hasChargingTimeSpecification a owl:ObjectProperty .
+
+:hasChatbot a owl:ObjectProperty .
+
+:hasCheckedBag a owl:ObjectProperty .
+
+:hasCheckedBaggageBenefit a owl:ObjectProperty .
+
+:hasChemicalProperty a owl:ObjectProperty .
+
+:hasChild a owl:ObjectProperty .
+
+:hasChoreographer a owl:ObjectProperty .
+
+:hasCinematographer a owl:ObjectProperty .
+
+:hasCinematography a owl:ObjectProperty .
+
+:hasClaimedTimeConstraint a owl:ObjectProperty .
+
+:hasClaspType a owl:ObjectProperty .
+
+:hasClassifiedAs a owl:ObjectProperty .
+
+:hasCoach a owl:ObjectProperty .
+
+:hasColorOption a owl:ObjectProperty .
+
+:hasColorPalette a owl:ObjectProperty .
+
+:hasCompanion a owl:ObjectProperty .
+
+:hasComparableFeatureTo a owl:ObjectProperty .
+
+:hasCompensationPackage a owl:ObjectProperty .
+
+:hasCompetition a owl:ObjectProperty .
+
+:hasCompetitiveSignificance a owl:ObjectProperty .
+
+:hasCompetitor a owl:ObjectProperty .
+
+:hasComponent a owl:ObjectProperty .
+
+:hasComposer a owl:ObjectProperty .
+
+:hasComposition a owl:ObjectProperty .
+
+:hasConference a owl:ObjectProperty .
+
+:hasConnectivityPort a owl:ObjectProperty .
+
+:hasConnectorType a owl:ObjectProperty .
+
+:hasContentTopic a owl:ObjectProperty .
+
+:hasContest a owl:ObjectProperty .
+
+:hasContingencyPlan a owl:ObjectProperty .
+
+:hasConversationParticipant a owl:ObjectProperty .
+
+:hasCoolingProcess a owl:ObjectProperty .
+
+:hasCostumeDesign a owl:ObjectProperty .
+
+:hasCounterpart a owl:ObjectProperty .
+
+:hasCounterparty a owl:ObjectProperty .
+
+:hasCreatureDesign a owl:ObjectProperty .
+
+:hasCreatureType a owl:ObjectProperty .
+
+:hasCreditScore a owl:ObjectProperty .
+
+:hasCriminalCharge a owl:ObjectProperty .
+
+:hasCustomer a owl:ObjectProperty .
+
+:hasDancer a owl:ObjectProperty .
+
+:hasDeadline a owl:ObjectProperty .
+
+:hasDeal a owl:ObjectProperty .
+
+:hasDealOn a owl:ObjectProperty .
+
+:hasDealPeriod a owl:ObjectProperty .
+
+:hasDecision a owl:ObjectProperty .
+
+:hasDecisionMaker a owl:ObjectProperty .
+
+:hasDefaultSearchEngine a owl:ObjectProperty .
+
+:hasDefaultSearchProvider a owl:ObjectProperty .
+
+:hasDefendant a owl:ObjectProperty .
+
+:hasDefense a owl:ObjectProperty .
+
+:hasDefenseSpecialTeamsUnit a owl:ObjectProperty .
+
+:hasDelay a owl:ObjectProperty .
+
+:hasDelayEvent a owl:ObjectProperty .
+
+:hasDelayReason a owl:ObjectProperty .
+
+:hasDelivery a owl:ObjectProperty .
+
+:hasDesignAttribute a owl:ObjectProperty .
+
+:hasDesignCharacteristic a owl:ObjectProperty .
+
+:hasDestinationAirport a owl:ObjectProperty .
+
+:hasDeviceSide a owl:ObjectProperty .
+
+:hasDialogueLine a owl:ObjectProperty .
+
+:hasDirection a owl:ObjectProperty .
+
+:hasDirector a owl:ObjectProperty .
+
+:hasDiscount a owl:ObjectProperty .
+
+:hasDiscountedPrice a owl:ObjectProperty .
+
+:hasDisplay a owl:ObjectProperty .
+
+:hasDisplayOutputCapacity a owl:ObjectProperty .
+
+:hasDisplaySpecification a owl:ObjectProperty .
+
+:hasDistributionStatus a owl:ObjectProperty .
+
+:hasDuration a owl:ObjectProperty .
+
+:hasEasierScheduleThan a owl:ObjectProperty .
+
+:hasEditorialPick a owl:ObjectProperty .
+
+:hasEligibility a owl:ObjectProperty .
+
+:hasEligibilityCriteria a owl:ObjectProperty .
+
+:hasEligiblePurchaseCategory a owl:ObjectProperty .
+
+:hasEmailNewsletter a owl:ObjectProperty .
+
+:hasEmotion a owl:ObjectProperty .
+
+:hasEmotionalState a owl:ObjectProperty .
+
+:hasEnding a owl:ObjectProperty .
+
+:hasEpisode a owl:ObjectProperty .
+
+:hasEquityOwnership a owl:ObjectProperty .
+
+:hasErrorMessage a owl:ObjectProperty .
+
+:hasEventStatus a owl:ObjectProperty .
+
+:hasEvidenceOf a owl:ObjectProperty .
+
+:hasExchangeInfrastructure a owl:ObjectProperty .
+
+:hasExplanation a owl:ObjectProperty .
+
+:hasExposureMedium a owl:ObjectProperty .
+
+:hasExteriorComparison a owl:ObjectProperty .
+
+:hasFamilyMember a owl:ObjectProperty .
+
+:hasFather a owl:ObjectProperty .
+
+:hasFeature a owl:ObjectProperty .
+
+:hasFee a owl:ObjectProperty .
+
+:hasFellowStudent a owl:ObjectProperty .
+
+:hasFewAlternativeOptions a owl:ObjectProperty .
+
+:hasFiancee a owl:ObjectProperty .
+
+:hasFieldCondition a owl:ObjectProperty .
+
+:hasFightSequence a owl:ObjectProperty .
+
+:hasFilm a owl:ObjectProperty .
+
+:hasFilmCharacter a owl:ObjectProperty .
+
+:hasFilmGenre a owl:ObjectProperty .
+
+:hasFinancialRevenue a owl:ObjectProperty .
+
+:hasFirstCheckedBagBenefit a owl:ObjectProperty .
+
+:hasFirstLeg a owl:ObjectProperty .
+
+:hasFitCharacteristic a owl:ObjectProperty .
+
+:hasFollowUpFilm a owl:ObjectProperty .
+
+:hasFollowUpQuestion a owl:ObjectProperty .
+
+:hasFoodProduction a owl:ObjectProperty .
+
+:hasForeignTransactionFee a owl:ObjectProperty .
+
+:hasFormFactor a owl:ObjectProperty .
+
+:hasFranchise a owl:ObjectProperty .
+
+:hasFreeKick a owl:ObjectProperty .
+
+:hasFrequentFlyerProgram a owl:ObjectProperty .
+
+:hasFreshwaterSupply a owl:ObjectProperty .
+
+:hasFunction a owl:ObjectProperty .
+
+:hasFunds a owl:ObjectProperty .
+
+:hasGamePerformance a owl:ObjectProperty .
+
+:hasGenre a owl:ObjectProperty .
+
+:hasGoal a owl:ObjectProperty .
+
+:hasGoalEvent a owl:ObjectProperty .
+
+:hasGoalScorer a owl:ObjectProperty .
+
+:hasGoalScoringOpportunity a owl:ObjectProperty .
+
+:hasGoalkeeper a owl:ObjectProperty .
+
+:hasGrandchild a owl:ObjectProperty .
+
+:hasGrandmother a owl:ObjectProperty .
+
+:hasHardwarePort a owl:ObjectProperty .
+
+:hasHashtag a owl:ObjectProperty .
+
+:hasHomeRecordAgainst a owl:ObjectProperty .
+
+:hasHomeTeam a owl:ObjectProperty .
+
+:hasHomeland a owl:ObjectProperty .
+
+:hasHorrorSubgenre a owl:ObjectProperty .
+
+:hasHumidityLevel a owl:ObjectProperty .
+
+:hasIconicElement a owl:ObjectProperty .
+
+:hasIdenticalExteriorAs a owl:ObjectProperty .
+
+:hasImageCredit a owl:ObjectProperty .
+
+:hasImaginaryFriend a owl:ObjectProperty .
+
+:hasInFlightPurchaseDiscount a owl:ObjectProperty .
+
+:hasInjury a owl:ObjectProperty .
+
+:hasInput a owl:ObjectProperty .
+
+:hasInternalChange a owl:ObjectProperty .
+
+:hasIntroductoryAnnualFee a owl:ObjectProperty .
+
+:hasIntroductoryFee a owl:ObjectProperty .
+
+:hasIntroductoryFeeOffer a owl:ObjectProperty .
+
+:hasInvestigatingGroup a owl:ObjectProperty .
+
+:hasIssuer a owl:ObjectProperty .
+
+:hasKeyIngredient a owl:ObjectProperty .
+
+:hasKeyboard a owl:ObjectProperty .
+
+:hasKickoffTime a owl:ObjectProperty .
+
+:hasLayout a owl:ObjectProperty .
+
+:hasLedIndicator a owl:ObjectProperty .
+
+:hasLineOfCredit a owl:ObjectProperty .
+
+:hasLineup a owl:ObjectProperty .
+
+:hasLineupMember a owl:ObjectProperty .
+
+:hasLiquidationProcess a owl:ObjectProperty .
+
+:hasLiquidationSystem a owl:ObjectProperty .
+
+:hasLiquidationSystemOf a owl:ObjectProperty .
+
+:hasLiveUpdateFeed a owl:ObjectProperty .
+
+:hasLocation a owl:ObjectProperty .
+
+:hasLoser a owl:ObjectProperty .
+
+:hasLounge a owl:ObjectProperty .
+
+:hasLowestPrice a owl:ObjectProperty .
+
+:hasManufacturer a owl:ObjectProperty .
+
+:hasMarker a owl:ObjectProperty .
+
+:hasMatchDate a owl:ObjectProperty .
+
+:hasMatchDecision a owl:ObjectProperty .
+
+:hasMatchEvent a owl:ObjectProperty .
+
+:hasMatchHalf a owl:ObjectProperty .
+
+:hasMatchMinute a owl:ObjectProperty .
+
+:hasMatchResult a owl:ObjectProperty .
+
+:hasMatchSchedule a owl:ObjectProperty .
+
+:hasMatchScore a owl:ObjectProperty .
+
+:hasMatchScoreRecord a owl:ObjectProperty .
+
+:hasMatchStage a owl:ObjectProperty .
+
+:hasMatchStatus a owl:ObjectProperty .
+
+:hasMaterial a owl:ObjectProperty .
+
+:hasMaterialProperty a owl:ObjectProperty .
+
+:hasMeasurementFrequency a owl:ObjectProperty .
+
+:hasMeetingLocation a owl:ObjectProperty .
+
+:hasMember a owl:ObjectProperty .
+
+:hasMeshStructure a owl:ObjectProperty .
+
+:hasMicrophone a owl:ObjectProperty .
+
+:hasMonetaryAmount a owl:ObjectProperty .
+
+:hasMonetisationPractice a owl:ObjectProperty .
+
+:hasMother a owl:ObjectProperty .
+
+:hasMultiplierRange a owl:ObjectProperty .
+
+:hasNarrative a owl:ObjectProperty .
+
+:hasNationality a owl:ObjectProperty .
+
+:hasNegativeBalanceAllowance a owl:ObjectProperty .
+
+:hasNegativeBalanceLimit a owl:ObjectProperty .
+
+:hasNoiseCancellation a owl:ObjectProperty .
+
+:hasNothingToDoWith a owl:ObjectProperty .
+
+:hasOccupation a owl:ObjectProperty .
+
+:hasOdds a owl:ObjectProperty .
+
+:hasOffense a owl:ObjectProperty .
+
+:hasOffensiveUnit a owl:ObjectProperty .
+
+:hasOfficial a owl:ObjectProperty .
+
+:hasOfficialAttendanceRecord a owl:ObjectProperty .
+
+:hasOfficialChannel a owl:ObjectProperty .
+
+:hasOfficialStatement a owl:ObjectProperty .
+
+:hasOperatingSystem a owl:ObjectProperty .
+
+:hasOpponent a owl:ObjectProperty .
+
+:hasOpportunityFor a owl:ObjectProperty .
+
+:hasOrgan a owl:ObjectProperty .
+
+:hasOrigin a owl:ObjectProperty .
+
+:hasOriginAirport a owl:ObjectProperty .
+
+:hasOriginFilm a owl:ObjectProperty .
+
+:hasOutcome a owl:ObjectProperty .
+
+:hasOutcomeEvent a owl:ObjectProperty .
+
+:hasPairMember a owl:ObjectProperty .
+
+:hasPart a owl:ObjectProperty .
+
+:hasPartOfSeason a owl:ObjectProperty .
+
+:hasParticipant a owl:ObjectProperty .
+
+:hasParticipatingTeam a owl:ObjectProperty .
+
+:hasPartner a owl:ObjectProperty .
+
+:hasPayout a owl:ObjectProperty .
+
+:hasPerformance a owl:ObjectProperty .
+
+:hasPerformanceBonus a owl:ObjectProperty .
+
+:hasPerformanceBy a owl:ObjectProperty .
+
+:hasPerformanceComparison a owl:ObjectProperty .
+
+:hasPerformanceRank a owl:ObjectProperty .
+
+:hasPerformanceRating a owl:ObjectProperty .
+
+:hasPerformer a owl:ObjectProperty .
+
+:hasPersonTailed a owl:ObjectProperty .
+
+:hasPersonalityTrait a owl:ObjectProperty .
+
+:hasPhotograph a owl:ObjectProperty .
+
+:hasPitchCondition a owl:ObjectProperty .
+
+:hasPitchZone a owl:ObjectProperty .
+
+:hasPlacement a owl:ObjectProperty .
+
+:hasPlaintiff a owl:ObjectProperty .
+
+:hasPlayer a owl:ObjectProperty .
+
+:hasPlayingSurface a owl:ObjectProperty .
+
+:hasPlot a owl:ObjectProperty .
+
+:hasPlotElement a owl:ObjectProperty .
+
+:hasPlug a owl:ObjectProperty .
+
+:hasPort a owl:ObjectProperty .
+
+:hasPortabilityFeature a owl:ObjectProperty .
+
+:hasPosition a owl:ObjectProperty .
+
+:hasPossibleInjury a owl:ObjectProperty .
+
+:hasPossibleResult a owl:ObjectProperty .
+
+:hasPrecipitation a owl:ObjectProperty .
+
+:hasPredecessorProduct a owl:ObjectProperty .
+
+:hasPremise a owl:ObjectProperty .
+
+:hasPremiseBasedOnThoughtExperiment a owl:ObjectProperty .
+
+:hasPreparationAccount a owl:ObjectProperty .
+
+:hasPrequel a owl:ObjectProperty .
+
+:hasPrice a owl:ObjectProperty .
+
+:hasPriorityBoardingBenefit a owl:ObjectProperty .
+
+:hasPrivacyFeature a owl:ObjectProperty .
+
+:hasPrivacyNotice a owl:ObjectProperty .
+
+:hasPrivilege a owl:ObjectProperty .
+
+:hasProcessor a owl:ObjectProperty .
+
+:hasProduct a owl:ObjectProperty .
+
+:hasProductAttribute a owl:ObjectProperty .
+
+:hasProductDeal a owl:ObjectProperty .
+
+:hasProductDiscount a owl:ObjectProperty .
+
+:hasProductFeature a owl:ObjectProperty .
+
+:hasProductLine a owl:ObjectProperty .
+
+:hasProductModel a owl:ObjectProperty .
+
+:hasProductQuality a owl:ObjectProperty .
+
+:hasProductRating a owl:ObjectProperty .
+
+:hasProductSpecification a owl:ObjectProperty .
+
+:hasProductionDesign a owl:ObjectProperty .
+
+:hasProfessionalRole a owl:ObjectProperty .
+
+:hasPromoCode a owl:ObjectProperty .
+
+:hasPublicAnnouncementPlan a owl:ObjectProperty .
+
+:hasPublicStatement a owl:ObjectProperty .
+
+:hasPurchaseApr a owl:ObjectProperty .
+
+:hasQualificationCondition a owl:ObjectProperty .
+
+:hasQualificationSpot a owl:ObjectProperty .
+
+:hasQualityAssessment a owl:ObjectProperty .
+
+:hasQualityTest a owl:ObjectProperty .
+
+:hasQuarterback a owl:ObjectProperty .
+
+:hasQuestionMeaning a owl:ObjectProperty .
+
+:hasRate a owl:ObjectProperty .
+
+:hasRating a owl:ObjectProperty .
+
+:hasReason a owl:ObjectProperty .
+
+:hasRecallCertainty a owl:ObjectProperty .
+
+:hasRecognition a owl:ObjectProperty .
+
+:hasRecommendation a owl:ObjectProperty .
+
+:hasReferee a owl:ObjectProperty .
+
+:hasRelationshipWith a owl:ObjectProperty .
+
+:hasRemakeOf a owl:ObjectProperty .
+
+:hasReminderForMatch a owl:ObjectProperty .
+
+:hasRescheduleReason a owl:ObjectProperty .
+
+:hasRescheduledTime a owl:ObjectProperty .
+
+:hasResearchAffiliation a owl:ObjectProperty .
+
+:hasResearchField a owl:ObjectProperty .
+
+:hasResearchFocus a owl:ObjectProperty .
+
+:hasResearchTeam a owl:ObjectProperty .
+
+:hasResult a owl:ObjectProperty .
+
+:hasRetailSaleEvent a owl:ObjectProperty .
+
+:hasReturnLeg a owl:ObjectProperty .
+
+:hasRevenue a owl:ObjectProperty .
+
+:hasReview a owl:ObjectProperty .
+
+:hasReviewComment a owl:ObjectProperty .
+
+:hasRewardCurrency a owl:ObjectProperty .
+
+:hasRewardMiles a owl:ObjectProperty .
+
+:hasRewardRate a owl:ObjectProperty .
+
+:hasRewardsProgram a owl:ObjectProperty .
+
+:hasRewardsStructure a owl:ObjectProperty .
+
+:hasRole a owl:ObjectProperty .
+
+:hasRoleIn a owl:ObjectProperty .
+
+:hasRoleInMatch a owl:ObjectProperty .
+
+:hasRomanticRelationshipWith a owl:ObjectProperty .
+
+:hasRoof a owl:ObjectProperty .
+
+:hasRoster a owl:ObjectProperty .
+
+:hasRosterRestriction a owl:ObjectProperty .
+
+:hasRunningTime a owl:ObjectProperty .
+
+:hasSafetyAssessment a owl:ObjectProperty .
+
+:hasSalary a owl:ObjectProperty .
+
+:hasSalaryBoost a owl:ObjectProperty .
+
+:hasSalaryMultiplier a owl:ObjectProperty .
+
+:hasSaltContent a owl:ObjectProperty .
+
+:hasSamePrivilegeAs a owl:ObjectProperty .
+
+:hasScareElement a owl:ObjectProperty .
+
+:hasSchedule a owl:ObjectProperty .
+
+:hasScheduledDay a owl:ObjectProperty .
+
+:hasScheduledTimeOfDay a owl:ObjectProperty .
+
+:hasScore a owl:ObjectProperty .
+
+:hasScoreAtMinute a owl:ObjectProperty .
+
+:hasScoreline a owl:ObjectProperty .
+
+:hasScoringCategory a owl:ObjectProperty .
+
+:hasScoringChance a owl:ObjectProperty .
+
+:hasScoringPlay a owl:ObjectProperty .
+
+:hasScoringRule a owl:ObjectProperty .
+
+:hasScoringSystem a owl:ObjectProperty .
+
+:hasScreenAreaBenefit a owl:ObjectProperty .
+
+:hasScreenSetting a owl:ObjectProperty .
+
+:hasScreenTechnology a owl:ObjectProperty .
+
+:hasSearchQuery a owl:ObjectProperty .
+
+:hasSearchQuerySubstitution a owl:ObjectProperty .
+
+:hasSearchResult a owl:ObjectProperty .
+
+:hasSeason a owl:ObjectProperty .
+
+:hasSeasonEvaluation a owl:ObjectProperty .
+
+:hasSeatingArea a owl:ObjectProperty .
+
+:hasSecondLeg a owl:ObjectProperty .
+
+:hasSecretary a owl:ObjectProperty .
+
+:hasSequel a owl:ObjectProperty .
+
+:hasSeriesEntry a owl:ObjectProperty .
+
+:hasServer a owl:ObjectProperty .
+
+:hasSettingLocation a owl:ObjectProperty .
+
+:hasSeverity a owl:ObjectProperty .
+
+:hasSideComponent a owl:ObjectProperty .
+
+:hasSize a owl:ObjectProperty .
+
+:hasSocialMediaHandle a owl:ObjectProperty .
+
+:hasSoftwareFeature a owl:ObjectProperty .
+
+:hasSoftwareFeatureToggle a owl:ObjectProperty .
+
+:hasSoftwareUpdate a owl:ObjectProperty .
+
+:hasSoundQuality a owl:ObjectProperty .
+
+:hasSoundtrack a owl:ObjectProperty .
+
+:hasSpeaker a owl:ObjectProperty .
+
+:hasSpecification a owl:ObjectProperty .
+
+:hasSponsor a owl:ObjectProperty .
+
+:hasSport a owl:ObjectProperty .
+
+:hasSquadMember a owl:ObjectProperty .
+
+:hasStage a owl:ObjectProperty .
+
+:hasStageOfTournament a owl:ObjectProperty .
+
+:hasStakeSize a owl:ObjectProperty .
+
+:hasStartMonth a owl:ObjectProperty .
+
+:hasStartingLineup a owl:ObjectProperty .
+
+:hasStartingPlayer a owl:ObjectProperty .
+
+:hasStatementStatus a owl:ObjectProperty .
+
+:hasStatisticalCategory a owl:ObjectProperty .
+
+:hasStatusUpdate a owl:ObjectProperty .
+
+:hasStorageChamber a owl:ObjectProperty .
+
+:hasStory a owl:ObjectProperty .
+
+:hasStreamingPlatform a owl:ObjectProperty .
+
+:hasSubject a owl:ObjectProperty .
+
+:hasSubscriptionRequest a owl:ObjectProperty .
+
+:hasSubsequentPlayoffMatchup a owl:ObjectProperty .
+
+:hasSubstitution a owl:ObjectProperty .
+
+:hasSupporters a owl:ObjectProperty .
+
+:hasSurfaceCondition a owl:ObjectProperty .
+
+:hasTeam a owl:ObjectProperty .
+
+:hasTeamMate a owl:ObjectProperty .
+
+:hasTeamMember a owl:ObjectProperty .
+
+:hasTechnicalAspect a owl:ObjectProperty .
+
+:hasTechnicalAttribution a owl:ObjectProperty .
+
+:hasTelevisionSeason a owl:ObjectProperty .
+
+:hasTestCondition a owl:ObjectProperty .
+
+:hasTestimony a owl:ObjectProperty .
+
+:hasThematicElement a owl:ObjectProperty .
+
+:hasTheme a owl:ObjectProperty .
+
+:hasTicketRequirement a owl:ObjectProperty .
+
+:hasTie a owl:ObjectProperty .
+
+:hasTitle a owl:ObjectProperty .
+
+:hasTone a owl:ObjectProperty .
+
+:hasTopUpgradePick a owl:ObjectProperty .
+
+:hasTouchdownToInterceptionRatio a owl:ObjectProperty .
+
+:hasTrader a owl:ObjectProperty .
+
+:hasTradingAccount a owl:ObjectProperty .
+
+:hasTransportMode a owl:ObjectProperty .
+
+:hasTrend a owl:ObjectProperty .
+
+:hasTripType a owl:ObjectProperty .
+
+:hasUbiquity a owl:ObjectProperty .
+
+:hasUncertaintyLevel a owl:ObjectProperty .
+
+:hasUnderwriter a owl:ObjectProperty .
+
+:hasUsageConstraint a owl:ObjectProperty .
+
+:hasUsbCPort a owl:ObjectProperty .
+
+:hasVacation a owl:ObjectProperty .
+
+:hasVegetation a owl:ObjectProperty .
+
+:hasVehicleTire a owl:ObjectProperty .
+
+:hasVenue a owl:ObjectProperty .
+
+:hasVerificationTarget a owl:ObjectProperty .
+
+:hasVersion a owl:ObjectProperty .
+
+:hasViabilityStatus a owl:ObjectProperty .
+
+:hasVisualStyle a owl:ObjectProperty .
+
+:hasWaterAbsorptionCapacity a owl:ObjectProperty .
+
+:hasWaterOutputCapacity a owl:ObjectProperty .
+
+:hasWaterResistanceRating a owl:ObjectProperty .
+
+:hasWeakness a owl:ObjectProperty .
+
+:hasWeatherCondition a owl:ObjectProperty .
+
+:hasWebsite a owl:ObjectProperty .
+
+:hasWelcomeBonus a owl:ObjectProperty .
+
+:hasWinner a owl:ObjectProperty .
+
+:hasWirelessRange a owl:ObjectProperty .
+
+:heardBy a owl:ObjectProperty .
+
+:heatedBy a owl:ObjectProperty .
+
+:heats a owl:ObjectProperty .
+
+:heldBelief a owl:ObjectProperty .
+
+:heldByAccountHolder a owl:ObjectProperty .
+
+:heldByOrganization a owl:ObjectProperty .
+
+:helpsCommunity a owl:ObjectProperty .
+
+:helpsQualifyTeam a owl:ObjectProperty .
+
+:helpsReduceTemperature a owl:ObjectProperty .
+
+:helpsRestoreClub a owl:ObjectProperty .
+
+:hitPostWithShot a owl:ObjectProperty .
+
+:holdsAccount a owl:ObjectProperty .
+
+:holdsAccountAt a owl:ObjectProperty .
+
+:holdsAccountWith a owl:ObjectProperty .
+
+:holdsCollateral a owl:ObjectProperty .
+
+:holdsCreditCard a owl:ObjectProperty .
+
+:holdsCustomerFunds a owl:ObjectProperty .
+
+:holdsDevice a owl:ObjectProperty .
+
+:holdsEquityStake a owl:ObjectProperty .
+
+:holdsExecutiveRole a owl:ObjectProperty .
+
+:holdsInsuranceCoverage a owl:ObjectProperty .
+
+:holdsInsuranceFund a owl:ObjectProperty .
+
+:holdsPosition a owl:ObjectProperty .
+
+:holdsPositionAt a owl:ObjectProperty .
+
+:holdsPrivilege a owl:ObjectProperty .
+
+:holdsRole a owl:ObjectProperty .
+
+:holdsRoleAs a owl:ObjectProperty .
+
+:holdsSeed a owl:ObjectProperty .
+
+:holdsShare a owl:ObjectProperty .
+
+:holdsTradingAccount a owl:ObjectProperty .
+
+:holidayCompanion a owl:ObjectProperty .
+
+:homeTeam a owl:ObjectProperty .
+
+:homeTeamOf a owl:ObjectProperty .
+
+:hopesForLeniency a owl:ObjectProperty .
+
+:hostedBy a owl:ObjectProperty .
+
+:hostedEvent a owl:ObjectProperty .
+
+:hosts a owl:ObjectProperty .
+
+:hostsMatch a owl:ObjectProperty .
+
+:hostsTeam a owl:ObjectProperty .
+
+:housedAt a owl:ObjectProperty .
+
+:housesPatient a owl:ObjectProperty .
+
+:huntedByCharacterGroup a owl:ObjectProperty .
+
+:identifiesAction a owl:ObjectProperty .
+
+:identifiesInformationNeed a owl:ObjectProperty .
+
+:identifiesTechnology a owl:ObjectProperty .
+
+:ignores a owl:ObjectProperty .
+
+:imageCredit a owl:ObjectProperty .
+
+:imaginesWorld a owl:ObjectProperty .
+
+:impactsWaterUseOf a owl:ObjectProperty .
+
+:implementedInLanguage a owl:ObjectProperty .
+
+:implementsToggle a owl:ObjectProperty .
+
+:impressedBy a owl:ObjectProperty .
+
+:improvedDuringSeason a owl:ObjectProperty .
+
+:improvesAgriculturalPractice a owl:ObjectProperty .
+
+:inFilm a owl:ObjectProperty .
+
+:includedInGuide a owl:ObjectProperty .
+
+:includesAccessory a owl:ObjectProperty .
+
+:includesBaggageBenefit a owl:ObjectProperty .
+
+:includesBenefit a owl:ObjectProperty .
+
+:includesDataCategory a owl:ObjectProperty .
+
+:includesFieldGoal a owl:ObjectProperty .
+
+:includesFilm a owl:ObjectProperty .
+
+:includesItem a owl:ObjectProperty .
+
+:includesPlayer a owl:ObjectProperty .
+
+:includesProduct a owl:ObjectProperty .
+
+:includesProductCategory a owl:ObjectProperty .
+
+:includesSegment a owl:ObjectProperty .
+
+:includesService a owl:ObjectProperty .
+
+:includesSetting a owl:ObjectProperty .
+
+:includesTaxesAndFees a owl:ObjectProperty .
+
+:increasedToAmount a owl:ObjectProperty .
+
+:increasesBulkOf a owl:ObjectProperty .
+
+:increasesProperty a owl:ObjectProperty .
+
+:increasesWaterAbsorptionCapacity a owl:ObjectProperty .
+
+:incursLoss a owl:ObjectProperty .
+
+:indexes a owl:ObjectProperty .
+
+:indulgesIn a owl:ObjectProperty .
+
+:influencedBy a owl:ObjectProperty .
+
+:influences a owl:ObjectProperty .
+
+:influencesToneOf a owl:ObjectProperty .
+
+:informsOf a owl:ObjectProperty .
+
+:informsPerson a owl:ObjectProperty .
+
+:initiatesLiquidation a owl:ObjectProperty .
+
+:inspiredBy a owl:ObjectProperty .
+
+:inspiredByPersonalExperience a owl:ObjectProperty .
+
+:inspiredWork a owl:ObjectProperty .
+
+:inspiresAdditionalGreatArt a owl:ObjectProperty .
+
+:inspiresArt a owl:ObjectProperty .
+
+:instructed a owl:ObjectProperty .
+
+:instructedToPreventLiquidation a owl:ObjectProperty .
+
+:instructedToStallLawyers a owl:ObjectProperty .
+
+:instructsToContact a owl:ObjectProperty .
+
+:insuresVehicle a owl:ObjectProperty .
+
+:integratedInto a owl:ObjectProperty .
+
+:integratesWith a owl:ObjectProperty .
+
+:interactsWith a owl:ObjectProperty .
+
+:interrupts a owl:ObjectProperty .
+
+:introducedInVersion a owl:ObjectProperty .
+
+:investigates a owl:ObjectProperty .
+
+:investigatesArea a owl:ObjectProperty .
+
+:invitedToEvent a owl:ObjectProperty .
+
+:invitedToLocation a owl:ObjectProperty .
+
+:invitedToMeet a owl:ObjectProperty .
+
+:invites a owl:ObjectProperty .
+
+:involvedInCollapseOf a owl:ObjectProperty .
+
+:involvesAbsentPlayer a owl:ObjectProperty .
+
+:involvesActivity a owl:ObjectProperty .
+
+:involvesAsset a owl:ObjectProperty .
+
+:involvesChargeOf a owl:ObjectProperty .
+
+:involvesClub a owl:ObjectProperty .
+
+:involvesCollateral a owl:ObjectProperty .
+
+:involvesConflict a owl:ObjectProperty .
+
+:involvesEntity a owl:ObjectProperty .
+
+:involvesFan a owl:ObjectProperty .
+
+:involvesFuturesTrade a owl:ObjectProperty .
+
+:involvesLossOfAbility a owl:ObjectProperty .
+
+:involvesMatches a owl:ObjectProperty .
+
+:involvesMaterial a owl:ObjectProperty .
+
+:involvesObject a owl:ObjectProperty .
+
+:involvesOrganization a owl:ObjectProperty .
+
+:involvesParticipant a owl:ObjectProperty .
+
+:involvesPerson a owl:ObjectProperty .
+
+:involvesPlayer a owl:ObjectProperty .
+
+:involvesProcess a owl:ObjectProperty .
+
+:involvesProduct a owl:ObjectProperty .
+
+:involvesRetailSaleEvent a owl:ObjectProperty .
+
+:involvesScoringMechanism a owl:ObjectProperty .
+
+:involvesTeam a owl:ObjectProperty .
+
+:involvesTechnologyReview a owl:ObjectProperty .
+
+:involvesWeatherCondition a owl:ObjectProperty .
+
+:isAbsentFromSquad a owl:ObjectProperty .
+
+:isAccessoryFor a owl:ObjectProperty .
+
+:isAccessoryOf a owl:ObjectProperty .
+
+:isAccompaniedBy a owl:ObjectProperty .
+
+:isAdaptationOf a owl:ObjectProperty .
+
+:isAddressedTo a owl:ObjectProperty .
+
+:isAlternativeTo a owl:ObjectProperty .
+
+:isAlternativeToContestFormat a owl:ObjectProperty .
+
+:isAmbassadorFor a owl:ObjectProperty .
+
+:isAreaOfResponsibilityFor a owl:ObjectProperty .
+
+:isAssessedByCriticism a owl:ObjectProperty .
+
+:isAvailableOn a owl:ObjectProperty .
+
+:isBasedOnReality a owl:ObjectProperty .
+
+:isBasementOf a owl:ObjectProperty .
+
+:isBenefitOfCardholder a owl:ObjectProperty .
+
+:isBestOptionFor a owl:ObjectProperty .
+
+:isBestPhotographerIn a owl:ObjectProperty .
+
+:isBeyondComprehensionOf a owl:ObjectProperty .
+
+:isBilledPer a owl:ObjectProperty .
+
+:isBlamedBy a owl:ObjectProperty .
+
+:isBookedBy a owl:ObjectProperty .
+
+:isBrandOf a owl:ObjectProperty .
+
+:isBrotherOf a owl:ObjectProperty .
+
+:isBuiltInTo a owl:ObjectProperty .
+
+:isBundledWithDevice a owl:ObjectProperty .
+
+:isCalled a owl:ObjectProperty .
+
+:isCandidateForAward a owl:ObjectProperty .
+
+:isCapturedBy a owl:ObjectProperty .
+
+:isCaretakerOf a owl:ObjectProperty .
+
+:isCentralTo a owl:ObjectProperty .
+
+:isChargedBy a owl:ObjectProperty .
+
+:isChiefTechnologyOfficerOf a owl:ObjectProperty .
+
+:isClassifiedAs a owl:ObjectProperty .
+
+:isCoachedBy a owl:ObjectProperty .
+
+:isComparedToFilm a owl:ObjectProperty .
+
+:isCompatibleWith a owl:ObjectProperty .
+
+:isCompatibleWithOperatingSystem a owl:ObjectProperty .
+
+:isCompatibleWithStandard a owl:ObjectProperty .
+
+:isComponentOf a owl:ObjectProperty .
+
+:isConsideredAs a owl:ObjectProperty .
+
+:isCustomerOf a owl:ObjectProperty .
+
+:isDaughterOf a owl:ObjectProperty .
+
+:isDebutFeatureOf a owl:ObjectProperty .
+
+:isDebutFilmOf a owl:ObjectProperty .
+
+:isDeclinedBy a owl:ObjectProperty .
+
+:isDefaultApplicationFor a owl:ObjectProperty .
+
+:isDefaultFor a owl:ObjectProperty .
+
+:isDefensiveStyle a owl:ObjectProperty .
+
+:isDesignedBy a owl:ObjectProperty .
+
+:isDistinguishedFrom a owl:ObjectProperty .
+
+:isDrenchedIn a owl:ObjectProperty .
+
+:isEditionOfSaleEvent a owl:ObjectProperty .
+
+:isEditorialPick a owl:ObjectProperty .
+
+:isEditorialPickOf a owl:ObjectProperty .
+
+:isEligibleForAward a owl:ObjectProperty .
+
+:isEnabledForDevice a owl:ObjectProperty .
+
+:isEngineeredBy a owl:ObjectProperty .
+
+:isExternalPeripheralOf a owl:ObjectProperty .
+
+:isFanOf a owl:ObjectProperty .
+
+:isFatherOf a owl:ObjectProperty .
+
+:isFavoriteForAward a owl:ObjectProperty .
+
+:isFavoriteOf a owl:ObjectProperty .
+
+:isFavoritePickOf a owl:ObjectProperty .
+
+:isFeatureOf a owl:ObjectProperty .
+
+:isFianceeOf a owl:ObjectProperty .
+
+:isFinalSeasonOf a owl:ObjectProperty .
+
+:isFirstExampleOf a owl:ObjectProperty .
+
+:isFollowedBy a owl:ObjectProperty .
+
+:isFrustratedWith a owl:ObjectProperty .
+
+:isGoodDeal a owl:ObjectProperty .
+
+:isHeadCoachOf a owl:ObjectProperty .
+
+:isHostOf a owl:ObjectProperty .
+
+:isHostTo a owl:ObjectProperty .
+
+:isHostedIn a owl:ObjectProperty .
+
+:isImprovedVersionOf a owl:ObjectProperty .
+
+:isInStartingLineup a owl:ObjectProperty .
+
+:isIndependentOf a owl:ObjectProperty .
+
+:isInfluencedBy a owl:ObjectProperty .
+
+:isInfluentialWork a owl:ObjectProperty .
+
+:isInformedBy a owl:ObjectProperty .
+
+:isInterimCoachOf a owl:ObjectProperty .
+
+:isInvolvedIn a owl:ObjectProperty .
+
+:isJustifiablyRelatedTo a owl:ObjectProperty .
+
+:isLargerThan a owl:ObjectProperty .
+
+:isLargerVersionOf a owl:ObjectProperty .
+
+:isLegOf a owl:ObjectProperty .
+
+:isLocatedAt a owl:ObjectProperty .
+
+:isLongshot a owl:ObjectProperty .
+
+:isLongshotForAward a owl:ObjectProperty .
+
+:isLowestPriceFor a owl:ObjectProperty .
+
+:isMadeByBrand a owl:ObjectProperty .
+
+:isMadeFromMaterial a owl:ObjectProperty .
+
+:isMadePublic a owl:ObjectProperty .
+
+:isManufacturedBy a owl:ObjectProperty .
+
+:isMarriedTo a owl:ObjectProperty .
+
+:isMarrying a owl:ObjectProperty .
+
+:isMatchBetween a owl:ObjectProperty .
+
+:isMaterialOf a owl:ObjectProperty .
+
+:isMemberOf a owl:ObjectProperty .
+
+:isMemberOfFamily a owl:ObjectProperty .
+
+:isMemberOfTeam a owl:ObjectProperty .
+
+:isMentionedInConversation a owl:ObjectProperty .
+
+:isMotherOf a owl:ObjectProperty .
+
+:isNecessaryForSurvivalOf a owl:ObjectProperty .
+
+:isNeededBy a owl:ObjectProperty .
+
+:isNot a owl:ObjectProperty .
+
+:isNotSuitableForWorkload a owl:ObjectProperty .
+
+:isOfferedBy a owl:ObjectProperty .
+
+:isOnBoardVessel a owl:ObjectProperty .
+
+:isOnSaleAt a owl:ObjectProperty .
+
+:isOrganisedBy a owl:ObjectProperty .
+
+:isOrganizedBy a owl:ObjectProperty .
+
+:isPartOfCompetition a owl:ObjectProperty .
+
+:isPartOfDeal a owl:ObjectProperty .
+
+:isPartOfRewardsProgram a owl:ObjectProperty .
+
+:isPartOfRound a owl:ObjectProperty .
+
+:isPartOfSaleEvent a owl:ObjectProperty .
+
+:isPartOfSeries a owl:ObjectProperty .
+
+:isPartOfTeam a owl:ObjectProperty .
+
+:isPartyToLawsuit a owl:ObjectProperty .
+
+:isPerkOf a owl:ObjectProperty .
+
+:isPlayedBy a owl:ObjectProperty .
+
+:isPreferredBy a owl:ObjectProperty .
+
+:isProcessorIn a owl:ObjectProperty .
+
+:isProducedBy a owl:ObjectProperty .
+
+:isProposedToBy a owl:ObjectProperty .
+
+:isPublishedAs a owl:ObjectProperty .
+
+:isQuarterfinalistIn a owl:ObjectProperty .
+
+:isRealLifeCounterpartOf a owl:ObjectProperty .
+
+:isRecommendedBy a owl:ObjectProperty .
+
+:isRecommendedFilm a owl:ObjectProperty .
+
+:isRecommendedFor a owl:ObjectProperty .
+
+:isRecommendedForFansOf a owl:ObjectProperty .
+
+:isRecommendedIn a owl:ObjectProperty .
+
+:isRecommendedOption a owl:ObjectProperty .
+
+:isReigningChampionOf a owl:ObjectProperty .
+
+:isReleasedBy a owl:ObjectProperty .
+
+:isReluctantToAccept a owl:ObjectProperty .
+
+:isRememberedByPublic a owl:ObjectProperty .
+
+:isRescheduledTo a owl:ObjectProperty .
+
+:isReturnLegOf a owl:ObjectProperty .
+
+:isRosterMemberOf a owl:ObjectProperty .
+
+:isRumoredToBeCancelled a owl:ObjectProperty .
+
+:isRumoredVersionOf a owl:ObjectProperty .
+
+:isRunBy a owl:ObjectProperty .
+
+:isScheduledForDate a owl:ObjectProperty .
+
+:isSeasonOf a owl:ObjectProperty .
+
+:isSeedInConference a owl:ObjectProperty .
+
+:isSelectingMaterialFor a owl:ObjectProperty .
+
+:isSequelOf a owl:ObjectProperty .
+
+:isSetInLocation a owl:ObjectProperty .
+
+:isSidelinedBy a owl:ObjectProperty .
+
+:isSimilarTo a owl:ObjectProperty .
+
+:isSimplerThan a owl:ObjectProperty .
+
+:isSmallerThan a owl:ObjectProperty .
+
+:isSourceOfCapture a owl:ObjectProperty .
+
+:isSpeculatedBy a owl:ObjectProperty .
+
+:isSpouseOf a owl:ObjectProperty .
+
+:isStageOf a owl:ObjectProperty .
+
+:isStapleOfList a owl:ObjectProperty .
+
+:isStatedBy a owl:ObjectProperty .
+
+:isStreamedOn a owl:ObjectProperty .
+
+:isStudentOf a owl:ObjectProperty .
+
+:isSubjectOfCriticism a owl:ObjectProperty .
+
+:isSubjectOfDecision a owl:ObjectProperty .
+
+:isSubjectOfGuide a owl:ObjectProperty .
+
+:isSubjectOfMeme a owl:ObjectProperty .
+
+:isSuitableFor a owl:ObjectProperty .
+
+:isSuitableForWorkload a owl:ObjectProperty .
+
+:isSuspectOf a owl:ObjectProperty .
+
+:isTeamMemberOf a owl:ObjectProperty .
+
+:isTeammateOf a owl:ObjectProperty .
+
+:isToldAbout a owl:ObjectProperty .
+
+:isTopUpgradePickIn a owl:ObjectProperty .
+
+:isUnkindTo a owl:ObjectProperty .
+
+:isUpgradeOf a owl:ObjectProperty .
+
+:isUpgradeOver a owl:ObjectProperty .
+
+:isUsedByCardholder a owl:ObjectProperty .
+
+:isUsedToMatch a owl:ObjectProperty .
+
+:isVulnerableTo a owl:ObjectProperty .
+
+:isWithdrawalRestrictedFrom a owl:ObjectProperty .
+
+:issuedBy a owl:ObjectProperty .
+
+:issuedByAirline a owl:ObjectProperty .
+
+:issuedByPublication a owl:ObjectProperty .
+
+:issuedToCustomer a owl:ObjectProperty .
+
+:issuesQuery a owl:ObjectProperty .
+
+:judgedBy a owl:ObjectProperty .
+
+:kidnaps a owl:ObjectProperty .
+
+:knowsSurprise a owl:ObjectProperty .
+
+:lacksEnoughOf a owl:ObjectProperty .
+
+:lacksFeature a owl:ObjectProperty .
+
+:lacksResource a owl:ObjectProperty .
+
+:leads a owl:ObjectProperty .
+
+:leadsLeagueIn a owl:ObjectProperty .
+
+:leadsTeam a owl:ObjectProperty .
+
+:leadsToConsequence a owl:ObjectProperty .
+
+:leagueOfClub a owl:ObjectProperty .
+
+:leakedImagesTo a owl:ObjectProperty .
+
+:learnsOf a owl:ObjectProperty .
+
+:leaves a owl:ObjectProperty .
+
+:leavesPossibilityOpenFor a owl:ObjectProperty .
+
+:ledBy a owl:ObjectProperty .
+
+:licensedUnder a owl:ObjectProperty .
+
+:limitsLosses a owl:ObjectProperty .
+
+:lineupIncludes a owl:ObjectProperty .
+
+:lineupIncludesPlayer a owl:ObjectProperty .
+
+:linkedToRetailer a owl:ObjectProperty .
+
+:liquidatedOnExchange a owl:ObjectProperty .
+
+:liquidatesCollateral a owl:ObjectProperty .
+
+:liquidationTargetAccount a owl:ObjectProperty .
+
+:listedInLineupOf a owl:ObjectProperty .
+
+:listsToken a owl:ObjectProperty .
+
+:livesBetweenBetEnds a owl:ObjectProperty .
+
+:livesIn a owl:ObjectProperty .
+
+:lobbiesForDefaultPlacement a owl:ObjectProperty .
+
+:locatedAcrossFrom a owl:ObjectProperty .
+
+:locatedAdjacentTo a owl:ObjectProperty .
+
+:locatedAt a owl:ObjectProperty .
+
+:locatedIn a owl:ObjectProperty .
+
+:locatedInArea a owl:ObjectProperty .
+
+:locatedInCity a owl:ObjectProperty .
+
+:locatedInContainer a owl:ObjectProperty .
+
+:locatedInCountry a owl:ObjectProperty .
+
+:locatedInOffice a owl:ObjectProperty .
+
+:locatedInPlace a owl:ObjectProperty .
+
+:locatedInRegion a owl:ObjectProperty .
+
+:locatedInStands a owl:ObjectProperty .
+
+:locatedOn a owl:ObjectProperty .
+
+:locatedOnBackOf a owl:ObjectProperty .
+
+:locatedOnDeviceSide a owl:ObjectProperty .
+
+:lures a owl:ObjectProperty .
+
+:madeBy a owl:ObjectProperty .
+
+:madeByOfficial a owl:ObjectProperty .
+
+:madeByResearcher a owl:ObjectProperty .
+
+:madeByVoter a owl:ObjectProperty .
+
+:madeClaimAbout a owl:ObjectProperty .
+
+:madeDecision a owl:ObjectProperty .
+
+:madeFromMaterial a owl:ObjectProperty .
+
+:madeOfMaterial a owl:ObjectProperty .
+
+:madePublicStatement a owl:ObjectProperty .
+
+:madeRunFor a owl:ObjectProperty .
+
+:madeStatement a owl:ObjectProperty .
+
+:maintains a owl:ObjectProperty .
+
+:maintainsIndex a owl:ObjectProperty .
+
+:maintainsReadinessState a owl:ObjectProperty .
+
+:makesClaim a owl:ObjectProperty .
+
+:makesDecision a owl:ObjectProperty .
+
+:makesPassTo a owl:ObjectProperty .
+
+:makesPublicStatement a owl:ObjectProperty .
+
+:makesRequestTo a owl:ObjectProperty .
+
+:makesStatement a owl:ObjectProperty .
+
+:makesSuspect a owl:ObjectProperty .
+
+:managedByCoach a owl:ObjectProperty .
+
+:managesRisk a owl:ObjectProperty .
+
+:managesTeam a owl:ObjectProperty .
+
+:manipulates a owl:ObjectProperty .
+
+:manipulatesSearchQueries a owl:ObjectProperty .
+
+:manufacturedBy a owl:ObjectProperty .
+
+:manufacturesProduct a owl:ObjectProperty .
+
+:marks a owl:ObjectProperty .
+
+:matches a owl:ObjectProperty .
+
+:matchesPriceOfSaleEvent a owl:ObjectProperty .
+
+:matchesTo a owl:ObjectProperty .
+
+:matchesTypedQueryTerms a owl:ObjectProperty .
+
+:maximises a owl:ObjectProperty .
+
+:mayBeCalledOff a owl:ObjectProperty .
+
+:mayBeCancelled a owl:ObjectProperty .
+
+:mayBePostponed a owl:ObjectProperty .
+
+:measuredPerUnitOf a owl:ObjectProperty .
+
+:measuresAmountOf a owl:ObjectProperty .
+
+:meets a owl:ObjectProperty .
+
+:memberOf a owl:ObjectProperty .
+
+:memberOfFamily a owl:ObjectProperty .
+
+:memberOfTeam a owl:ObjectProperty .
+
+:memoSubject a owl:ObjectProperty .
+
+:mentionedBy a owl:ObjectProperty .
+
+:mentions a owl:ObjectProperty .
+
+:mentionsBrand a owl:ObjectProperty .
+
+:mentionsBuyingGuide a owl:ObjectProperty .
+
+:mentionsEntity a owl:ObjectProperty .
+
+:mentionsEvent a owl:ObjectProperty .
+
+:mentionsIndividual a owl:ObjectProperty .
+
+:mentionsProduct a owl:ObjectProperty .
+
+:mentionsRetailSaleEvent a owl:ObjectProperty .
+
+:mentionsTeam a owl:ObjectProperty .
+
+:mergesWith a owl:ObjectProperty .
+
+:metPerson a owl:ObjectProperty .
+
+:metWith a owl:ObjectProperty .
+
+:mimics a owl:ObjectProperty .
+
+:minimizesLosses a owl:ObjectProperty .
+
+:misinterpretsEvidence a owl:ObjectProperty .
+
+:misrepresentsAmount a owl:ObjectProperty .
+
+:mitigatesClimateChange a owl:ObjectProperty .
+
+:mixedInto a owl:ObjectProperty .
+
+:mixedWith a owl:ObjectProperty .
+
+:modelledForBrand a owl:ObjectProperty .
+
+:modelledForMagazine a owl:ObjectProperty .
+
+:monitorsRetailSaleEvent a owl:ObjectProperty .
+
+:monitorsStatistic a owl:ObjectProperty .
+
+:moreLikelyToAllowControl a owl:ObjectProperty .
+
+:moreNegativeThan a owl:ObjectProperty .
+
+:motivatedByFearOfIncarceration a owl:ObjectProperty .
+
+:mourns a owl:ObjectProperty .
+
+:movedFromAccount a owl:ObjectProperty .
+
+:movesIntoHomeOf a owl:ObjectProperty .
+
+:movesToCountry a owl:ObjectProperty .
+
+:multipliesByRandomNumber a owl:ObjectProperty .
+
+:mustProveViolationOfLaw a owl:ObjectProperty .
+
+:mustReach a owl:ObjectProperty .
+
+:mustVerifyBefore a owl:ObjectProperty .
+
+:narrativeShiftedTo a owl:ObjectProperty .
+
+:n32946be65033476193ed7d487ca5f7fcb1 a owl:Class .
+
+:n32946be65033476193ed7d487ca5f7fcb5 a owl:Class .
+
+:nearestToScoring a owl:ObjectProperty .
+
+:needs a owl:ObjectProperty .
+
+:needsCharging a owl:ObjectProperty .
+
+:needsPerformanceFrom a owl:ObjectProperty .
+
+:needsToTest a owl:ObjectProperty .
+
+:nestedWithin a owl:ObjectProperty .
+
+:objectedTo a owl:ObjectProperty .
+
+:observed a owl:ObjectProperty .
+
+:observedInDatabase a owl:ObjectProperty .
+
+:occupiesSeat a owl:ObjectProperty .
+
+:occupiesSlot a owl:ObjectProperty .
+
+:occurredAt a owl:ObjectProperty .
+
+:occurredBefore a owl:ObjectProperty .
+
+:occurredDuring a owl:ObjectProperty .
+
+:occurredDuringHalf a owl:ObjectProperty .
+
+:occurredDuringMatch a owl:ObjectProperty .
+
+:occurredDuringPeriod a owl:ObjectProperty .
+
+:occurredInArea a owl:ObjectProperty .
+
+:occurredInLocation a owl:ObjectProperty .
+
+:occurredInMatch a owl:ObjectProperty .
+
+:occurredInMonth a owl:ObjectProperty .
+
+:occurredInWeek a owl:ObjectProperty .
+
+:occurredWhile a owl:ObjectProperty .
+
+:occursAsSaleEventOf a owl:ObjectProperty .
+
+:occursAtLeastMonthsPerYear a owl:ObjectProperty .
+
+:occursAtMatchMinute a owl:ObjectProperty .
+
+:occursAtMinute a owl:ObjectProperty .
+
+:occursBefore a owl:ObjectProperty .
+
+:occursDuring a owl:ObjectProperty .
+
+:occursDuringPeriod a owl:ObjectProperty .
+
+:occursDuringSaleEvent a owl:ObjectProperty .
+
+:occursDuringWaitingPeriod a owl:ObjectProperty .
+
+:occursInGame a owl:ObjectProperty .
+
+:occursInGoal a owl:ObjectProperty .
+
+:occursInMatch a owl:ObjectProperty .
+
+:occursInMonth a owl:ObjectProperty .
+
+:occursInPeriod a owl:ObjectProperty .
+
+:occursInSeason a owl:ObjectProperty .
+
+:occursInZone a owl:ObjectProperty .
+
+:occursOnDay a owl:ObjectProperty .
+
+:occursOnSurface a owl:ObjectProperty .
+
+:occursUnderWeatherCondition a owl:ObjectProperty .
+
+:offeredBy a owl:ObjectProperty .
+
+:offeredByAirline a owl:ObjectProperty .
+
+:offeredInSale a owl:ObjectProperty .
+
+:offersAdviceTo a owl:ObjectProperty .
+
+:offersBenefit a owl:ObjectProperty .
+
+:offersBonus a owl:ObjectProperty .
+
+:offersCardBenefit a owl:ObjectProperty .
+
+:offersComparison a owl:ObjectProperty .
+
+:offersCooperation a owl:ObjectProperty .
+
+:offersDeal a owl:ObjectProperty .
+
+:offersDealAt a owl:ObjectProperty .
+
+:offersDiscount a owl:ObjectProperty .
+
+:offersDiscountOn a owl:ObjectProperty .
+
+:offersDiscountOnProduct a owl:ObjectProperty .
+
+:offersFeature a owl:ObjectProperty .
+
+:offersFreeTrial a owl:ObjectProperty .
+
+:offersInsightInto a owl:ObjectProperty .
+
+:offersInstructionsTo a owl:ObjectProperty .
+
+:offersNewsletter a owl:ObjectProperty .
+
+:offersProduct a owl:ObjectProperty .
+
+:offersProductDeal a owl:ObjectProperty .
+
+:offersProductFeature a owl:ObjectProperty .
+
+:offersProgram a owl:ObjectProperty .
+
+:offersQualificationOpportunity a owl:ObjectProperty .
+
+:offersRewardMiles a owl:ObjectProperty .
+
+:offersSearchService a owl:ObjectProperty .
+
+:offersTravelBooking a owl:ObjectProperty .
+
+:offersWaiver a owl:ObjectProperty .
+
+:officiatesMatch a owl:ObjectProperty .
+
+:omittedFinancialItem a owl:ObjectProperty .
+
+:onPlanet a owl:ObjectProperty .
+
+:operatedBy a owl:ObjectProperty .
+
+:operatedByAirline a owl:ObjectProperty .
+
+:operates a owl:ObjectProperty .
+
+:operatesAccountOf a owl:ObjectProperty .
+
+:operatesDuring a owl:ObjectProperty .
+
+:operatesExchange a owl:ObjectProperty .
+
+:operatesLiquidationProcess a owl:ObjectProperty .
+
+:operatesLounge a owl:ObjectProperty .
+
+:operatesOnNetwork a owl:ObjectProperty .
+
+:operatesPlatform a owl:ObjectProperty .
+
+:operatesProgram a owl:ObjectProperty .
+
+:operatesSearchProcess a owl:ObjectProperty .
+
+:operatesSearchSystem a owl:ObjectProperty .
+
+:operatesService a owl:ObjectProperty .
+
+:operatesSoftware a owl:ObjectProperty .
+
+:operatesUnderCondition a owl:ObjectProperty .
+
+:opponentOf a owl:ObjectProperty .
+
+:opposes a owl:ObjectProperty .
+
+:opposesTeam a owl:ObjectProperty .
+
+:organizedBy a owl:ObjectProperty .
+
+:originallyScheduledFor a owl:ObjectProperty .
+
+:originatesFrom a owl:ObjectProperty .
+
+:outperforms a owl:ObjectProperty .
+
+:overgrownWithFlora a owl:ObjectProperty .
+
+:overheard a owl:ObjectProperty .
+
+:overruledBy a owl:ObjectProperty .
+
+:overshadows a owl:ObjectProperty .
+
+:owesTo a owl:ObjectProperty .
+
+:ownedBy a owl:ObjectProperty .
+
+:ownedByClub a owl:ObjectProperty .
+
+:ownsDevice a owl:ObjectProperty .
+
+:ownsEquityStake a owl:ObjectProperty .
+
+:ownsTeam a owl:ObjectProperty .
+
+:ownsVessel a owl:ObjectProperty .
+
+:paidWithCard a owl:ObjectProperty .
+
+:partOf a owl:ObjectProperty .
+
+:partOfBundle a owl:ObjectProperty .
+
+:partOfCompetition a owl:ObjectProperty .
+
+:partOfFrequentFlyerProgram a owl:ObjectProperty .
+
+:partOfMatch a owl:ObjectProperty .
+
+:partOfProceeding a owl:ObjectProperty .
+
+:partOfRewardsProgram a owl:ObjectProperty .
+
+:partOfSaleEvent a owl:ObjectProperty .
+
+:partOfSearchSession a owl:ObjectProperty .
+
+:partOfSeries a owl:ObjectProperty .
+
+:partOfTournament a owl:ObjectProperty .
+
+:participatedInMatch a owl:ObjectProperty .
+
+:participatedInStudy a owl:ObjectProperty .
+
+:participatesIn a owl:ObjectProperty .
+
+:participatesInCompetition a owl:ObjectProperty .
+
+:participatesInEvent a owl:ObjectProperty .
+
+:participatesInMatch a owl:ObjectProperty .
+
+:participatesInProgram a owl:ObjectProperty .
+
+:partnerAirline a owl:ObjectProperty .
+
+:partneredWithAirline a owl:ObjectProperty .
+
+:payAttentionTo a owl:ObjectProperty .
+
+:paysFor a owl:ObjectProperty .
+
+:paysUp a owl:ObjectProperty .
+
+:paysWinner a owl:ObjectProperty .
+
+:penaltyAreaOf a owl:ObjectProperty .
+
+:performedAgainst a owl:ObjectProperty .
+
+:performedBy a owl:ObjectProperty .
+
+:performedByTeam a owl:ObjectProperty .
+
+:performsGoalkeepingAction a owl:ObjectProperty .
+
+:performsInSeason a owl:ObjectProperty .
+
+:performsMeasurement a owl:ObjectProperty .
+
+:performsWorseThan a owl:ObjectProperty .
+
+:personalisesFor a owl:ObjectProperty .
+
+:persuadesVoters a owl:ObjectProperty .
+
+:photographCredit a owl:ObjectProperty .
+
+:photographCreditTo a owl:ObjectProperty .
+
+:photographedBy a owl:ObjectProperty .
+
+:photographedOnVessel a owl:ObjectProperty .
+
+:photographs a owl:ObjectProperty .
+
+:placedIn a owl:ObjectProperty .
+
+:placedOnSurface a owl:ObjectProperty .
+
+:placesBet a owl:ObjectProperty .
+
+:plannedEvent a owl:ObjectProperty .
+
+:plannedFor a owl:ObjectProperty .
+
+:platformOfBroadcast a owl:ObjectProperty .
+
+:platformUsesProcess a owl:ObjectProperty .
+
+:playedAgainst a owl:ObjectProperty .
+
+:playedAt a owl:ObjectProperty .
+
+:playedInCountry a owl:ObjectProperty .
+
+:playedInMatch a owl:ObjectProperty .
+
+:playsAgainst a owl:ObjectProperty .
+
+:playsAgainstTeam a owl:ObjectProperty .
+
+:playsCharacter a owl:ObjectProperty .
+
+:playsFor a owl:ObjectProperty .
+
+:playsForClub a owl:ObjectProperty .
+
+:playsForLeague a owl:ObjectProperty .
+
+:playsForTeam a owl:ObjectProperty .
+
+:playsIn a owl:ObjectProperty .
+
+:playsInLeague a owl:ObjectProperty .
+
+:playsInMatch a owl:ObjectProperty .
+
+:playsInPosition a owl:ObjectProperty .
+
+:playsLeg a owl:ObjectProperty .
+
+:playsOn a owl:ObjectProperty .
+
+:playsPosition a owl:ObjectProperty .
+
+:playsShotShape a owl:ObjectProperty .
+
+:playsSportPosition a owl:ObjectProperty .
+
+:pledgesGuiltyTo a owl:ObjectProperty .
+
+:pointedOut a owl:ObjectProperty .
+
+:pointsOut a owl:ObjectProperty .
+
+:pointsOutTo a owl:ObjectProperty .
+
+:portrayedBy a owl:ObjectProperty .
+
+:portrays a owl:ObjectProperty .
+
+:portraysCharacter a owl:ObjectProperty .
+
+:portraysCharacterIn a owl:ObjectProperty .
+
+:positionedNear a owl:ObjectProperty .
+
+:positionedOutsideOfZone a owl:ObjectProperty .
+
+:possiblyCausedBy a owl:ObjectProperty .
+
+:postedBy a owl:ObjectProperty .
+
+:postedOn a owl:ObjectProperty .
+
+:postedOnPlatform a owl:ObjectProperty .
+
+:postedThroughAccount a owl:ObjectProperty .
+
+:postponedTo a owl:ObjectProperty .
+
+:powerDevice a owl:ObjectProperty .
+
+:poweredByChip a owl:ObjectProperty .
+
+:poweredByEnergySource a owl:ObjectProperty .
+
+:powersDevice a owl:ObjectProperty .
+
+:predictsOutcome a owl:ObjectProperty .
+
+:preferredBy a owl:ObjectProperty .
+
+:prefers a owl:ObjectProperty .
+
+:prefersOver a owl:ObjectProperty .
+
+:premieredAt a owl:ObjectProperty .
+
+:preparedFor a owl:ObjectProperty .
+
+:presentIn a owl:ObjectProperty .
+
+:presentedBy a owl:ObjectProperty .
+
+:presentedInProceeding a owl:ObjectProperty .
+
+:presentedInTrial a owl:ObjectProperty .
+
+:presidesOverSentencing a owl:ObjectProperty .
+
+:pressuresQuarterback a owl:ObjectProperty .
+
+:preventsContagionOf a owl:ObjectProperty .
+
+:preventsDeepSoaking a owl:ObjectProperty .
+
+:preventsNeedToSearchFor a owl:ObjectProperty .
+
+:prioritizesEaseOfUse a owl:ObjectProperty .
+
+:prioritizesRankingCriterion a owl:ObjectProperty .
+
+:prioritizesResultQuality a owl:ObjectProperty .
+
+:processAutomatedBy a owl:ObjectProperty .
+
+:processesQuery a owl:ObjectProperty .
+
+:processesQueryTerms a owl:ObjectProperty .
+
+:processesSearchQuery a owl:ObjectProperty .
+
+:producedBy a owl:ObjectProperty .
+
+:produces a owl:ObjectProperty .
+
+:producesBroadcastOn a owl:ObjectProperty .
+
+:producesByproduct a owl:ObjectProperty .
+
+:producesForm a owl:ObjectProperty .
+
+:producesProduct a owl:ObjectProperty .
+
+:producesResult a owl:ObjectProperty .
+
+:producesSearchResult a owl:ObjectProperty .
+
+:producesSubstance a owl:ObjectProperty .
+
+:producesWaterRequirementReduction a owl:ObjectProperty .
+
+:projectedForYear a owl:ObjectProperty .
+
+:promisedPurchaseFor a owl:ObjectProperty .
+
+:promisedToPurchase a owl:ObjectProperty .
+
+:proposalMadeBy a owl:ObjectProperty .
+
+:proposalMadeTo a owl:ObjectProperty .
+
+:proposalOccurredAtVenue a owl:ObjectProperty .
+
+:proposalOccurredInLocation a owl:ObjectProperty .
+
+:proposalUsedRing a owl:ObjectProperty .
+
+:proposedBy a owl:ObjectProperty .
+
+:proposedTo a owl:ObjectProperty .
+
+:proposesTo a owl:ObjectProperty .
+
+:protects a owl:ObjectProperty .
+
+:protectsAgainst a owl:ObjectProperty .
+
+:protestedDecision a owl:ObjectProperty .
+
+:providedAssist a owl:ObjectProperty .
+
+:providedBy a owl:ObjectProperty .
+
+:providedByStreamingService a owl:ObjectProperty .
+
+:providedFundsTo a owl:ObjectProperty .
+
+:providesAccessTo a owl:ObjectProperty .
+
+:providesAssistance a owl:ObjectProperty .
+
+:providesBaggageInsurance a owl:ObjectProperty .
+
+:providesBenefit a owl:ObjectProperty .
+
+:providesCoverageFor a owl:ObjectProperty .
+
+:providesCoverageForVehicle a owl:ObjectProperty .
+
+:providesExplanation a owl:ObjectProperty .
+
+:providesLiquidityTo a owl:ObjectProperty .
+
+:providesSearchCapability a owl:ObjectProperty .
+
+:providesSupport a owl:ObjectProperty .
+
+:providesUpdateTo a owl:ObjectProperty .
+
+:providesWinningChance a owl:ObjectProperty .
+
+:publishedBy a owl:ObjectProperty .
+
+:publishedIn a owl:ObjectProperty .
+
+:publishedOnPlatform a owl:ObjectProperty .
+
+:publishedOnWebsite a owl:ObjectProperty .
+
+:publishes a owl:ObjectProperty .
+
+:publishesNewsletter a owl:ObjectProperty .
+
+:publishesOn a owl:ObjectProperty .
+
+:punchesCrossClear a owl:ObjectProperty .
+
+:purchased a owl:ObjectProperty .
+
+:purchasedAtLocation a owl:ObjectProperty .
+
+:purchasedBy a owl:ObjectProperty .
+
+:purchasesTicket a owl:ObjectProperty .
+
+:purchasesTicketWithCard a owl:ObjectProperty .
+
+:pursues a owl:ObjectProperty .
+
+:pursuesAdRevenue a owl:ObjectProperty .
+
+:pursuesQualificationFor a owl:ObjectProperty .
+
+:pursuesRestorationGoal a owl:ObjectProperty .
+
+:qualifiedFor a owl:ObjectProperty .
+
+:qualifiesFor a owl:ObjectProperty .
+
+:qualifiesForCompetition a owl:ObjectProperty .
+
+:qualifiesForTournament a owl:ObjectProperty .
+
+:raisedByOfficial a owl:ObjectProperty .
+
+:raisedByPlayer a owl:ObjectProperty .
+
+:raisesFairnessConcern a owl:ObjectProperty .
+
+:ranksSearchResults a owl:ObjectProperty .
+
+:ratesProduct a owl:ObjectProperty .
+
+:ratingAssignedBy a owl:ObjectProperty .
+
+:reachableBy a owl:ObjectProperty .
+
+:readsIntoRecord a owl:ObjectProperty .
+
+:recalled a owl:ObjectProperty .
+
+:recallsDiscussionTo a owl:ObjectProperty .
+
+:receiptFor a owl:ObjectProperty .
+
+:receivedAward a owl:ObjectProperty .
+
+:receivedBooking a owl:ObjectProperty .
+
+:receivedFinancialNumbers a owl:ObjectProperty .
+
+:receivedFundsFrom a owl:ObjectProperty .
+
+:receivedInvitation a owl:ObjectProperty .
+
+:receivesBenefit a owl:ObjectProperty .
+
+:receivesTreatment a owl:ObjectProperty .
+
+:rechargesDevice a owl:ObjectProperty .
+
+:recognisedSkillOf a owl:ObjectProperty .
+
+:recommendationCondition a owl:ObjectProperty .
+
+:recommendedBy a owl:ObjectProperty .
+
+:recommendedForTravelUse a owl:ObjectProperty .
+
+:recommendedInGuide a owl:ObjectProperty .
+
+:recommends a owl:ObjectProperty .
+
+:recommendsBetType a owl:ObjectProperty .
+
+:recommendsFilm a owl:ObjectProperty .
+
+:recommendsGuide a owl:ObjectProperty .
+
+:recommendsProduct a owl:ObjectProperty .
+
+:recommendsStakeSize a owl:ObjectProperty .
+
+:recommendsToViewer a owl:ObjectProperty .
+
+:recommendsUsingDevice a owl:ObjectProperty .
+
+:recommendsWatching a owl:ObjectProperty .
+
+:recoveredAlongside a owl:ObjectProperty .
+
+:recoveredAt a owl:ObjectProperty .
+
+:recoveredFromInjury a owl:ObjectProperty .
+
+:redeemableForFlightCredit a owl:ObjectProperty .
+
+:redeemableThrough a owl:ObjectProperty .
+
+:redeemableWith a owl:ObjectProperty .
+
+:redeemableWithMiles a owl:ObjectProperty .
+
+:redeemedAs a owl:ObjectProperty .
+
+:redeemedForUpgrade a owl:ObjectProperty .
+
+:redeemsMiles a owl:ObjectProperty .
+
+:reducesImpact a owl:ObjectProperty .
+
+:reducesPayoutOf a owl:ObjectProperty .
+
+:reducesWaterRequirement a owl:ObjectProperty .
+
+:references a owl:ObjectProperty .
+
+:referencesBuyingGuide a owl:ObjectProperty .
+
+:refersToBuyingGuide a owl:ObjectProperty .
+
+:refersToProductCategory a owl:ObjectProperty .
+
+:refersToTest a owl:ObjectProperty .
+
+:refinesSearchResults a owl:ObjectProperty .
+
+:regainsMortalForm a owl:ObjectProperty .
+
+:regulates a owl:ObjectProperty .
+
+:regulatesCompany a owl:ObjectProperty .
+
+:rejectedRequest a owl:ObjectProperty .
+
+:relatedProcess a owl:ObjectProperty .
+
+:relatedTo a owl:ObjectProperty .
+
+:relatesTo a owl:ObjectProperty .
+
+:relatesToCase a owl:ObjectProperty .
+
+:relatesToCustomer a owl:ObjectProperty .
+
+:relatesToEvent a owl:ObjectProperty .
+
+:relatesToExchange a owl:ObjectProperty .
+
+:relatesToGoalPost a owl:ObjectProperty .
+
+:relatesToInformation a owl:ObjectProperty .
+
+:relatesToProduct a owl:ObjectProperty .
+
+:relationshipType a owl:ObjectProperty .
+
+:releasedBefore a owl:ObjectProperty .
+
+:releasedInTerritory a owl:ObjectProperty .
+
+:releasedOnService a owl:ObjectProperty .
+
+:releasedSchedule a owl:ObjectProperty .
+
+:releases a owl:ObjectProperty .
+
+:releasesMoisture a owl:ObjectProperty .
+
+:releasesWater a owl:ObjectProperty .
+
+:relevantForFantasyPurposes a owl:ObjectProperty .
+
+:remembers a owl:ObjectProperty .
+
+:remindsOf a owl:ObjectProperty .
+
+:removedArticle a owl:ObjectProperty .
+
+:replacedBySearchQuery a owl:ObjectProperty .
+
+:replacesSearchQuery a owl:ObjectProperty .
+
+:replicatesSetupOf a owl:ObjectProperty .
+
+:repliesTo a owl:ObjectProperty .
+
+:reportedBy a owl:ObjectProperty .
+
+:reportedOnExchange a owl:ObjectProperty .
+
+:reportedToPublication a owl:ObjectProperty .
+
+:reportsFinding a owl:ObjectProperty .
+
+:reportsFindings a owl:ObjectProperty .
+
+:reportsGoal a owl:ObjectProperty .
+
+:reportsInJournal a owl:ObjectProperty .
+
+:reportsOn a owl:ObjectProperty .
+
+:reportsOnEvent a owl:ObjectProperty .
+
+:reportsStatementOf a owl:ObjectProperty .
+
+:representedByCounsel a owl:ObjectProperty .
+
+:represents a owl:ObjectProperty .
+
+:representsCompetition a owl:ObjectProperty .
+
+:representsCountry a owl:ObjectProperty .
+
+:representsNation a owl:ObjectProperty .
+
+:representsNationalTeam a owl:ObjectProperty .
+
+:representsReturnToForm a owl:ObjectProperty .
+
+:representsTeam a owl:ObjectProperty .
+
+:requestedAssetTransfer a owl:ObjectProperty .
+
+:requestedMissionFrom a owl:ObjectProperty .
+
+:requestedSubstitution a owl:ObjectProperty .
+
+:requestsAccommodationFrom a owl:ObjectProperty .
+
+:requestsPhotographer a owl:ObjectProperty .
+
+:requestsStrategy a owl:ObjectProperty .
+
+:requires a owl:ObjectProperty .
+
+:requiresAccessory a owl:ObjectProperty .
+
+:requiresAddedWater a owl:ObjectProperty .
+
+:requiresAgreementBetween a owl:ObjectProperty .
+
+:requiresCardPayment a owl:ObjectProperty .
+
+:requiresCollateral a owl:ObjectProperty .
+
+:requiresConsiderationOf a owl:ObjectProperty .
+
+:requiresCreditScore a owl:ObjectProperty .
+
+:requiresCriterion a owl:ObjectProperty .
+
+:requiresEnrollment a owl:ObjectProperty .
+
+:requiresLiquidation a owl:ObjectProperty .
+
+:requiresMiles a owl:ObjectProperty .
+
+:requiresPeripheral a owl:ObjectProperty .
+
+:requiresPowerSource a owl:ObjectProperty .
+
+:requiresProgramNumberForBenefit a owl:ObjectProperty .
+
+:requiresTicket a owl:ObjectProperty .
+
+:requiresUserConsent a owl:ObjectProperty .
+
+:requiresUserEffort a owl:ObjectProperty .
+
+:requiresVerificationOf a owl:ObjectProperty .
+
+:rescheduledEvent a owl:ObjectProperty .
+
+:researchedBy a owl:ObjectProperty .
+
+:resembles a owl:ObjectProperty .
+
+:reservesVehicle a owl:ObjectProperty .
+
+:resolvedByDiceRoll a owl:ObjectProperty .
+
+:respondsTo a owl:ObjectProperty .
+
+:respondsToHorrors a owl:ObjectProperty .
+
+:responsibleForCreationOf a owl:ObjectProperty .
+
+:resultsFromTestimony a owl:ObjectProperty .
+
+:resultsInFeeSavings a owl:ObjectProperty .
+
+:resurrectedBy a owl:ObjectProperty .
+
+:retainedControlOf a owl:ObjectProperty .
+
+:retainsSubstance a owl:ObjectProperty .
+
+:returnedFromSpace a owl:ObjectProperty .
+
+:returnedOptions a owl:ObjectProperty .
+
+:returnedTo a owl:ObjectProperty .
+
+:returnsResult a owl:ObjectProperty .
+
+:returnsWebsiteResults a owl:ObjectProperty .
+
+:revealedDuring a owl:ObjectProperty .
+
+:reviewComment a owl:ObjectProperty .
+
+:reviewedBy a owl:ObjectProperty .
+
+:reviewedByOfficial a owl:ObjectProperty .
+
+:reviewedIn a owl:ObjectProperty .
+
+:reviewedProduct a owl:ObjectProperty .
+
+:reviewedUsingEquipment a owl:ObjectProperty .
+
+:reviewedWork a owl:ObjectProperty .
+
+:reviews a owl:ObjectProperty .
+
+:reviewsDecision a owl:ObjectProperty .
+
+:reviewsFilm a owl:ObjectProperty .
+
+:rosterOfUnit a owl:ObjectProperty .
+
+:ruinsSurprise a owl:ObjectProperty .
+
+:rumoredToLaunch a owl:ObjectProperty .
+
+:runsOperatingSystem a owl:ObjectProperty .
+
+:rushesInto a owl:ObjectProperty .
+
+:sacrificesFor a owl:ObjectProperty .
+
+:saidTo a owl:ObjectProperty .
+
+:savesMoreThan a owl:ObjectProperty .
+
+:savesShotOf a owl:ObjectProperty .
+
+:says a owl:ObjectProperty .
+
+:saysInDiscussion a owl:ObjectProperty .
+
+:scapegoats a owl:ObjectProperty .
+
+:scarierThan a owl:ObjectProperty .
+
+:scheduledBy a owl:ObjectProperty .
+
+:scoopsBall a owl:ObjectProperty .
+
+:scoredBy a owl:ObjectProperty .
+
+:scoredByTeam a owl:ObjectProperty .
+
+:scoredForTeam a owl:ObjectProperty .
+
+:scoredGoal a owl:ObjectProperty .
+
+:scoredGoalInMatch a owl:ObjectProperty .
+
+:scoredInGame a owl:ObjectProperty .
+
+:scores a owl:ObjectProperty .
+
+:scoresGoalFor a owl:ObjectProperty .
+
+:scoresGoalInMatch a owl:ObjectProperty .
+
+:screenedBy a owl:ObjectProperty .
+
+:searchesFor a owl:ObjectProperty .
+
+:searchesForTargetedBy a owl:ObjectProperty .
+
+:securedPhotograph a owl:ObjectProperty .
+
+:seduces a owl:ObjectProperty .
+
+:seeksDivorceFrom a owl:ObjectProperty .
+
+:seeksLegalRemedy a owl:ObjectProperty .
+
+:sells a owl:ObjectProperty .
+
+:sellsCollateral a owl:ObjectProperty .
+
+:sendsOffBalance a owl:ObjectProperty .
+
+:sendsPlayersTowards a owl:ObjectProperty .
+
+:sentBy a owl:ObjectProperty .
+
+:setAsDefaultApplication a owl:ObjectProperty .
+
+:setDuringHistoricalPeriod a owl:ObjectProperty .
+
+:setInHistoricalPeriod a owl:ObjectProperty .
+
+:setInLocation a owl:ObjectProperty .
+
+:setsSportBack a owl:ObjectProperty .
+
+:setsToneFor a owl:ObjectProperty .
+
+:shapesSearchResults a owl:ObjectProperty .
+
+:sharedOnPlatform a owl:ObjectProperty .
+
+:sharesDrinkWith a owl:ObjectProperty .
+
+:sharesFeatureWith a owl:ObjectProperty .
+
+:sharesFormFactorWith a owl:ObjectProperty .
+
+:sharesGroupMembershipWith a owl:ObjectProperty .
+
+:sharesNameWith a owl:ObjectProperty .
+
+:sharesProcessorWith a owl:ObjectProperty .
+
+:shelteredFromCrowdsIn a owl:ObjectProperty .
+
+:shelters a owl:ObjectProperty .
+
+:shiftsLossTo a owl:ObjectProperty .
+
+:shotBy a owl:ObjectProperty .
+
+:shotFromCorner a owl:ObjectProperty .
+
+:shotSavedBy a owl:ObjectProperty .
+
+:signalsOffsideCall a owl:ObjectProperty .
+
+:similarTo a owl:ObjectProperty .
+
+:sitsOn a owl:ObjectProperty .
+
+:sitsSecurelyOn a owl:ObjectProperty .
+
+:slashesTires a owl:ObjectProperty .
+
+:soaksTooDeeplyFor a owl:ObjectProperty .
+
+:soldBy a owl:ObjectProperty .
+
+:specifiesCapabilityOf a owl:ObjectProperty .
+
+:spendsNightIn a owl:ObjectProperty .
+
+:spillsBlood a owl:ObjectProperty .
+
+:splitFrom a owl:ObjectProperty .
+
+:spokeAt a owl:ObjectProperty .
+
+:spokeDirectlyTo a owl:ObjectProperty .
+
+:spokenBy a owl:ObjectProperty .
+
+:spreadsInto a owl:ObjectProperty .
+
+:stackedWith a owl:ObjectProperty .
+
+:standsAtPosition a owl:ObjectProperty .
+
+:starring a owl:ObjectProperty .
+
+:starsActor a owl:ObjectProperty .
+
+:starsIn a owl:ObjectProperty .
+
+:startingPlayer a owl:ObjectProperty .
+
+:startsFor a owl:ObjectProperty .
+
+:startsInGame a owl:ObjectProperty .
+
+:statedBy a owl:ObjectProperty .
+
+:statedOn a owl:ObjectProperty .
+
+:statedSupervision a owl:ObjectProperty .
+
+:statedTo a owl:ObjectProperty .
+
+:statementAttributedTo a owl:ObjectProperty .
+
+:statementAuthor a owl:ObjectProperty .
+
+:statementConcerns a owl:ObjectProperty .
+
+:states a owl:ObjectProperty .
+
+:statesAmount a owl:ObjectProperty .
+
+:statesClaim a owl:ObjectProperty .
+
+:statesInTestimony a owl:ObjectProperty .
+
+:statesThat a owl:ObjectProperty .
+
+:stayedAt a owl:ObjectProperty .
+
+:stepsInForCollateral a owl:ObjectProperty .
+
+:stops a owl:ObjectProperty .
+
+:stopsShotAttempt a owl:ObjectProperty .
+
+:storesSubstance a owl:ObjectProperty .
+
+:struckGoalPost a owl:ObjectProperty .
+
+:strugglesToDistinguishFrom a owl:ObjectProperty .
+
+:strugglesToScoreAgainst a owl:ObjectProperty .
+
+:studiesAtInstitution a owl:ObjectProperty .
+
+:studiesMaterial a owl:ObjectProperty .
+
+:submergedIn a owl:ObjectProperty .
+
+:subscribesToNewsletter a owl:ObjectProperty .
+
+:suffersFromInjury a owl:ObjectProperty .
+
+:suitableForLocation a owl:ObjectProperty .
+
+:suitableForRegion a owl:ObjectProperty .
+
+:suitableForTracking a owl:ObjectProperty .
+
+:supervised a owl:ObjectProperty .
+
+:supervisedCode a owl:ObjectProperty .
+
+:suppliesWaterTo a owl:ObjectProperty .
+
+:supportsChargingStandard a owl:ObjectProperty .
+
+:supportsCustomerWithdrawals a owl:ObjectProperty .
+
+:supportsDisplayInterface a owl:ObjectProperty .
+
+:supportsDisplayInterfaceType a owl:ObjectProperty .
+
+:supportsFeature a owl:ObjectProperty .
+
+:supportsFollowUpQuestion a owl:ObjectProperty .
+
+:supportsFoodCropProduction a owl:ObjectProperty .
+
+:supportsLearningEnvironment a owl:ObjectProperty .
+
+:supportsOperatingSystem a owl:ObjectProperty .
+
+:supportsStrategy a owl:ObjectProperty .
+
+:supportsTeam a owl:ObjectProperty .
+
+:survivesOn a owl:ObjectProperty .
+
+:suspectedOfInappropriateDataHandling a owl:ObjectProperty .
+
+:suspectedOfPrivacyInvasion a owl:ObjectProperty .
+
+:suspendsDevice a owl:ObjectProperty .
+
+:takenFromLocation a owl:ObjectProperty .
+
+:takenPlaceInCountry a owl:ObjectProperty .
+
+:takesCorner a owl:ObjectProperty .
+
+:takesIn a owl:ObjectProperty .
+
+:takesPlaceAtVenue a owl:ObjectProperty .
+
+:takesPlaceInCity a owl:ObjectProperty .
+
+:takesShot a owl:ObjectProperty .
+
+:takesShotAt a owl:ObjectProperty .
+
+:targetsAudience a owl:ObjectProperty .
+
+:targetsPitchArea a owl:ObjectProperty .
+
+:teammateOf a owl:ObjectProperty .
+
+:tells a owl:ObjectProperty .
+
+:testedInEnvironment a owl:ObjectProperty .
+
+:testedInEvaluation a owl:ObjectProperty .
+
+:testedWith a owl:ObjectProperty .
+
+:testifiedAbout a owl:ObjectProperty .
+
+:testifiedBefore a owl:ObjectProperty .
+
+:testifiedBy a owl:ObjectProperty .
+
+:testimonyConcernsPlatform a owl:ObjectProperty .
+
+:testimonySuggests a owl:ObjectProperty .
+
+:testsSystem a owl:ObjectProperty .
+
+:threatensFamilyUnit a owl:ObjectProperty .
+
+:threatensSanityOf a owl:ObjectProperty .
+
+:threatensToEngulf a owl:ObjectProperty .
+
+:titleLanguage a owl:ObjectProperty .
+
+:told a owl:ObjectProperty .
+
+:toldBy a owl:ObjectProperty .
+
+:toldPerson a owl:ObjectProperty .
+
+:toldTo a owl:ObjectProperty .
+
+:toleratesConductOf a owl:ObjectProperty .
+
+:tookCornerKick a owl:ObjectProperty .
+
+:tookFreeKick a owl:ObjectProperty .
+
+:tookOver a owl:ObjectProperty .
+
+:tookPhotograph a owl:ObjectProperty .
+
+:tookPlaceAt a owl:ObjectProperty .
+
+:tookPlaceIn a owl:ObjectProperty .
+
+:touches a owl:ObjectProperty .
+
+:toutsFeature a owl:ObjectProperty .
+
+:tracksClickedResult a owl:ObjectProperty .
+
+:tracksFeature a owl:ObjectProperty .
+
+:tracksItem a owl:ObjectProperty .
+
+:tracksProduct a owl:ObjectProperty .
+
+:tradesOn a owl:ObjectProperty .
+
+:transferDestination a owl:ObjectProperty .
+
+:transferRequestedBy a owl:ObjectProperty .
+
+:transferableTo a owl:ObjectProperty .
+
+:transferredTo a owl:ObjectProperty .
+
+:travelsTowardVessel a owl:ObjectProperty .
+
+:triggeredBy a owl:ObjectProperty .
+
+:triggeredByBaggageIncident a owl:ObjectProperty .
+
+:triggeredByIncident a owl:ObjectProperty .
+
+:triggers a owl:ObjectProperty .
+
+:triggersFurtherAction a owl:ObjectProperty .
+
+:trustedJudgmentOf a owl:ObjectProperty .
+
+:trusts a owl:ObjectProperty .
+
+:turnedHimselfIn a owl:ObjectProperty .
+
+:turnedThingsAround a owl:ObjectProperty .
+
+:turnsAround a owl:ObjectProperty .
+
+:twistsPremiseOfThoughtExperiment a owl:ObjectProperty .
+
+:unableToRepayDebt a owl:ObjectProperty .
+
+:underpinsProsecutionClaim a owl:ObjectProperty .
+
+:undertookMissionFor a owl:ObjectProperty .
+
+:underwrittenBy a owl:ObjectProperty .
+
+:unrelatedTo a owl:ObjectProperty .
+
+:updates a owl:ObjectProperty .
+
+:upheldProtest a owl:ObjectProperty .
+
+:usableOnAirline a owl:ObjectProperty .
+
+:usedBy a owl:ObjectProperty .
+
+:usedForAgriculture a owl:ObjectProperty .
+
+:usedForAtmosphericWaterHarvesting a owl:ObjectProperty .
+
+:usedFundsOf a owl:ObjectProperty .
+
+:uses a owl:ObjectProperty .
+
+:usesAlgorithm a owl:ObjectProperty .
+
+:usesBonusBet a owl:ObjectProperty .
+
+:usesCard a owl:ObjectProperty .
+
+:usesCardForPurchase a owl:ObjectProperty .
+
+:usesChargingCable a owl:ObjectProperty .
+
+:usesChargingTechnology a owl:ObjectProperty .
+
+:usesDataCollectionPractice a owl:ObjectProperty .
+
+:usesDeviceStand a owl:ObjectProperty .
+
+:usesEmailAddress a owl:ObjectProperty .
+
+:usesEquipment a owl:ObjectProperty .
+
+:usesFormat a owl:ObjectProperty .
+
+:usesFormation a owl:ObjectProperty .
+
+:usesGenerativeAi a owl:ObjectProperty .
+
+:usesLanguage a owl:ObjectProperty .
+
+:usesLanguageOf a owl:ObjectProperty .
+
+:usesMachineLearning a owl:ObjectProperty .
+
+:usesMaterial a owl:ObjectProperty .
+
+:usesMessagingPlatform a owl:ObjectProperty .
+
+:usesPersonalInformation a owl:ObjectProperty .
+
+:usesPlatform a owl:ObjectProperty .
+
+:usesSearchEngine a owl:ObjectProperty .
+
+:usesSearchEngineBecauseOf a owl:ObjectProperty .
+
+:usesSearchMethod a owl:ObjectProperty .
+
+:usesSearchProcess a owl:ObjectProperty .
+
+:usesTradingVolumeInput a owl:ObjectProperty .
+
+:usesUbiquityToExtractMoney a owl:ObjectProperty .
+
+:usesVehicle a owl:ObjectProperty .
+
+:validatesCelebrationOf a owl:ObjectProperty .
+
+:variesByCard a owl:ObjectProperty .
+
+:vehicleOfBooking a owl:ObjectProperty .
+
+:visibleToInvestors a owl:ObjectProperty .
+
+:visits a owl:ObjectProperty .
+
+:waitedOutsideWith a owl:ObjectProperty .
+
+:waitsFor a owl:ObjectProperty .
+
+:waivesLiabilityFor a owl:ObjectProperty .
+
+:wakesUpIn a owl:ObjectProperty .
+
+:walksBackTo a owl:ObjectProperty .
+
+:warmedBy a owl:ObjectProperty .
+
+:wasBookedIn a owl:ObjectProperty .
+
+:wasChiefExecutiveOfficerOf a owl:ObjectProperty .
+
+:wasEditorOf a owl:ObjectProperty .
+
+:wasInformedOf a owl:ObjectProperty .
+
+:wasInvitedBy a owl:ObjectProperty .
+
+:wasOnBoard a owl:ObjectProperty .
+
+:wasPhotographedBy a owl:ObjectProperty .
+
+:wasPresentAt a owl:ObjectProperty .
+
+:wasPresentAtInquest a owl:ObjectProperty .
+
+:wasShownEvidence a owl:ObjectProperty .
+
+:wasSubjectOfPhotograph a owl:ObjectProperty .
+
+:wasUsedFor a owl:ObjectProperty .
+
+:wasUsedToObfuscate a owl:ObjectProperty .
+
+:wasWith a owl:ObjectProperty .
+
+:watches a owl:ObjectProperty .
+
+:wears a owl:ObjectProperty .
+
+:wearsClothing a owl:ObjectProperty .
+
+:wearsClothingItem a owl:ObjectProperty .
+
+:wearsKit a owl:ObjectProperty .
+
+:wearsTracksuit a owl:ObjectProperty .
+
+:wearsWig a owl:ObjectProperty .
+
+:weighs a owl:ObjectProperty .
+
+:wentMissingAfter a owl:ObjectProperty .
+
+:wishesRegarding a owl:ObjectProperty .
+
+:worksAt a owl:ObjectProperty .
+
+:worksFor a owl:ObjectProperty .
+
+:worksIn a owl:ObjectProperty .
+
+:worksInGenre a owl:ObjectProperty .
+
+:worksInNation a owl:ObjectProperty .
+
+:worksOnFundsOf a owl:ObjectProperty .
+
+:worksWithMaterial a owl:ObjectProperty .
+
+:writtenBy a owl:ObjectProperty .
+
+:wroteBook a owl:ObjectProperty .
+

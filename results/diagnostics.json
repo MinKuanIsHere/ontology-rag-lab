@@ -1,0 +1,136 @@
+{
+  "questions": {
+    "nonnull": 60,
+    "name_any_gold_outlet": 1,
+    "name_all_gold_outlets": 0.983
+  },
+  "context_composition": {
+    "C": {
+      "chunk_text_char_share": 0.973,
+      "chunk_lines": 5.633,
+      "distinct_chunks": 3.917,
+      "duplicate_chunk_lines": 1.717,
+      "gold_chunk_in_subgraph": 0.983,
+      "gold_chunk_in_context": 0.75,
+      "articles_in_context": 2.65,
+      "chunk_nodes_among_top50": 0.621,
+      "context_chunks_in_A_top10": 0.859,
+      "lines_on_most_common_entity": 0.325
+    },
+    "C-free": {
+      "chunk_text_char_share": 0.975,
+      "chunk_lines": 5.417,
+      "distinct_chunks": 3.867,
+      "duplicate_chunk_lines": 1.55,
+      "gold_chunk_in_subgraph": 0.967,
+      "gold_chunk_in_context": 0.833,
+      "articles_in_context": 2.583,
+      "chunk_nodes_among_top50": 0.632,
+      "context_chunks_in_A_top10": 0.868,
+      "lines_on_most_common_entity": 0.362
+    },
+    "C+meta": {
+      "chunk_text_char_share": 0.974,
+      "chunk_lines": 5.583,
+      "distinct_chunks": 3.583,
+      "duplicate_chunk_lines": 2,
+      "gold_chunk_in_subgraph": 0.983,
+      "gold_chunk_in_context": 0.683,
+      "articles_in_context": 2.383,
+      "chunk_nodes_among_top50": 0.615,
+      "context_chunks_in_A_top10": 0.859,
+      "lines_on_most_common_entity": 0.366
+    },
+    "A": {
+      "distinct_chunks": 6.567,
+      "gold_chunk_in_context": 0.883,
+      "articles_in_context": 3.817
+    },
+    "A+": {
+      "distinct_chunks": 6.45,
+      "gold_chunk_in_context": 1,
+      "articles_in_context": 3.683
+    }
+  },
+  "graph_C": {
+    "entity_nodes": 16607,
+    "entities_in_2plus_articles": 1620,
+    "share_in_2plus_articles": 0.098,
+    "top_cross_article_entities": [
+      [
+        "Technology",
+        50
+      ],
+      [
+        "Sports",
+        47
+      ],
+      [
+        "United States",
+        42
+      ],
+      [
+        "Google",
+        28
+      ],
+      [
+        "Techcrunch",
+        27
+      ],
+      [
+        "Entertainment",
+        24
+      ],
+      [
+        "Sporting News",
+        21
+      ],
+      [
+        "Amazon",
+        21
+      ],
+      [
+        "The Verge",
+        19
+      ],
+      [
+        "Getty Images",
+        19
+      ],
+      [
+        "Twitter",
+        19
+      ],
+      [
+        "Nfl",
+        17
+      ]
+    ]
+  },
+  "multi_article_evidence": {
+    "A": {
+      "evidence_from_2plus_articles": 0.575,
+      "articles_with_evidence_mean": 1.5
+    },
+    "A+": {
+      "evidence_from_2plus_articles": 0.75,
+      "articles_with_evidence_mean": 1.825
+    },
+    "B": {
+      "evidence_from_2plus_articles": 0.1,
+      "articles_with_evidence_mean": 0.575
+    },
+    "C": {
+      "evidence_from_2plus_articles": 0.35,
+      "articles_with_evidence_mean": 1.125
+    },
+    "C-free": {
+      "evidence_from_2plus_articles": 0.35,
+      "articles_with_evidence_mean": 1.175
+    },
+    "C+meta": {
+      "evidence_from_2plus_articles": 0.325,
+      "articles_with_evidence_mean": 1.05
+    }
+  }
+}

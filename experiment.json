@@ -1,0 +1,44 @@
+{
+  "title": "Cross-document RAG: do knowledge graphs and ontologies help when the evidence is spread over several articles?",
+  "author": "MinKuanIsHere",
+  "task_type": "success",
+  "dataset": "data/dataset.jsonl",
+  "rounds": 1,
+  "seed": 42,
+  "require_consistency": false,
+  "design": {
+    "questions_per_type": 20,
+    "question_types": ["inference_query", "comparison_query", "temporal_query", "null_query"],
+    "articles_total": 150,
+    "chunk_tokens": 512,
+    "chunk_overlap": 64,
+    "tokenizer": "tiktoken cl100k_base",
+    "metadata_header": "[{source} | {published_date} | {category} | {title}]",
+    "context_token_cap": 3000,
+    "rerank_candidates": 20,
+    "c_seed_nodes_topk": 50,
+    "ontology_source": "authors' text-ontology learner (src/txt_ontology_learning.py @ a1d324d) on 10 articles sampled by category, seed 42; fixed cleaning rules",
+    "ontology_sample_articles": 10,
+    "qdrant_collection": "mhr_chunks",
+    "headline_retrieval_metric": "evidence_recall_in_context",
+    "official_retrieval_metrics": ["hits@4", "hits@10", "map@10", "mrr@10"],
+    "headline_answer_metric": "strict_accuracy",
+    "official_answer_metric": "word_overlap_accuracy",
+    "answers_must_cite": true,
+    "qdrant_exact_search": true
+  },
+  "conditions": [
+    {"id": "A", "name": "Vector RAG (Qdrant)", "experiment": 1},
+    {"id": "A+", "name": "Vector RAG + rerank", "experiment": 1},
+    {"id": "B", "name": "GraphRAG (local search)", "experiment": 1},
+    {"id": "C", "name": "Ontology KG + chunk", "experiment": "1,2"},
+    {"id": "C-free", "name": "C without ontology types", "experiment": 2},
+    {"id": "C-nochunk", "name": "C without chunk nodes", "experiment": 2},
+    {"id": "C+meta", "name": "C with typed metadata nodes", "experiment": 2}
+  ],
+  "comparisons": [["A", "A+"], ["A+", "B"], ["A+", "C"], ["C", "C-free"], ["C", "C-nochunk"], ["C", "C+meta"]],
+  "figures": {
+    "motivation": "docs/motivation.svg",
+    "architecture": "docs/architecture.svg"
+  }
+}

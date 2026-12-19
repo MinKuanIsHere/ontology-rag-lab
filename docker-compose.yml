@@ -1,0 +1,64 @@
+# Five containers, one shared project mount. The API key is injected at run time from the
+# local git-ignored secrets file; build contexts are docker/<name>/ only, so it never enters an image.
+x-common: &common
+  env_file:
+    - path: .env
+      required: true
+  volumes:
+    - ./:/app
+  working_dir: /app
+  user: "${UID:-1000}:${GID:-1000}"
+  environment:
+    HOME: /tmp
+
+services:
+  gateway:
+    build: docker/gateway
+    image: ontology-rag-lab/gateway:0.1
+    env_file:
+      - path: .env
+        required: true
+    environment:
+      TRACE_FILE: /app/results/traces.jsonl
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?set LITELLM_MASTER_KEY in the local secrets file}
+    volumes:
+      - ./gateway:/gateway:ro
+      - ./results:/app/results
+    ports:
+      - "127.0.0.1:4000:4000"
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.4
+    volumes:
+      - ./work/qdrant:/qdrant/storage
+    ports:
+      - "127.0.0.1:6333:6333"
+
+  lab:
+    <<: *common
+    build: docker/lab
+    image: ontology-rag-lab/lab:0.2
+    depends_on:
+      - qdrant
+      - gateway
+
+  graphrag:
+    <<: *common
+    build: docker/graphrag
+    image: ontology-rag-lab/graphrag:0.1
+    depends_on:
+      - gateway
+
+  kg:
+    <<: *common
+    build: docker/kg
+    image: ontology-rag-lab/kg:0.2
+    depends_on:
+      - gateway
+    environment:
+      HOME: /tmp
+      # Placeholders so the authors' build_kg.py can construct its Azure client at import time;
+      # that client is replaced by the gateway model before any call is made.
+      AZURE_OPENAI_ENDPOINT: https://unused.invalid
+      AZURE_OPENAI_API_VERSION: "2024-10-21"
+      AZURE_DEPLOYMENT_GPT41_NANO: unused
