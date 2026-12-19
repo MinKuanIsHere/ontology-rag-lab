@@ -98,3 +98,11 @@ Example queries picked for the motivation figure (real data): temporal "Was the 
 | RQ5 | A, A+ abstain more on null questions than B, C | all 1.00 on null; graph conditions abstain more on answerable questions (B 0.52, C 0.33 vs A+ 0.18) | no |
 
 ## Next studies
+
+Chosen by the user at the close-out (2026-12-19), in priority order. Each follows from README sections 9-10.
+
+1. **Questions that do not name the source or the bridge entity.** Here the questions name their outlets, so vector retrieval finds the articles directly and a graph has no bridge to discover. Test the same pipelines on questions where the connecting entity must be found, the case where a graph can plausibly help.
+2. **Retrieval that uses ontology types and metadata.** The ontology here only typed entities and retrieval never read the types. Try type-aware seeding and date / outlet filters, so the ontology can change what is retrieved.
+3. **C with a de-duplicated context.** C repeated chunk text once per linked entity (3.9 distinct chunks vs 6.5 for A+). Put each chunk once plus its typed relations, or seed the graph with A+'s reranked chunks and add graph neighbours.
+
+Lower priority: nondeterminism (repeat runs), the full benchmark (2,556 questions), a curated ontology vs the sample-learned one (1,395 classes).
