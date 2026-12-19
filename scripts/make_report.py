@@ -1,5 +1,5 @@
 """Figures 3-6 (docs/*.svg), results/report.html (the README as an academic report) and
-results/explorer.html (vector space, knowledge graphs, trace browser, decision timeline).
+results/explorer.html (vector space, knowledge graphs, trace browser, timeline).
 
 Standard library only. Inputs: README.md, RESEARCH_LOG.md, experiment.json, data/*, work/retrieval/*,
 work/kg/*.csv, work/explorer/space.json (scripts/export_vectors.py), results/{raw.jsonl,
@@ -397,7 +397,7 @@ def build_report():
 <div class="disclaimer">This is a personal experiment. It is not a service and not a validated evaluation product.
 Results apply only to the setup described here: 80 questions, 150 news articles, one run.</div>
 <p class="links">Interactive companion: <a href="explorer.html">explorer.html</a> (vector space, knowledge graphs,
-every question × condition trace, decision timeline).</p>
+every question × condition trace, timeline).</p>
 <div class="abstract"><h2>Abstract</h2>{md_to_html(abstract, report_link, figure)}</div>
 <nav class="toc">{toc}</nav>
 {body_html}
@@ -469,15 +469,8 @@ def timeline():
     runs = [(when(r[0]), r) for r in table("Runs")]
     first = min(w for w, _ in runs if w)
     last = max(w for w, _ in runs if w)
-    for i, g in enumerate(table("Decisions")):
-        if not g[1]:
-            continue
-        # decision rows carry a date only: the first three (intake, motivation, design) came before
-        # the first run, the rest after the last (sort keys only; the label shows the logged date)
-        t = first[:11] + f"0{i + 5}:00" if i < 3 else last[:13] + ":59"
-        ev.append({"t": t, "kind": "decision", "title": g[0], "label": g[1] + " (date only)", "text": g[2]})
     for w, r in runs:
-        ev.append({"t": w or first, "kind": "run", "title": r[1].replace("**", ""), "label": r[0], "gates": r[2], "text": r[3]})
+        ev.append({"t": w or first, "kind": "run", "title": r[1].replace("**", ""), "label": r[0], "text": r[3]})
     for d in table("Deviations from the design"):
         ev.append({"t": last, "kind": "deviation", "title": f"Deviation {d[0]}", "label": "recorded during the run",
                    "text": f"{d[1]} Why: {d[2]} Effect: {d[3]}"})
@@ -585,13 +578,13 @@ table.grid th{font-weight:600;color:var(--ink2);padding:2px 4px;text-align:cente
 .verdict span{margin-right:14px}
 .tl{position:relative;margin-left:120px;border-left:2px solid var(--grid);padding-left:18px}
 .ev{position:relative;margin:0 0 14px}.ev:before{content:"";position:absolute;left:-25px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--s1)}
-.ev.decision:before{background:var(--s2)}.ev.deviation:before{background:var(--crit)}.ev.analysis:before{background:var(--s3)}
+.ev.deviation:before{background:var(--crit)}.ev.analysis:before{background:var(--s3)}
 .ev .when{position:absolute;left:-140px;width:110px;text-align:right;color:var(--ink2);font-size:12px}
 .ev .kind{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
 svg text{font-family:system-ui,sans-serif}
 </style></head><body>
 <header><h1>Cross-document RAG: explorer</h1>
-<nav><button data-tab="trace" class="on">Trace browser</button><button data-tab="space">Vector space</button><button data-tab="graph">Knowledge graph</button><button data-tab="timeline">Decision timeline</button></nav>
+<nav><button data-tab="trace" class="on">Trace browser</button><button data-tab="space">Vector space</button><button data-tab="graph">Knowledge graph</button><button data-tab="timeline">Timeline</button></nav>
 <a class="small" href="report.html">← report</a>
 <span class="small muted">Personal experiment by __AUTHOR__ - not a service or a validated evaluation product; one run, 80 questions, 150 articles.</span></header>
 <div class="bar"><label>Question <select id="qsel"></select></label><label>Condition <select id="csel"></select></label>
@@ -607,7 +600,7 @@ svg text{font-family:system-ui,sans-serif}
 <section id="graph"><div class="card"><h3>Selected subgraph (PCST) for the question - C variants only</h3>
 <div class="legend"><span><i class="dot" style="background:var(--s1)"></i>chunk node</span><span><i class="dot" style="background:#9a9a9a"></i>entity node</span><span><i class="dot" style="background:var(--s3)"></i>metadata node (C + meta)</span><span><i class="dot" style="background:#fff;border:2px solid var(--s2)"></i>gold chunk</span><span>thick edge = its line reached the context</span></div>
 <div id="graphbox"></div><p class="small muted" id="graphnote"></p></div></section>
-<section id="timeline"><div class="card"><h3>Design decisions and runs (from RESEARCH_LOG.md)</h3><div class="tl" id="tl"></div></div></section>
+<section id="timeline"><div class="card"><h3>Runs, deviations and diagnostics (from RESEARCH_LOG.md)</h3><div class="tl" id="tl"></div></div></section>
 <div id="tip"></div>
 <script>const D=__DATA__;</script>
 <script>
@@ -672,7 +665,7 @@ function graph(){const r=D.rows[cur.c+"|"+cur.q],q=Q[cur.q],gold=new Set(q.gold)
  $("#graphbox").innerHTML=h+"</svg>";
  const nc=N.filter(n=>n.chunk).length;$("#graphnote").textContent=`${N.length} nodes (${nc} chunk nodes), ${E.length} edges in the PCST subgraph; ${usedLines.size} of its edge lines fit in the 3,000-token context. Layout: simple force simulation (positions carry no meaning). Hover a node or edge for details.`;
  $("#graphbox svg").onmousemove=e=>{const t=e.target;if(t.dataset.n){const n=N[+t.dataset.n];showTip(e,`<b>${esc(n.ty)}</b>${n.sim?` · similarity ${n.sim}`:""}<br>${esc(n.a)}${n.chunk?`<br>${n.chunk} ${gold.has(n.chunk)?"<span class='tag gold'>gold</span>":""}`:""}`)}else if(t.dataset.e){const ed=E[+t.dataset.e];showTip(e,`${esc(N[ed.s].a.slice(0,50))} <b>— ${esc(ed.rel)} →</b> ${esc(N[ed.t].a.slice(0,50))}`)}else hideTip()};$("#graphbox svg").onmouseleave=hideTip}
-function tl(){$("#tl").innerHTML=D.timeline.map(e=>`<div class="ev ${e.kind}"><div class="when">${esc(e.label||e.t.replace("T"," "))}</div><div class="kind">${e.kind}${e.gates&&e.gates!=="-"?" · gates: "+esc(e.gates):""}</div><b>${esc(e.title)}</b><div class="small">${e.html}</div></div>`).join("")}
+function tl(){$("#tl").innerHTML=D.timeline.map(e=>`<div class="ev ${e.kind}"><div class="when">${esc(e.label||e.t.replace("T"," "))}</div><div class="kind">${e.kind}</div><b>${esc(e.title)}</b><div class="small">${e.html}</div></div>`).join("")}
 function render(){const q=Q[cur.q];$("#qinfo").textContent=`gold answer: ${q.a} · ${q.gold.length} gold chunks`;
  history.replaceState(null,"",`#tab=${tab}&q=${cur.q}&c=${encodeURIComponent(cur.c)}`);
  if(tab==="trace"){grid();detail()}else if(tab==="space")space();else if(tab==="graph")graph();else tl()}

@@ -7,7 +7,7 @@
 📄 Report: [web page](https://minkuanishere.github.io/ontology-rag-lab/results/report.html) ([results/report.html](results/report.html))
 🔎 Explorer: [web page](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html) ([results/explorer.html](results/explorer.html)): vector space and knowledge graphs with
 each question's retrieval highlighted, a trace browser for every question × condition, and the
-timeline of design decisions.
+timeline of the runs.
 
 **Status:** run complete (2026-12-19).
 
