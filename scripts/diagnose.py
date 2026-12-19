@@ -14,6 +14,18 @@ CHUNK_LINE = re.compile(r"Chunk_(\d+): '")  # anywhere in the line: C + meta als
 ENTITY = re.compile(r"-- CONTAINS_ENTITY -- (.*)\)$")
 
 
+LINE_ID = re.compile(r"^\[([^\]]+)\] ", re.M)
+
+
+def used_items(raw_row, ret_row):
+    # build_context skips items that do not fit and continues, so "used" is not a prefix:
+    # read the IDs of the lines that are actually in the context.
+    ids = set(LINE_ID.findall(raw_row["context"]))
+    used = [it for it in ret_row["items"] if it["id"] in ids]
+    assert len(used) == raw_row["context_items_used"], (raw_row["condition"], raw_row["qid"])
+    return used
+
+
 def load(p):
     return [json.loads(x) for x in Path(p).read_text(encoding="utf-8").splitlines() if x.strip()]
 
@@ -38,15 +50,6 @@ def main():
     out["questions"] = {"nonnull": len(nonnull), "name_any_gold_outlet": mean(named_any), "name_all_gold_outlets": mean(named_all)}
 
     # 2. context composition: what the 3,000 tokens are spent on
-    line_id = re.compile(r"^\[([^\]]+)\] ", re.M)
-
-    def used_items(c, qid):
-        # build_context skips items that do not fit and continues, so "used" is not a prefix:
-        # read the IDs of the lines that are actually in the context.
-        ids = set(line_id.findall(raw[(c, qid)]["context"]))
-        used = [it for it in ret[c][qid]["items"] if it["id"] in ids]
-        assert len(used) == raw[(c, qid)]["context_items_used"], (c, qid)
-        return used
 
     comp = {}
     for c in ("C", "C-free", "C+meta"):
@@ -55,7 +58,7 @@ def main():
                              "chunk_nodes_among_top50", "context_chunks_in_A_top10", "lines_on_most_common_entity")}
         for q in nonnull:
             rec, gold = ret[c][q["id"]], set(q["gold_chunks"])
-            used = used_items(c, q["id"])
+            used = used_items(raw[(c, q["id"])], rec)
             lines = [it["text"] for it in used]
             cl = [it for it in used if CHUNK_LINE.search(it["text"])]
             ids = [chunk_ids[int(CHUNK_LINE.search(it["text"]).group(1))] for it in cl]
@@ -76,7 +79,7 @@ def main():
                 d["lines_on_most_common_entity"].append(Counter(ents).most_common(1)[0][1] / len(ents))
         comp[c] = {k: mean(v) for k, v in d.items()}
     for c in ("A", "A+"):
-        ids = [[it["source_chunks"][0] for it in used_items(c, q["id"])] for q in nonnull]
+        ids = [[it["source_chunks"][0] for it in used_items(raw[(c, q["id"])], ret[c][q["id"]])] for q in nonnull]
         comp[c] = {"distinct_chunks": mean([len(set(x)) for x in ids]),
                    "gold_chunk_in_context": mean([int(bool(set(q["gold_chunks"]) & set(x))) for q, x in zip(nonnull, ids)]),
                    "articles_in_context": mean([len({i.split("#")[0] for i in x}) for x in ids])}

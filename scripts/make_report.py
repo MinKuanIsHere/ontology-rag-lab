@@ -17,6 +17,8 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+import diagnose  # scripts/ is on sys.path when run as python3 scripts/make_report.py
+
 STUDY = Path(__file__).resolve().parent.parent
 DOCS, RES = STUDY / "docs", STUDY / "results"
 csv.field_size_limit(sys.maxsize)
@@ -31,7 +33,6 @@ GOOD, WARN, CRIT = "#0aac23", "#fbb315", "#dc3c3d"
 FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
 CHUNK_IN_LINE = re.compile(r"Chunk_(\d+): '")
 CHUNK_ID_RE = re.compile(r"^d\d{3}#\d+$")
-LINE_ID = re.compile(r"^\[([^\]]+)\] ", re.M)
 esc = html.escape
 
 
@@ -56,8 +57,7 @@ RET = {c: {r["qid"]: r for r in load(STUDY / f"work/retrieval/{c}.jsonl")} for c
 
 
 def used_items(c, qid):
-    ids = set(LINE_ID.findall(RAW[(c, qid)]["context"]))
-    return [it for it in RET[c][qid]["items"] if it["id"] in ids]
+    return diagnose.used_items(RAW[(c, qid)], RET[c][qid])
 
 
 # ----------------------------------------------------------------------------------- figures
@@ -379,6 +379,8 @@ def build_report():
         p = (STUDY / src).resolve()
         content = p.read_text(encoding="utf-8") if p.suffix == ".svg" else f'<img src="{report_link(src)}" alt="{esc(alt)}">'
         content = re.sub(r"<\?xml[^>]*\?>", "", content)
+        # inlined SVGs share one id namespace: prefix ids so each figure keeps its own markers
+        content = re.sub(r'(id="|url\(#)', rf"\g<1>{p.stem}-", content)
         return f"<figure>{content}<figcaption>{cap}</figcaption></figure>"
 
     body_html = md_to_html(body, report_link, figure)
@@ -510,7 +512,9 @@ def explorer_data():
             if m and t and len(t) > 400:
                 # C lines embed a whole chunk (JSON-escaped): store a reference and the rest of the line
                 cid = CHUNK_IDS[int(m.group(1))]
-                tail = t[t.rfind("' -- ") + 1:] if "' -- " in t else ""
+                # C: "(Chunk_n: '...' -- REL -- X)"; C+meta: "(Article -- hasChunk -- Chunk_n: '...')"
+                rest = t[m.end():]  # search after the chunk start: an Article title can hold "' -- " too
+                tail = rest[rest.rfind("' -- ") + 1:] if "' -- " in rest else rest[rest.rfind("'") + 1:]
                 head = t[:m.end() - 1]
                 t = {"head": head, "ck": cid, "tail": tail}
             items.append({"id": it["id"], "t": t, "s": it["source_chunks"][:8], "u": it["id"] in used})
