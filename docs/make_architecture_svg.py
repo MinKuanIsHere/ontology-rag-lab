@@ -61,7 +61,7 @@ box(20, 240, 270, 84, "Shared chunker", ["512 tokens, overlap 64 (~680 chunks)",
 line([(155, 324), (155, 336)])
 box(20, 338, 270, 68, "Gold evidence (automatic)", ["each evidence fact -> chunk(s) that",
                                                     "contain its text; null: no evidence"], fill="#e8f1fc", stroke="#257de0")
-box(20, 422, 270, 84, "Ontology for C (Gate C)", ["(a) authors' learner on 10 sampled", "articles + fixed cleaning rules",
+box(20, 422, 270, 84, "Ontology for C", ["(a) authors' learner on 10 sampled", "articles + fixed cleaning rules",
                                                   "(b) schema.org news types  (c) ours"], fill="#fff4cc", stroke="#d4a600")
 
 # ---- lanes

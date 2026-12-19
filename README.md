@@ -9,7 +9,7 @@
 each question's retrieval highlighted, a trace browser for every question × condition, and the
 timeline of design decisions.
 
-**Status:** run complete (2026-12-19); abstract approved at Gate D.
+**Status:** run complete (2026-12-19).
 
 ## Abstract
 
@@ -152,7 +152,7 @@ The sampled question IDs, article list, chunk file and gold mapping are hashed a
 | Runs | 1, temperature 0, seed 42 |
 | Values | design parameters in `experiment.json`; model IDs in `gateway/config.yaml` |
 
-### 4.4 Ontology for C (decided at Gate C: option a)
+### 4.4 Ontology for C
 
 The authors' text-ontology learner (`src/txt_ontology_learning.py` in [6]) was written for one
 document: it sends the whole text in one call to extract classes, then makes one LLM call per

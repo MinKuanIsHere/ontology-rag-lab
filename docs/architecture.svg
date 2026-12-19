@@ -27,7 +27,7 @@
 <text x="32" y="375.0" font-size="11.5" fill="#444" font-weight="normal" text-anchor="start" xml:space="preserve">each evidence fact -> chunk(s) that</text>
 <text x="32" y="390.5" font-size="11.5" fill="#444" font-weight="normal" text-anchor="start" xml:space="preserve">contain its text; null: no evidence</text>
 <rect x="20" y="422" width="270" height="84" rx="8" fill="#fff4cc" stroke="#d4a600" stroke-width="1"/>
-<text x="32" y="442" font-size="13" fill="#191919" font-weight="600" text-anchor="start" xml:space="preserve">Ontology for C (Gate C)</text>
+<text x="32" y="442" font-size="13" fill="#191919" font-weight="600" text-anchor="start" xml:space="preserve">Ontology for C</text>
 <text x="32" y="459.0" font-size="11.5" fill="#444" font-weight="normal" text-anchor="start" xml:space="preserve">(a) authors' learner on 10 sampled</text>
 <text x="32" y="474.5" font-size="11.5" fill="#444" font-weight="normal" text-anchor="start" xml:space="preserve">articles + fixed cleaning rules</text>
 <text x="32" y="490.0" font-size="11.5" fill="#444" font-weight="normal" text-anchor="start" xml:space="preserve">(b) schema.org news types  (c) ours</text>

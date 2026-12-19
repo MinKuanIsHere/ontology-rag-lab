@@ -469,13 +469,13 @@ def timeline():
     runs = [(when(r[0]), r) for r in table("Runs")]
     first = min(w for w, _ in runs if w)
     last = max(w for w, _ in runs if w)
-    for g in table("Gate decisions"):
+    for i, g in enumerate(table("Decisions")):
         if not g[1]:
             continue
-        # gate rows carry a date only: A-C were decided before the first run, D after the last
-        # (sort keys only, never displayed: the label shows the logged date)
-        t = first[:11] + f"0{['A', 'B', 'C'].index(g[0][0]) + 5}:00" if g[0][0] in "ABC" else last[:13] + ":59"
-        ev.append({"t": t, "kind": "gate", "title": "Gate " + g[0], "label": g[1] + " (date only)", "text": g[2]})
+        # decision rows carry a date only: the first three (intake, motivation, design) came before
+        # the first run, the rest after the last (sort keys only; the label shows the logged date)
+        t = first[:11] + f"0{i + 5}:00" if i < 3 else last[:13] + ":59"
+        ev.append({"t": t, "kind": "decision", "title": g[0], "label": g[1] + " (date only)", "text": g[2]})
     for w, r in runs:
         ev.append({"t": w or first, "kind": "run", "title": r[1].replace("**", ""), "label": r[0], "gates": r[2], "text": r[3]})
     for d in table("Deviations from the design"):
@@ -585,7 +585,7 @@ table.grid th{font-weight:600;color:var(--ink2);padding:2px 4px;text-align:cente
 .verdict span{margin-right:14px}
 .tl{position:relative;margin-left:120px;border-left:2px solid var(--grid);padding-left:18px}
 .ev{position:relative;margin:0 0 14px}.ev:before{content:"";position:absolute;left:-25px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--s1)}
-.ev.gate:before{background:var(--s2)}.ev.deviation:before{background:var(--crit)}.ev.analysis:before{background:var(--s3)}
+.ev.decision:before{background:var(--s2)}.ev.deviation:before{background:var(--crit)}.ev.analysis:before{background:var(--s3)}
 .ev .when{position:absolute;left:-140px;width:110px;text-align:right;color:var(--ink2);font-size:12px}
 .ev .kind{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
 svg text{font-family:system-ui,sans-serif}
