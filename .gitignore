@@ -4,6 +4,8 @@
 *.swp
 *.swo
 *~
+# local working notes for the assistant (not published)
+HANDOFF.md
 # python / caches
 __pycache__/
 *.pyc
