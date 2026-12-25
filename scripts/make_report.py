@@ -491,18 +491,6 @@ def failed_chunks():
     return {**failed, "C-nochunk": failed["C"], "C+meta": failed["C"]}
 
 
-def quote_only_misses(raw):
-    """Facts recorded as not in the context although their text is there: the graph builder saves a
-    double quotation mark in chunk text as a single one, and the recorded check compares exact text."""
-    ctx = re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), raw["context"])
-    ctx = ctx.replace("\\n", " ").replace('\\"', '"').replace("\\'", "'").replace("\\\\", "\\")  # as answer_and_score.unescape
-
-    def flat(s):
-        return "".join(s.split()).replace('"', "'")
-    facts = [e["fact"] for e in QS[raw["qid"]]["evidence"]]
-    return [i for i, f in enumerate(facts) if not raw["facts_reached"][i] and flat(f) in flat(ctx)]
-
-
 def vector_ranking(c, qid, used, gold):
     """[chunk, rank, similarity, similarity rank, rerank score or None, sent] for the top 20, plus every
     chunk that was sent and every gold chunk, wherever they rank."""
@@ -617,8 +605,6 @@ def explorer_data():
         row["gen"] = {"prompt": u.get("prompt_tokens"), "completion": u.get("completion_tokens"),
                       "reasoning": (u.get("completion_tokens_details") or {}).get("reasoning_tokens")}
         row["al"] = r["answer_line"]
-        if misses := quote_only_misses(r):
-            row["quote_misses"] = misses
         row["ranked"] = rec["ranked_chunks"][:20]
         if c in ("A", "A+"):
             row["vec"] = vector_ranking(c, qid, used, gold)
@@ -734,7 +720,7 @@ function grid(){let h="<tr><th></th>"+D.conds.map(c=>`<th>${c}</th>`).join("")+"
 function itemText(it){if(it.t&&typeof it.t==="object")return it.t.head+"'"+(D.chunks[it.t.ck]||{t:""}).t+"'"+it.t.tail;return it.t??(D.chunks[it.id]?D.chunks[it.id].t:"")}
 function detail(){const q=Q[cur.q],r=D.rows[cur.c+"|"+cur.q],gold=new Set(q.gold),{mark:s,word:vt}=verdictOf(r,q);
  let h=`<div class="card"><h3>${q.id} · ${q.type} · ${cur.c}</h3><p>${esc(q.q)}</p><p class="small"><b>Gold answer:</b> ${esc(q.a)} · <b>gold chunks:</b> ${q.gold.map(g=>`<span class="tag gold">${g}</span>`).join("")||"none (null question)"}</p>
- ${q.facts.map((f,i)=>`<div class="small" style="margin:2px 0">${r.facts_reached&&r.facts_reached[i]?"<b style='color:#0b6b1a'>✓ in context</b>":"<b style='color:#a32222'>✗ not in context</b>"} <span class="muted">[${f.doc} · ${esc((D.articles[f.doc]||{}).o)}]</span> ${esc(f.f)}${factNote(r,i)?` <span class="note">${esc(factNote(r,i))}</span>`:""}</div>`).join("")}</div>`;
+ ${q.facts.map((f,i)=>`<div class="small" style="margin:2px 0">${r.facts_reached&&r.facts_reached[i]?"<b style='color:#0b6b1a'>✓ in context</b>":"<b style='color:#a32222'>✗ not in context</b>"} <span class="muted">[${f.doc} · ${esc((D.articles[f.doc]||{}).o)}]</span> ${esc(f.f)}</div>`).join("")}</div>`;
  h+=`<div class="card"><h3>1 · Steps (time and tokens)</h3><div class="step muted small"><b>step</b><b>detail</b><b>time</b><b>tokens (prompt / completion / reasoning)</b></div>`;
  for(const st of r.retrieval_steps){const c=r.calls.find(x=>x.step===st.name);h+=`<div class="step"><span>${esc(st.name)}</span><span class="small muted">${esc(JSON.stringify(st.detail||{})).slice(0,220)}</span><span>${(st.duration_s??0).toFixed(2)} s</span><span class="small">${c?`${c.alias}: ${c.prompt??"-"} / ${c.completion??"-"} / ${c.reasoning??"-"}`:""}</span></div>`}
  h+=`<div class="step"><span>generate (gen)</span><span class="small muted">Qwen4-35B-A3B, shared prompt, context ${r.context_tokens} tokens</span><span>${r.gen_latency_s.toFixed(2)} s</span><span class="small">${r.gen.prompt} / ${r.gen.completion} / ${r.gen.reasoning??"-"}</span></div>

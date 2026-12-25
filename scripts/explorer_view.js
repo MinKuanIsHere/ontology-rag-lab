@@ -159,8 +159,7 @@ function countLine(model, row, c) {
 function factsHtml(model, row, q) {
   if (!q.facts.length) return `<p class="small muted">Null question: no evidence exists, and the expected answer is “Insufficient information”.</p>`;
   const state = q.gold.map(cid => `${cid}: ${goldStatus(D, cur.c, model.nodes, cid)}`).join(" · ");
-  const note = i => factNote(row, i) ? ` <span class="note">${esc(factNote(row, i))}</span>` : "";
-  return `<details open><summary class="small"><b>Evidence facts</b> (gold chunks: ${esc(state)})</summary>${q.facts.map((f, i) => `<div class="fact"><b class="${row.facts_reached[i] ? "v-ok" : "v-no"}">${row.facts_reached[i] ? "✓ in context" : "✗ not in context"}</b> <span class="muted">[${f.doc} · ${esc(D.articles[f.doc].o)}]</span> ${esc(f.f)}${note(i)}</div>`).join("")}</details>`;
+  return `<details open><summary class="small"><b>Evidence facts</b> (gold chunks: ${esc(state)})</summary>${q.facts.map((f, i) => `<div class="fact"><b class="${row.facts_reached[i] ? "v-ok" : "v-no"}">${row.facts_reached[i] ? "✓ in context" : "✗ not in context"}</b> <span class="muted">[${f.doc} · ${esc(D.articles[f.doc].o)}]</span> ${esc(f.f)}</div>`).join("")}</details>`;
 }
 
 function strip() {

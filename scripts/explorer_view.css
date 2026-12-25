@@ -34,7 +34,6 @@ button.plain{border:0;background:none;padding:2px 0;cursor:pointer;font-weight:6
 .box.on{box-shadow:0 0 0 3px var(--hot)}.box:hover{background:#f3f8fe}
 html{scroll-padding-bottom:36vh}
 .how{position:sticky;bottom:0;z-index:5;margin-top:12px;padding:12px 14px;border:1px solid #c9c9c9;border-radius:8px;background:#f1f4f8;min-height:60px;max-height:34vh;overflow:auto;box-shadow:0 -3px 10px rgba(0,0,0,.1)}.how:focus{outline:none}
-.note{background:#fff4d6;color:#5f4400;border-radius:3px;padding:1px 5px}
 .how h4{margin:0 0 4px;font-size:13.5px;overflow-wrap:anywhere}.how p{margin:0 0 6px;max-width:900px}
 .how details{margin:4px 0}.how summary{cursor:pointer;font-size:12.5px}.how pre{white-space:pre-wrap;font:12.5px/1.45 system-ui,sans-serif;max-height:260px;overflow:auto;background:#fff;padding:8px;border-radius:6px;margin:4px 0;overflow-wrap:anywhere}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;max-height:180px;overflow:auto;padding:3px}

@@ -337,11 +337,6 @@ function goldStatus(D, c, nodes, cid) {
   return failed ? `${line}. ${failed}` : line;
 }
 
-/* The recorded evidence check compares exact text; see quote_only_misses in make_report.py. */
-const factNote = (row, i) => row.quote_misses?.includes(i)
-  ? "The text of this fact was sent. The recorded check missed it only because the graph stores double quotation marks as single ones."
-  : "";
-
 function explainNode(D, c, n) {
   const sent = n.ctx ? "" : ` ${c.startsWith("C") ? NO_LINE_SENT : NOT_SENT}`;
   switch (n.kind) {

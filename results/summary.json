@@ -424,19 +424,19 @@
           ]
         }
       },
-      "evidence_recall": 0.45555555555555555,
+      "evidence_recall": 0.46944444444444444,
       "evidence_recall_by_type": {
-        "inference": 0.39166666666666666,
-        "comparison": 0.4916666666666667,
+        "inference": 0.4083333333333333,
+        "comparison": 0.5166666666666667,
         "temporal": 0.4833333333333333
       },
       "evidence_complete": {
-        "k": 12,
+        "k": 13,
         "n": 60,
-        "rate": 0.2,
+        "rate": 0.21666666666666667,
         "ci": [
-          0.11828389736858964,
-          0.3178204609181701
+          0.13122921046407016,
+          0.3362026834734252
         ]
       },
       "hits@4": 0.5333333333333333,
@@ -543,19 +543,19 @@
           ]
         }
       },
-      "evidence_recall": 0.4527777777777778,
+      "evidence_recall": 0.4666666666666667,
       "evidence_recall_by_type": {
-        "inference": 0.4083333333333333,
-        "comparison": 0.4916666666666667,
+        "inference": 0.425,
+        "comparison": 0.5166666666666667,
         "temporal": 0.4583333333333333
       },
       "evidence_complete": {
-        "k": 9,
+        "k": 10,
         "n": 60,
-        "rate": 0.15,
+        "rate": 0.16666666666666666,
         "ci": [
-          0.08097349242295689,
-          0.26114825891159615
+          0.09313077201321032,
+          0.28031851497207827
         ]
       },
       "hits@4": 0.5833333333333334,
@@ -781,19 +781,19 @@
           ]
         }
       },
-      "evidence_recall": 0.4027777777777778,
+      "evidence_recall": 0.4166666666666667,
       "evidence_recall_by_type": {
-        "inference": 0.325,
-        "comparison": 0.5166666666666667,
+        "inference": 0.3416666666666667,
+        "comparison": 0.5416666666666667,
         "temporal": 0.36666666666666664
       },
       "evidence_complete": {
-        "k": 8,
+        "k": 9,
         "n": 60,
-        "rate": 0.13333333333333333,
+        "rate": 0.15,
         "ci": [
-          0.06914026978309641,
-          0.24165394590072103
+          0.08097349242295689,
+          0.26114825891159615
         ]
       },
       "hits@4": 0.5333333333333333,
@@ -998,21 +998,21 @@
         "b": "C",
         "n": 60,
         "rate_a": 0.43333333333333335,
-        "rate_b": 0.2,
-        "only_a": 14,
+        "rate_b": 0.21666666666666667,
+        "only_a": 13,
         "only_b": 0,
-        "p": 0.0001220703125,
-        "p_holm": 0.0006103515625,
+        "p": 0.000244140625,
+        "p_holm": 0.001220703125,
         "p_fmt": "p < 0.001",
-        "p_holm_fmt": "p < 0.001",
+        "p_holm_fmt": "p = 0.001221",
         "significant_holm_0.05": true
       },
       {
         "a": "C",
         "b": "C-free",
         "n": 60,
-        "rate_a": 0.2,
-        "rate_b": 0.15,
+        "rate_a": 0.21666666666666667,
+        "rate_b": 0.16666666666666666,
         "only_a": 3,
         "only_b": 0,
         "p": 0.25,
@@ -1025,22 +1025,22 @@
         "a": "C",
         "b": "C-nochunk",
         "n": 60,
-        "rate_a": 0.2,
+        "rate_a": 0.21666666666666667,
         "rate_b": 0.0,
-        "only_a": 12,
+        "only_a": 13,
         "only_b": 0,
-        "p": 0.00048828125,
-        "p_holm": 0.001953125,
+        "p": 0.000244140625,
+        "p_holm": 0.001220703125,
         "p_fmt": "p < 0.001",
-        "p_holm_fmt": "p = 0.001953",
+        "p_holm_fmt": "p = 0.001221",
         "significant_holm_0.05": true
       },
       {
         "a": "C",
         "b": "C+meta",
         "n": 60,
-        "rate_a": 0.2,
-        "rate_b": 0.13333333333333333,
+        "rate_a": 0.21666666666666667,
+        "rate_b": 0.15,
         "only_a": 4,
         "only_b": 0,
         "p": 0.125,
@@ -1259,9 +1259,8 @@
     "C-free": {
       "abstained, some facts in context": 11,
       "abstained, no fact in context": 8,
-      "wrong answer, some facts in context": 5,
+      "wrong answer, some facts in context": 6,
       "wrong answer, all facts in context": 2,
-      "wrong answer, no fact in context": 1,
       "abstained, all facts in context": 1
     },
     "C-nochunk": {

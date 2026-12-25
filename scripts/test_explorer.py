@@ -31,16 +31,16 @@ csv.field_size_limit(sys.maxsize)
 RUNNER = """
 const fs=require("fs"),vm=require("vm"),out=fs.openSync(process.argv[3],"w"),ctx={};
 vm.createContext(ctx);vm.runInContext(fs.readFileSync(process.argv[2],"utf8")+
-  ";Object.assign(this,{D,buildPath,buildGraph,explainLink,explainNode,graphCounts,chunkStatus,goldStatus,graphIntro,openingTarget,factNote});",ctx);
+  ";Object.assign(this,{D,buildPath,buildGraph,explainLink,explainNode,graphCounts,chunkStatus,goldStatus,graphIntro,openingTarget});",ctx);
 const D=ctx.D;
 for(const q of D.questions)for(const c of D.conds){
-  const p=ctx.buildPath(D,c,q.id),g=ctx.buildGraph(D,c,q.id),row=D.rows[c+"|"+q.id];
+  const p=ctx.buildPath(D,c,q.id),g=ctx.buildGraph(D,c,q.id);
   const links=ls=>ls.map(l=>({...l,text:ctx.explainLink(D,c,q.id,l)}));
   // no chunk texts: they fill the memory
   const nodes=ns=>ns.map(n=>({...n,full:n.kind==="chunk"?null:n.full,text_shown:ctx.explainNode(D,c,n),status:n.kind==="chunk"?ctx.chunkStatus(c,n):null}));
   const o=ctx.openingTarget(p,p.nodes.filter(n=>n.core),p.links.filter(l=>l.core));
   fs.writeSync(out,JSON.stringify({c,q:q.id,nodes:nodes(p.nodes),links:links(p.links),lanes:p.lanes,
-    gold:Object.fromEntries(q.gold.map(x=>[x,ctx.goldStatus(D,c,p.nodes,x)])),fact_notes:q.facts.map((_,i)=>ctx.factNote(row,i)),
+    gold:Object.fromEntries(q.gold.map(x=>[x,ctx.goldStatus(D,c,p.nodes,x)])),
     opens:o.link?{a:o.link.a,b:o.link.b,kind:o.link.kind}:{node:o.node.id},intro:c[0]==="C"?ctx.graphIntro(D,c):null,
     counts:ctx.graphCounts(g),g:{title:g.title,about:g.about||"",note:g.note||"",nodes:nodes(g.nodes),links:links(g.links)}})+"\\n")}
 """
@@ -405,22 +405,25 @@ class WordingTest(Base):
                            "C+meta": "Extraction failed on 16 of the 813 chunks for C, whose extraction C+meta reuses, so no entity links to them; "
                                      "in C+meta they can still be reached through their article."}[c], p["intro"])
 
-    def test_note_on_facts_missed_by_the_recorded_check(self):
-        def flat(s, quotes):
+    def test_no_sent_fact_is_marked_not_in_context(self):
+        def flat(s):
             s = re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), s)
             s = "".join(s.replace("\\n", " ").replace('\\"', '"').replace("\\'", "'").replace("\\\\", "\\").split())
-            return s.replace('"', "'") if quotes else s
-        noted = []
-        for key, r in self.raw.items():
-            for i, f in enumerate(self.questions[key[1]]["facts"]):
-                in_ctx = flat(f["f"], True) in flat(r["context"], True) and not r["facts_reached"][i]
-                note = self.pairs[key]["fact_notes"][i]
-                self.assertEqual(bool(note), in_ctx, (key, i))
-                if in_ctx:
-                    noted.append(f"{key[1]} {key[0]}")
-                    self.assertIn("text of this fact was sent. The recorded check missed it only because the graph stores double quotation marks as single ones", note)
-        self.assertEqual(sorted(noted), sorted(f"{q} {c}" for q in ("m03", "m39") for c in ("C", "C-free", "C+meta")))
-        print("facts sent but missed by the recorded check:", ", ".join(noted))
+            return re.sub("[\"'\u2018\u2019\u201c\u201d]", "'", s)  # whichever quotation marks the text has
+        self.assertEqual(len(self.raw), 560)
+        missed, sent = [], 0
+        for (c, q), r in self.raw.items():
+            context, marks = flat(r["context"]), self.D["rows"][f"{c}|{q}"]["facts_reached"]
+            facts = self.questions[q]["facts"]
+            self.assertEqual(len(marks), len(facts), (c, q))
+            for i, f in enumerate(facts):
+                if flat(f["f"]) in context:
+                    sent += 1
+                    if not marks[i]:
+                        missed.append((c, q, i))
+        self.assertGreater(sent, 0)
+        self.assertEqual(missed, [])
+        print("facts sent and marked in context:", sent)
 
 
 @unittest.skipUnless((STUDY / "work/retrieval/A.jsonl").exists(), "work/ is not published")
@@ -503,13 +506,20 @@ class RecordsTest(Base):
     def test_graph_link_sources(self):
         checked = Counter()
         for c in C_FAMILY:
-            _, prov = self.kg(c)
+            names, prov = self.kg(c)
             for q in self.questions:
-                g = self.pairs[(c, q)]["g"]
+                g, edges = self.pairs[(c, q)]["g"], self.ret(c)[q]["subgraph"]["edges"]
                 by_id = {n["id"]: n for n in g["nodes"]}
-                self.assertEqual(len(g["links"]), len(self.ret(c)[q]["subgraph"]["edges"]))
+                self.assertEqual(len(g["links"]), len(edges))
                 for link in g["links"]:
                     a, b = by_id[link["a"]], by_id[link["b"]]
+                    if link["kind"] == "contains" or link["rel"] == "hasChunk":
+                        # the source named in the explanation is the chunk node of the recorded edge
+                        u, rel, v = edges[int(link["item"][1:]) - 1]
+                        want = [self.ids[int(m.group(1))] for n in (u, v) if (m := re.match(r"Chunk_(\d+):", names[n][0]))]
+                        self.assertEqual((link["rel"], link["src"]), (rel, want), (c, q, link))
+                        self.assertEqual([n["chunk"] for n in (a, b) if n["kind"] == "chunk"], want, (c, q, link))
+                        checked[f"{rel} source"] += 1
                     if link["kind"] == "contains":
                         self.assertIn(self.ids.index(a["chunk"]), prov["nodes"][b["full"]], (c, q, link))
                     elif link["kind"] == "relation":

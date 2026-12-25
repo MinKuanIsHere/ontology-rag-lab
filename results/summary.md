@@ -33,10 +33,10 @@
 | A | 0.62 | 0.37 [0.26, 0.49] | 0.82 | 0.95 | 0.35 | 0.64 |
 | A+ | 0.72 | 0.43 [0.32, 0.56] | 0.97 | 0.98 | 0.44 | 0.82 |
 | B | 0.28 | 0.03 [0.01, 0.11] | 0.60 | 0.78 | 0.26 | 0.50 |
-| C | 0.46 | 0.20 [0.12, 0.32] | 0.53 | 0.85 | 0.21 | 0.43 |
-| C-free | 0.45 | 0.15 [0.08, 0.26] | 0.58 | 0.83 | 0.24 | 0.47 |
+| C | 0.47 | 0.22 [0.13, 0.34] | 0.53 | 0.85 | 0.21 | 0.43 |
+| C-free | 0.47 | 0.17 [0.09, 0.28] | 0.58 | 0.83 | 0.24 | 0.47 |
 | C-nochunk | 0.00 | 0.00 [0.00, 0.06] | 0.48 | 0.72 | 0.17 | 0.33 |
-| C+meta | 0.40 | 0.13 [0.07, 0.24] | 0.53 | 0.82 | 0.22 | 0.42 |
+| C+meta | 0.42 | 0.15 [0.08, 0.26] | 0.53 | 0.82 | 0.22 | 0.42 |
 
 ## Citations and abstention
 
@@ -67,10 +67,10 @@
 |---|---|---|---|---|---|---|---|
 | A | A+ | 0.37 | 0.43 | 2 | 6 | p = 0.2891 | p = 0.5 |
 | A+ | B | 0.43 | 0.03 | 24 | 0 | p < 0.001 | p < 0.001 |
-| A+ | C | 0.43 | 0.20 | 14 | 0 | p < 0.001 | p < 0.001 |
-| C | C-free | 0.20 | 0.15 | 3 | 0 | p = 0.25 | p = 0.5 |
-| C | C-nochunk | 0.20 | 0.00 | 12 | 0 | p < 0.001 | p = 0.001953 |
-| C | C+meta | 0.20 | 0.13 | 4 | 0 | p = 0.125 | p = 0.375 |
+| A+ | C | 0.43 | 0.22 | 13 | 0 | p < 0.001 | p = 0.001221 |
+| C | C-free | 0.22 | 0.17 | 3 | 0 | p = 0.25 | p = 0.5 |
+| C | C-nochunk | 0.22 | 0.00 | 13 | 0 | p < 0.001 | p = 0.001221 |
+| C | C+meta | 0.22 | 0.15 | 4 | 0 | p = 0.125 | p = 0.375 |
 
 ## Error causes (strict misses; full list in results/error_causes.json)
 
@@ -78,7 +78,7 @@
 - **A+** (18 misses): abstained, some facts in context 8; wrong answer, all facts in context 4; wrong answer, some facts in context 3; abstained, all facts in context 3
 - **B** (38 misses): abstained, no fact in context 20; abstained, some facts in context 11; wrong answer, some facts in context 7
 - **C** (27 misses): abstained, no fact in context 12; abstained, some facts in context 7; wrong answer, some facts in context 4; wrong answer, all facts in context 2; wrong answer, no fact in context 1; abstained, all facts in context 1
-- **C-free** (28 misses): abstained, some facts in context 11; abstained, no fact in context 8; wrong answer, some facts in context 5; wrong answer, all facts in context 2; wrong answer, no fact in context 1; abstained, all facts in context 1
+- **C-free** (28 misses): abstained, some facts in context 11; abstained, no fact in context 8; wrong answer, some facts in context 6; wrong answer, all facts in context 2; abstained, all facts in context 1
 - **C-nochunk** (42 misses): abstained, no fact in context 37; wrong answer, no fact in context 5
 - **C+meta** (30 misses): abstained, no fact in context 16; abstained, some facts in context 7; wrong answer, some facts in context 5; wrong answer, all facts in context 1; abstained, all facts in context 1
 
