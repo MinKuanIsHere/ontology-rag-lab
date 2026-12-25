@@ -1,0 +1,5 @@
+---Answer format---
+
+The first line must be: Answer: <item 1>; <item 2>; <item 3>
+List every name the reports support, separated by semicolons, names only, all on this one line. Write exactly "Insufficient information" if the reports do not support any name.
+Then explain in one to three sentences.

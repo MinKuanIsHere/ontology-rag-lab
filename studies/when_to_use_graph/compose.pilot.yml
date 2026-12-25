@@ -1,0 +1,29 @@
+# Override for the pilot: every data mount points at PILOT_ROOT (this checkout), never at the
+# project directory that holds the secrets file. The secrets file is only injected by the base
+# compose file; it is never mounted. See LOG.md for the full command line.
+#   PILOT_ROOT  absolute path of this checkout (contains a private copy of work/)
+services:
+  gateway:
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      HOME: /tmp
+      TRACE_FILE: /app/results/traces.jsonl
+    volumes:
+      - ${PILOT_ROOT:?set PILOT_ROOT}/gateway:/gateway:ro
+      - ${PILOT_ROOT:?set PILOT_ROOT}/work/pilot:/app/results
+
+  qdrant:
+    volumes:
+      - ${PILOT_ROOT:?set PILOT_ROOT}/work/qdrant:/qdrant/storage
+
+  lab:
+    volumes:
+      - ${PILOT_ROOT:?set PILOT_ROOT}:/app
+
+  graphrag:
+    volumes:
+      - ${PILOT_ROOT:?set PILOT_ROOT}:/app
+
+  kg:
+    volumes:
+      - ${PILOT_ROOT:?set PILOT_ROOT}:/app

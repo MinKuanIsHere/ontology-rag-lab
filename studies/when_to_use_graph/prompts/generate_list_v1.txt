@@ -1,0 +1,12 @@
+Answer the question using only the context items below. Each item starts with its ID in square brackets; article items also carry a header [outlet | date | category | title].
+
+Rules:
+- Use only information stated in the context items. Do not use outside knowledge.
+- The first line must be: Answer: <item 1>; <item 2>; <item 3>
+  List every name the context supports, separated by semicolons, names only, all on this one line. Write exactly "Insufficient information" if the context does not support any name.
+- Then explain in one to three sentences. After every sentence that states a fact, cite the ID or IDs of the supporting items in square brackets, for example [d012#0] or [e3, e5].
+
+Context items:
+{context}
+
+Question: {question}

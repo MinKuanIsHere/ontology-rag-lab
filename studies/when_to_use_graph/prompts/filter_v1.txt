@@ -1,0 +1,14 @@
+Read the question and extract the restrictions it places on which news articles may be used. Do not answer the question.
+
+Reply with one JSON object and nothing else:
+{{"sources": [<outlet names>], "date_from": "YYYY-MM-DD" or null, "date_to": "YYYY-MM-DD" or null}}
+
+Rules:
+- sources: the outlets the question restricts the answer to, copied exactly from the outlet list below; [] if none.
+- date_from and date_to are inclusive publication dates. For a single day, set both to that day. "After" a day starts on the next day; "before" a day ends on the previous day. Use null where the question sets no limit.
+- Dates of events that are not publication dates are not restrictions.
+
+Outlet list:
+{outlets}
+
+Question: {question}
