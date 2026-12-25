@@ -342,6 +342,20 @@ def readme_sections():
     return title, abstract, body
 
 
+def correction_box(body_html):
+    """The correction in the README's Status paragraph, with "section N" linked; empty when there is none."""
+    md = (STUDY / "README.md").read_text(encoding="utf-8")
+    status = re.search(r"^\*\*Status:\*\*.*?(?=\n\s*\n)", md, re.M | re.S)
+    found = status and re.search(r"\*\*Corrected .*", status.group(0), re.S)
+    if not found:
+        return ""
+
+    def link(m):
+        return f'<a href="#{re.search(rf"""<h2 id="({m.group(1)}-[^"]*)">""", body_html).group(1)}">{m.group(0)}</a>'
+    text = inline(" ".join(found.group(0).split()), report_link)
+    return f'<div class="disclaimer">{re.sub(r"section (\d+)", link, text)}</div>\n'
+
+
 def report_link(u):
     if re.match(r"^(https?:|#|mailto:)", u):
         return u
@@ -395,10 +409,11 @@ def build_report():
 <style>{REPORT_CSS}</style></head><body><main>
 <h1>{esc(title)}</h1>
 <div class="meta">{esc(author)} · run 2026-12-19 · report generated {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC<br>{esc(versions)}</div>
-<div class="disclaimer">This is a personal experiment. It is not a service and not a validated evaluation product.
+{correction_box(body_html)}<div class="disclaimer">This is a personal experiment. It is not a service and not a validated evaluation product.
 Results apply only to the setup described here: 80 questions, 150 news articles, one run.</div>
-<p class="links">Interactive companion: <a href="explorer.html">explorer.html</a> (vector space, knowledge graphs,
-every question × condition trace, timeline).</p>
+<p class="links">Interactive companion: <a href="explorer.html">explorer.html</a>: the path from each question
+to its answer in every condition, the GraphRAG graph and the ontology graph side by side, the vector space,
+a trace browser for every question × condition, and the timeline of the runs.</p>
 <div class="abstract"><h2>Abstract</h2>{md_to_html(abstract, report_link, figure)}</div>
 <nav class="toc">{toc}</nav>
 {body_html}
