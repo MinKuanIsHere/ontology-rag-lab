@@ -16,6 +16,7 @@ button.plain{border:0;background:none;padding:2px 0;cursor:pointer;font-weight:6
 .legend .sq{width:11px;border:0;border-radius:2px}.legend .sq.dia{transform:rotate(45deg) scale(.85)}
 .legend .sq.art{height:14px;border:1.4px solid #555;background:#fff}.legend .ln{width:22px;border-top:2.5px solid var(--ent);display:inline-block}.legend .ln.dash{border-top-style:dashed}
 .path{position:relative;isolation:isolate;display:grid;gap:0 34px;margin-top:8px;grid-template-columns:104px minmax(0,1fr) minmax(0,1.25fr) minmax(0,.95fr) minmax(0,1.35fr) 124px;grid-template-areas:"question chunk graph type context answer"}
+.path.entityfirst{grid-template-columns:104px minmax(0,1.2fr) minmax(0,1.05fr) minmax(0,.95fr) minmax(0,1.35fr) 124px;grid-template-areas:"question graph chunk type context answer"}
 .lane{background:var(--panel);border-radius:8px;padding:8px;min-width:0}
 .lane h4{margin:0 0 6px;font-size:13px}.lane p{margin:-4px 0 8px;font-size:11.5px;line-height:1.35;color:var(--ink2)}
 .lane h4,.lane p,.lane .none{position:relative;z-index:2;background:var(--panel)}
@@ -31,7 +32,9 @@ button.plain{border:0;background:none;padding:2px 0;cursor:pointer;font-weight:6
 .box i.g{background:#fde0cc;color:#6d2b06}.box i.s{background:#dcefeb;color:#0b4f48}.box i.c{background:#dbe9fb;color:#143f7a}
 .box.out{border-style:dashed}.box.src{border-style:dotted;background:#f3f3f3}.box.gold{border-width:2.5px;border-color:var(--gold)}
 .box.on{box-shadow:0 0 0 3px var(--hot)}.box:hover{background:#f3f8fe}
-.how{margin-top:12px;padding:12px 14px;border-radius:8px;background:var(--panel);min-height:76px}.how:focus{outline:none}
+html{scroll-padding-bottom:36vh}
+.how{position:sticky;bottom:0;z-index:5;margin-top:12px;padding:12px 14px;border:1px solid #c9c9c9;border-radius:8px;background:#f1f4f8;min-height:60px;max-height:34vh;overflow:auto;box-shadow:0 -3px 10px rgba(0,0,0,.1)}.how:focus{outline:none}
+.note{background:#fff4d6;color:#5f4400;border-radius:3px;padding:1px 5px}
 .how h4{margin:0 0 4px;font-size:13.5px;overflow-wrap:anywhere}.how p{margin:0 0 6px;max-width:900px}
 .how details{margin:4px 0}.how summary{cursor:pointer;font-size:12.5px}.how pre{white-space:pre-wrap;font:12.5px/1.45 system-ui,sans-serif;max-height:260px;overflow:auto;background:#fff;padding:8px;border-radius:6px;margin:4px 0;overflow-wrap:anywhere}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;max-height:180px;overflow:auto;padding:3px}
@@ -49,6 +52,7 @@ button.plain{border:0;background:none;padding:2px 0;cursor:pointer;font-weight:6
 #pspace svg{display:block}
 @media(max-width:1000px){
  .path{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 30px;grid-template-areas:"question question question" "chunk graph type" "context context answer"}
+ .path.entityfirst{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"question question question" "graph chunk type" "context context answer"}
  .cols,.two{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:repeat(4,minmax(0,1fr))}
  .step{grid-template-columns:110px minmax(0,1fr) 60px 110px}
  select{max-width:100%}.bar label{max-width:100%}

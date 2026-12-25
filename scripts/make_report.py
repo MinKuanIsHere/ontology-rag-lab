@@ -437,6 +437,18 @@ class RecordedGraph:
         self.first_meta = len(read_graph(STUDY / "work/kg/C.csv")) if variant == "C+meta" else len(self.nodes)
         self.table = {}  # node -> [text, type, source chunk indices, chunk index of a chunk node, is metadata]
 
+        # a double quotation mark inside a name breaks the builder's CSV quoting, so such a name reads back
+        # changed; it is found by comparing without quotation marks and shown as provenance spells it
+        self.spelling = {self.unquoted(name): name for name in self.prov["nodes"] if '"' in name}
+
+    @staticmethod
+    def unquoted(name):
+        return name.replace('"', "").replace("'", "")
+
+    def name(self, n):
+        attr = self.nodes[n][0]
+        return attr if n >= self.first_meta or attr in self.prov["nodes"] else self.spelling.get(self.unquoted(attr), attr)
+
     def chunk_of(self, n):
         m = re.match(r"Chunk_(\d+):", self.nodes[n][0])
         return int(m.group(1)) if m else None
@@ -450,7 +462,7 @@ class RecordedGraph:
 
     def add(self, n):
         if n not in self.table:
-            attr, kind = self.nodes[n]
+            attr, kind = self.name(n), self.nodes[n][1]
             chunk, meta = self.chunk_of(n), n >= self.first_meta
             src = [chunk] if chunk is not None else self.meta_chunks(n) if meta else self.prov["nodes"].get(attr, [])
             self.table[n] = [None if chunk is not None else attr, kind, src, chunk, int(meta)]
@@ -461,7 +473,7 @@ class RecordedGraph:
                 return [self.chunk_of(n)]
         if u >= self.first_meta:
             return self.meta_chunks(u)
-        return self.prov["rels"].get(f"{self.nodes[u][0]}\t{rel}\t{self.nodes[v][0]}", [])
+        return self.prov["rels"].get(f"{self.name(u)}\t{rel}\t{self.name(v)}", [])
 
     def subgraph(self, sub):
         sim = {n["attr"]: n["sim"] for n in sub["nodes"]}  # the record keeps the first 200 characters
@@ -470,6 +482,25 @@ class RecordedGraph:
             self.add(n)
         return {"n": [[n, sim[self.nodes[n][0][:200]]] for n in ids],
                 "e": [[u, rel, v, self.edge_sources(u, rel, v)] for u, rel, v in sub["edges"]]}
+
+
+def failed_chunks():
+    """Chunks whose extraction failed, per C variant; C-nochunk and C + meta reuse C's extraction."""
+    failed = {v: [f["chunk"] for f in json.loads((STUDY / f"work/kg/{v}.stats.json").read_text(encoding="utf-8"))["failed_chunks"]]
+              for v in ("C", "C-free")}
+    return {**failed, "C-nochunk": failed["C"], "C+meta": failed["C"]}
+
+
+def quote_only_misses(raw):
+    """Facts recorded as not in the context although their text is there: the graph builder saves a
+    double quotation mark in chunk text as a single one, and the recorded check compares exact text."""
+    ctx = re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), raw["context"])
+    ctx = ctx.replace("\\n", " ").replace('\\"', '"').replace("\\'", "'").replace("\\\\", "\\")  # as answer_and_score.unescape
+
+    def flat(s):
+        return "".join(s.split()).replace('"', "'")
+    facts = [e["fact"] for e in QS[raw["qid"]]["evidence"]]
+    return [i for i, f in enumerate(facts) if not raw["facts_reached"][i] and flat(f) in flat(ctx)]
 
 
 def vector_ranking(c, qid, used, gold):
@@ -528,7 +559,7 @@ def timeline():
     ev = []
     runs = [(when(r[0]), r) for r in table("Runs")]
     first = min(w for w, _ in runs if w)
-    last = max(w for w, _ in runs if w)
+    last = max(w for w, _ in runs if w and w[:10] == first[:10])  # the study ran in one day; later rows are page work
     for w, r in runs:
         ev.append({"t": w or first, "kind": "run", "title": r[1].replace("**", ""), "label": r[0], "text": r[3]})
     for d in table("Deviations from the design"):
@@ -586,6 +617,8 @@ def explorer_data():
         row["gen"] = {"prompt": u.get("prompt_tokens"), "completion": u.get("completion_tokens"),
                       "reasoning": (u.get("completion_tokens_details") or {}).get("reasoning_tokens")}
         row["al"] = r["answer_line"]
+        if misses := quote_only_misses(r):
+            row["quote_misses"] = misses
         row["ranked"] = rec["ranked_chunks"][:20]
         if c in ("A", "A+"):
             row["vec"] = vector_ranking(c, qid, used, gold)
@@ -604,7 +637,8 @@ def explorer_data():
     classes = len(re.findall(r"^\S+ a owl:Class", (STUDY / "data/ontology_clean.ttl").read_text(encoding="utf-8"), re.M))
     arts = {d: {"o": a["source"], "d": a["published_at"][:10], "c": a["category"], "t": a["title"]} for d, a in ARTS.items()}
     return {"conds": CONDS, "types": TYPES, "questions": qs, "chunks": chunks, "chunk_ids": CHUNK_IDS, "articles": arts,
-            "kg": {c: g.table for c, g in graphs.items()}, "ontology_classes": classes, "space": space, "rows": rows, "timeline": timeline(),
+            "kg": {c: g.table for c, g in graphs.items()}, "ontology_classes": classes, "failed": failed_chunks(),
+            "space": space, "rows": rows, "timeline": timeline(),
             "summary": {c: {"strict": SUMMARY["per_condition"][c]["strict"]["rate"]} for c in CONDS}}
 
 
@@ -655,12 +689,12 @@ __STYLE__</style></head><body>
 <div class="strip" id="strip" role="group" aria-label="Conditions"></div>
 <div class="card"><div class="cardhead"><h3 id="ptitle"></h3><button class="act" data-all></button></div>
 <p class="small muted" id="pcount"></p>
-<div class="legend"><span><i class="sw gold"></i>gold evidence</span><span><i class="sw out"></i>retrieved, not sent to the generator</span><span><i class="sw src"></i>source only: its text was not retrieved</span><span>Select any box or line to see how it was made.</span></div>
+<div class="legend"><span><i class="sw gold"></i>gold evidence</span><span><i class="sw out"></i>retrieved but not sent, or a candidate GraphRAG did not keep</span><span><i class="sw src"></i>source only: linked to a graph item; its text was not sent</span><span>Select any box or line to see how it was made.</span></div>
 <div class="path" id="lanes"></div>
 <div id="how" class="how" tabindex="-1" aria-live="polite"></div>
 <div id="facts"></div></div>
 <div class="card" id="twographs"><h3>Two separately built graphs for this question</h3>
-<p class="small muted">GraphRAG and the ontology pipeline each extracted their own entities and relations from the same 813 chunks. An entity with the same name in both was extracted twice, once by each pipeline. Both are shown here whichever condition is selected.</p>
+<p class="small muted" id="gintro"></p>
 <div class="legend">__GRAPH_LEGEND__</div>
 <div class="two"><div class="gpanel" id="pgB"></div><div class="gpanel" id="pgC"></div></div></div>
 <div class="two" id="plots"><div class="card"><h3>Vector plot</h3>
@@ -700,13 +734,13 @@ function grid(){let h="<tr><th></th>"+D.conds.map(c=>`<th>${c}</th>`).join("")+"
 function itemText(it){if(it.t&&typeof it.t==="object")return it.t.head+"'"+(D.chunks[it.t.ck]||{t:""}).t+"'"+it.t.tail;return it.t??(D.chunks[it.id]?D.chunks[it.id].t:"")}
 function detail(){const q=Q[cur.q],r=D.rows[cur.c+"|"+cur.q],gold=new Set(q.gold),{mark:s,word:vt}=verdictOf(r,q);
  let h=`<div class="card"><h3>${q.id} · ${q.type} · ${cur.c}</h3><p>${esc(q.q)}</p><p class="small"><b>Gold answer:</b> ${esc(q.a)} · <b>gold chunks:</b> ${q.gold.map(g=>`<span class="tag gold">${g}</span>`).join("")||"none (null question)"}</p>
- ${q.facts.map((f,i)=>`<div class="small" style="margin:2px 0">${r.facts_reached&&r.facts_reached[i]?"<b style='color:#0b6b1a'>✓ in context</b>":"<b style='color:#a32222'>✗ not in context</b>"} <span class="muted">[${f.doc} · ${esc((D.articles[f.doc]||{}).o)}]</span> ${esc(f.f)}</div>`).join("")}</div>`;
+ ${q.facts.map((f,i)=>`<div class="small" style="margin:2px 0">${r.facts_reached&&r.facts_reached[i]?"<b style='color:#0b6b1a'>✓ in context</b>":"<b style='color:#a32222'>✗ not in context</b>"} <span class="muted">[${f.doc} · ${esc((D.articles[f.doc]||{}).o)}]</span> ${esc(f.f)}${factNote(r,i)?` <span class="note">${esc(factNote(r,i))}</span>`:""}</div>`).join("")}</div>`;
  h+=`<div class="card"><h3>1 · Steps (time and tokens)</h3><div class="step muted small"><b>step</b><b>detail</b><b>time</b><b>tokens (prompt / completion / reasoning)</b></div>`;
  for(const st of r.retrieval_steps){const c=r.calls.find(x=>x.step===st.name);h+=`<div class="step"><span>${esc(st.name)}</span><span class="small muted">${esc(JSON.stringify(st.detail||{})).slice(0,220)}</span><span>${(st.duration_s??0).toFixed(2)} s</span><span class="small">${c?`${c.alias}: ${c.prompt??"-"} / ${c.completion??"-"} / ${c.reasoning??"-"}`:""}</span></div>`}
  h+=`<div class="step"><span>generate (gen)</span><span class="small muted">Qwen4-35B-A3B, shared prompt, context ${r.context_tokens} tokens</span><span>${r.gen_latency_s.toFixed(2)} s</span><span class="small">${r.gen.prompt} / ${r.gen.completion} / ${r.gen.reasoning??"-"}</span></div>
  <p class="small muted">Times from the pipeline's own step log; tokens from the LiteLLM gateway trace. ${cur.c==="B"?"GraphRAG's own query embedding calls carry no question tag, so they are not listed.":""}</p></div>`;
  const used=r.items.filter(i=>i.u),drop=r.items.filter(i=>!i.u),cited=new Set(r.citations_valid);
- h+=`<div class="card"><h3>2 · Context sent to the generator (${used.length} items sent, ${r.n_dropped} retrieved but not sent; the reason is not recorded per item)</h3>${/^C/.test(cur.c)?'<p class="small muted">C lines embed the chunk text; the generator received it JSON-escaped (\\u2019, \\n), shown here decoded.</p>':""}`;
+ h+=`<div class="card"><h3>2 · Context sent to the generator (${used.length} items sent, ${r.n_dropped} retrieved but not sent)</h3>${r.n_dropped?`<p class="small muted">${esc(NOT_SENT)}</p>`:cur.c==="B"?'<p class="small muted">Every recorded item was sent. What GraphRAG itself dropped is not in the record.</p>':""}${/^C/.test(cur.c)?'<p class="small muted">C lines embed the chunk text; the generator received it JSON-escaped (\\u2019, \\n), shown here decoded.</p>':""}`;
  for(const it of used){const g=gold.has(it.ck!=null?D.chunk_ids[it.ck]:it.id);h+=`<div class="item used ${g?"gold":""}"><span class="tag">${esc(it.id)}</span>${cited.has(it.id)?'<span class="tag cit">cited</span>':""}${g?'<span class="tag gold">gold chunk</span>':it.gs?'<span class="tag">linked to a gold chunk, without its text</span>':""}<span class="muted small">→ ${it.s.slice(0,4).join(", ")}</span>\n${esc(itemText(it)).slice(0,1600)}</div>`}
  if(drop.length)h+=`<details><summary class="small muted">Items not sent (first ${drop.length} of ${r.n_dropped})</summary>${drop.map(it=>`<div class="item drop"><span class="tag">${esc(it.id)}</span>${esc(itemText(it)).slice(0,240)}</div>`).join("")}</details>`;
  h+=`</div><div class="card"><h3>3 · Answer with citations</h3><div class="ans">${esc(r.answer).replace(/\[([^\]]+)\]/g,(m,x)=>`<b style="color:#1b64be">[${x}]</b>`)}</div>

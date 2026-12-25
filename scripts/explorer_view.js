@@ -2,7 +2,17 @@
    from the page script in scripts/make_report.py. */
 
 let showAll = false;  // shared by the path view and every node graph
-const LANES = ["question", "chunk", "graph", "type", "context", "answer"];
+// GraphRAG goes from the question to entities and from there to chunks
+const lanesFor = c => c === "B" ? ["question", "graph", "chunk", "type", "context", "answer"] : ["question", "chunk", "graph", "type", "context", "answer"];
+
+/* Panels stick to the bottom of the window (explorer_view.css). Start them at the top of their text,
+   and move the page only if the panel or the selected box would be out of sight. */
+function reveal(panel, chosen) {
+  panel.scrollTop = 0;
+  const p = panel.getBoundingClientRect(), b = chosen?.getBoundingClientRect();
+  if (p.top < 0 || p.bottom > innerHeight) panel.scrollIntoView({ block: "nearest" });
+  else if (b && b.bottom > p.top && b.top < p.top) scrollBy(0, b.bottom - p.top + 10);
+}
 
 function setShowAll(value, focusFrom) {
   showAll = value;
@@ -57,12 +67,13 @@ function boxHtml(n, c) {
   const tags = [], cls = ["box"];
   let sub = "";
   if (n.lane === "chunk") {
-    const score = n.sourceOnly ? "" : n.rank ? `rank ${n.rank} · ${n.rerank != null ? `rerank ${n.rerank.toFixed(3)}` : c === "A+" ? "not reranked" : n.cos.toFixed(3)}` : n.sim != null ? `similarity ${n.sim.toFixed(3)}` : "score not recorded";
+    const score = n.rank ? `rank ${n.rank} · ${n.rerank != null ? `rerank ${n.rerank.toFixed(3)}` : c === "A+" ? "not reranked" : n.cos.toFixed(3)}` : n.sim != null ? `similarity ${n.sim.toFixed(3)}` : "";
     sub = `${esc(n.outlet)}${score ? "<br>" + score : ""}`;
-    tags.push(n.sourceOnly ? "<i>source only</i>" : n.ctx ? '<i class="s">sent</i>' : "<i>not sent</i>");
-    cls.push(n.sourceOnly ? "src" : n.ctx ? "" : "out");
+    tags.push(`<i${n.ctx ? ' class="s"' : ""}>${chunkStatus(c, n)}</i>`);
+    if (n.state !== "failed" && failedNote(D, c, n.chunk)) tags.push("<i>extraction failed</i>");
+    cls.push(n.state === "source" ? "src" : n.ctx ? "" : "out");
   } else if (n.lane === "graph") {
-    sub = n.kind === "endpoint" ? `named by ${n.item}` : n.kind === "report" ? "community report" : n.kind === "meta" ? `metadata · ${n.sim.toFixed(3)}` : n.sim != null ? `similarity ${n.sim.toFixed(3)}` : "score not recorded";
+    sub = n.kind === "endpoint" ? `named by ${n.item}` : n.kind === "report" ? "community report" : n.kind === "meta" ? `metadata · ${n.sim.toFixed(3)}` : n.sim != null ? `similarity ${n.sim.toFixed(3)}` : "similarity not recorded";
     tags.push(n.ctx ? '<i class="s">sent</i>' : "<i>not sent</i>");
     if (!n.ctx) cls.push("out");
   } else if (n.lane === "type") {
@@ -82,7 +93,8 @@ function boxHtml(n, c) {
 function orderNodes(nodes, links) {
   const by = lane => nodes.filter(n => n.lane === lane), pos = new Map();
   const place = ns => ns.forEach((n, i) => pos.set(n.id, i / Math.max(1, ns.length - 1)));
-  const chunk = by("chunk").sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0) || !!a.sourceOnly - !!b.sourceOnly || b.ctx - a.ctx || b.gold - a.gold || (b.sim ?? 0) - (a.sim ?? 0));
+  const last = n => n.state === "source" ? 1 : 0;
+  const chunk = by("chunk").sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0) || last(a) - last(b) || b.ctx - a.ctx || b.gold - a.gold || (b.sim ?? 0) - (a.sim ?? 0));
   place(chunk);
   // put each box near the ones it is linked to, so that fewer lines cross
   const near = lane => {
@@ -118,7 +130,7 @@ function drawLinks(box, lanesOf, links) {
   const rect = el => { const r = el.getBoundingClientRect(); return { left: r.left - o.left, right: r.right - o.left, top: r.top - o.top, bottom: r.bottom - o.top, width: r.width, height: r.height }; };
   const boxes = new Map([...box.querySelectorAll("[data-n]")].map(el => [el.dataset.n, rect(el)]));
   const lanes = Object.fromEntries([...box.querySelectorAll("[data-lane]")].map(el => [el.dataset.lane, rect(el)]));
-  const order = LANES.reduce((m, l, i) => ({ ...m, [l]: i }), {});
+  const order = lanesFor(cur.c).reduce((m, l, i) => ({ ...m, [l]: i }), {});
   let lines = "", hits = "";
   links.forEach((l, i) => {
     const la = lanesOf.get(l.a), lb = lanesOf.get(l.b), d = linkPath(boxes.get(l.a), boxes.get(l.b), lanes[la], lanes[lb]);
@@ -137,17 +149,18 @@ function countLine(model, row, c) {
   parts.push(`${shown(n("context"))} context items`);
   const lines = c.startsWith("C") ? ` ${n("context").length} of the ${row.graph.e.length} lines in the selected subgraph were sent.`
     : isVector(c) ? ` ${n("context").length} of ${D.chunk_ids.length} ranked chunks were sent. “Everything” covers the top 20, every chunk sent and every gold chunk.` : "";
-  return `Showing ${parts.join(", ")}. ${showAll ? "This is everything the page holds for this path." : "The part that reached the context comes first, with the retrieved gold evidence."}${lines}`;
+  const sent = n("context"), first = sent.filter(x => x.core).length;
+  const view = showAll ? "This is everything the page holds for this path."
+    : first < sent.length ? `This short view shows ${first} of the ${sent.length} lines sent, including every cited line, and the gold evidence.`
+      : "The part that reached the context comes first, with the gold evidence.";
+  return `Showing ${parts.join(", ")}. ${view}${lines}`;
 }
 
 function factsHtml(model, row, q) {
   if (!q.facts.length) return `<p class="small muted">Null question: no evidence exists, and the expected answer is “Insufficient information”.</p>`;
-  const chunks = new Map(model.nodes.filter(n => n.lane === "chunk").map(n => [n.chunk, n]));
-  const state = q.gold.map(cid => {
-    const n = chunks.get(cid);
-    return `${cid}: ${!n ? "not in the recorded retrieval" : n.sourceOnly ? "source of a retrieved graph item, text not sent" : n.ctx ? "text sent" : "retrieved, not sent"}`;
-  }).join(" · ");
-  return `<details open><summary class="small"><b>Evidence facts</b> (gold chunks: ${esc(state)})</summary>${q.facts.map((f, i) => `<div class="fact"><b class="${row.facts_reached[i] ? "v-ok" : "v-no"}">${row.facts_reached[i] ? "✓ in context" : "✗ not in context"}</b> <span class="muted">[${f.doc} · ${esc(D.articles[f.doc].o)}]</span> ${esc(f.f)}</div>`).join("")}</details>`;
+  const state = q.gold.map(cid => `${cid}: ${goldStatus(D, cur.c, model.nodes, cid)}`).join(" · ");
+  const note = i => factNote(row, i) ? ` <span class="note">${esc(factNote(row, i))}</span>` : "";
+  return `<details open><summary class="small"><b>Evidence facts</b> (gold chunks: ${esc(state)})</summary>${q.facts.map((f, i) => `<div class="fact"><b class="${row.facts_reached[i] ? "v-ok" : "v-no"}">${row.facts_reached[i] ? "✓ in context" : "✗ not in context"}</b> <span class="muted">[${f.doc} · ${esc(D.articles[f.doc].o)}]</span> ${esc(f.f)}${note(i)}</div>`).join("")}</details>`;
 }
 
 function strip() {
@@ -173,10 +186,11 @@ function pathView() {
   $("#pcount").textContent = countLine(model, row, c);
   allButton($("#path [data-all]"), model.nodes.filter(n => n.core).length, model.nodes.length, "boxes");
   const info = { question: { title: "Question", note: "" }, ...model.lanes, context: { title: "Context", note: "Items sent, in order." }, answer: { title: "Answer", note: "" } };
-  box.innerHTML = LANES.map(lane => `<div class="lane" data-lane="${lane}" style="grid-area:${lane}"><h4>${info[lane].title}</h4>${info[lane].note && ordered[lane].length ? `<p>${esc(info[lane].note)}</p>` : ""}${ordered[lane].map(n => boxHtml(n, c)).join("") || `<div class="none">${esc(info[lane].note)}</div>`}</div>`).join("") + '<svg aria-hidden="true"></svg>';
+  box.classList.toggle("entityfirst", c === "B");
+  box.innerHTML = lanesFor(c).map(lane => `<div class="lane" data-lane="${lane}" style="grid-area:${lane}"><h4>${info[lane].title}</h4>${info[lane].note && ordered[lane].length ? `<p>${esc(info[lane].note)}</p>` : ""}${ordered[lane].map(n => boxHtml(n, c)).join("") || `<div class="none">${esc(info[lane].note)}</div>`}</div>`).join("") + '<svg aria-hidden="true"></svg>';
   drawLinks(box, lanesOf, links);
 
-  const select = target => {
+  const show = target => {
     const on = target.link ? new Set([target.link]) : target.node ? new Set(links.filter(l => l.a === target.node.id || l.b === target.node.id)) : null;
     if (on) {
       box.querySelectorAll(".ln").forEach(el => el.classList.toggle("on", on.has(links[Number(el.dataset.l)])));
@@ -185,14 +199,16 @@ function pathView() {
     }
     explainPanel($("#how"), model, c, target, select);
   };
+  const select = target => {
+    show(target);
+    reveal($("#how"), target.node && box.querySelector(".box.on"));
+  };
   box.onclick = e => {
     const n = e.target.closest("[data-n]"), l = e.target.closest("[data-l]");
     if (n) select({ node: model.nodes.find(x => x.id === n.dataset.n) });
     else if (l) select({ link: links[Number(l.dataset.l)] });
   };
-  // start on evidence that was missed, then evidence that was sent, then the first retrieved item
-  const goldOf = l => l.a === "q" && model.nodes.find(n => n.id === l.b).gold;
-  select({ link: links.find(l => goldOf(l) && !l.ctx) || links.find(goldOf) || links.find(l => l.a === "q") || links[0] });
+  show(openingTarget(model, nodes, links));
   $("#facts").innerHTML = factsHtml(model, row, q);
 }
 
@@ -200,8 +216,10 @@ function pathTab() {
   $("#pq").innerHTML = `<b>${cur.q}</b> ${esc(Q[cur.q].q)} <span class="muted small">Gold answer: ${esc(Q[cur.q].a)}</span>`;
   strip();
   pathView();
+  const right = cur.c.startsWith("C") ? cur.c : "C";
+  $("#gintro").textContent = graphIntro(D, right);
   drawGraph($("#pgB"), "B");
-  drawGraph($("#pgC"), cur.c.startsWith("C") ? cur.c : "C");
+  drawGraph($("#pgC"), right);
   $("#plots").classList.toggle("one", !isVector(cur.c));
   $("#pgdoc").hidden = !isVector(cur.c);
   if (isVector(cur.c)) drawGraph($("#pgdoc"), cur.c);
@@ -316,13 +334,14 @@ function drawGraph(box, c) {
     + labels.filter(l => l.far).map(l => `<line class="lead" x1="${f(l.n.x)}" y1="${f(l.n.y)}" x2="${f(Math.max(l.x, Math.min(l.n.x, l.x + l.w)))}" y2="${f(Math.max(l.y, Math.min(l.n.y, l.y + l.h)))}"/>`).join("")
     + nodes.map((n, i) => `<g class="gn" tabindex="0" role="button" data-i="${i}" aria-label="${esc(`${n.kind} ${shorten(n.label, 80)}${n.gold ? ", gold evidence" : ""}${n.ctx ? ", in the context" : ", not sent"}`)}">${shape(n)}</g>`).join("")
     + labels.map(l => `<text class="${l.n.ctx ? "sent" : ""}" x="${f(l.x)}" y="${f(l.y + 11)}">${esc(l.text)}</text>`).join("") + "</svg>";
-  box.querySelector(".hiddenlabels").textContent = (hidden ? `${plural(hidden, "label")} left out for lack of room; hover, focus or select a node to read it. ` : "") + "Positions carry no meaning.";
+  box.querySelector(".hiddenlabels").textContent = (hidden ? `${plural(hidden, "label")} left out for lack of room; hover, focus or select a node to read it. ` : "") + `Positions carry no meaning. ${model.note || ""}`;
 
   const svg = stage.firstChild;
   const select = target => {
     svg.querySelectorAll(".gl").forEach(el => el.classList.toggle("on", target.link === links[Number(el.dataset.l)]));
     svg.querySelectorAll(".gn").forEach(el => el.classList.toggle("on", target.node === nodes[Number(el.dataset.i)]));
     explainPanel(box.querySelector(".how"), model, c, target, select);
+    reveal(box.querySelector(".how"), target.node && svg.querySelector(".gn.on"));
   };
   const hit = e => {
     const n = e.target.closest(".gn"), l = e.target.closest(".gh");

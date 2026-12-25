@@ -7,6 +7,18 @@
 
 const CORE_LINES = 12;  // C-nochunk sends about 100 lines per question; the first view shows this many
 const CORE_SOURCES = 3; // source chunks per GraphRAG entity or per relation in the first view
+
+// scripts/answer_and_score.py build_context is the only step that leaves out a retrieved item
+const LIMIT = "it did not fit in what was left of the 3,000-token limit. A smaller";
+const NOT_SENT = `Not sent: when its turn came, ${LIMIT} item further down can still fit.`;
+const NO_LINE_SENT = `None of its lines was sent: when the turn of each one came, ${LIMIT} line further down can still fit.`;
+// GraphRAG 3.3.0 local search with this study's settings (adapters/run_graphrag.py)
+const GRAPHRAG_BUILD = "The LLM was given four entity types: organization, person, geo and event. Mentions with the same name and type were merged. If one name got several types, only the first entry was kept, so its source list can be incomplete.";
+const NOT_KEPT = "GraphRAG did not keep it: it takes the candidates in order and stops at the first one that does not fit in its 1,500 tokens for chunk text. This chunk was that one, or came after it.";
+const RELATION_ONLY = "Its text is not among the text units GraphRAG kept; whether it was a candidate is not recorded.";
+const REPORT_PICK = "GraphRAG took the communities of the matched entities, ordered by how many matched entities they contain, then by rank. Reports are not compared with the question.";
+const ORPHAN_WHY = "The description of the entity that did lead there did not fit in the tokens reserved for entities.";
+
 const META_RELS = new Set(["publishedBy", "publishedOn", "inCategory", "hasChunk"]);
 
 const shorten = (s, n) => s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s;
@@ -74,19 +86,19 @@ function graphVector(D, c, row, gold, g) {
 
 function graphGraphrag(D, row, gold, g) {
   const items = row.items.map(it => ({ it, p: /^(ent|rel|rep)/.test(it.id) ? parseGraphragItem(it) : null }));
-  const byName = new Map();
-  for (const { it, p } of items) if (!p) chunkNode(D, g, it.id, gold, { ctx: it.u, core: true, item: it.id });
-  const retrieved = new Set([...g.nodes.values()].map(n => n.chunk));
-  // retrieved text first, then gold, then the recorded order
-  const ordered = src => src.slice().sort((x, y) => (retrieved.has(y) - retrieved.has(x)) || (gold.has(y) - gold.has(x)));
+  const byName = new Map(), led = new Set(items.filter(x => x.p?.kind === "entity").flatMap(x => x.it.s));
+  for (const { it, p } of items) if (!p) chunkNode(D, g, it.id, gold, { ctx: it.u, core: true, item: it.id, state: led.has(it.id) ? "kept" : "orphan" });
+  const kept = new Set([...g.nodes.values()].map(n => n.chunk));
+  // kept text first, then gold, then the recorded order
+  const ordered = src => src.slice().sort((x, y) => (kept.has(y) - kept.has(x)) || (gold.has(y) - gold.has(x)));
   for (const { it, p } of items) {
     if (p?.kind === "entity") {
       byName.set(p.name, "i:" + it.id);
       g.node("i:" + it.id, { lane: "graph", kind: "entity", label: p.name, full: it.t, src: it.s, ctx: it.u, core: true, item: it.id });
       ordered(it.s).forEach((cid, i) => {
-        const core = i < CORE_SOURCES || retrieved.has(cid) || gold.has(cid), n = chunkNode(D, g, cid, gold, { sourceOnly: true });
+        const core = i < CORE_SOURCES || kept.has(cid) || gold.has(cid), n = chunkNode(D, g, cid, gold, { state: "candidate" });
         n.core = n.core || core;
-        g.link("k:" + cid, "i:" + it.id, { kind: "extracted", src: [cid], ctx: it.u, core, item: it.id });
+        g.link("i:" + it.id, "k:" + cid, { kind: "extracted", src: [cid], ctx: n.ctx, core, item: it.id, state: n.state });
       });
     } else if (p?.kind === "report") {
       g.node("i:" + it.id, { lane: "graph", kind: "report", label: p.name, full: it.t, ctx: it.u, core: true, item: it.id });
@@ -101,20 +113,22 @@ function graphGraphrag(D, row, gold, g) {
     });
     g.link(ends[0], ends[1], { kind: "relation", rel: it.id, src: it.s, ctx: it.u, core: true, item: it.id, full: it.t });
   }
-  return { title: "GraphRAG graph (B)", about: "Knowledge graph built by GraphRAG: the LLM extracted entities and relationships freely, and same-named entities were merged. Drawn from the recorded entity and relationship items." };
+  return { title: "GraphRAG graph (B)", about: `Knowledge graph built by GraphRAG. ${GRAPHRAG_BUILD} The question is compared only with entity descriptions; the source chunks of the matched entities then become candidates for 1,500 tokens of chunk text.` };
 }
 
 function graphOntology(D, c, row, gold, g) {
   const table = D.kg[c], sent = new Map(row.items.filter(it => it.u).map((it, i) => [Number(it.id.slice(1)) - 1, i]));
   const cited = new Set(row.citations_valid);
-  const first = new Set([...sent.keys()].sort((x, y) => (cited.has("e" + (y + 1)) - cited.has("e" + (x + 1))) || sent.get(x) - sent.get(y)).slice(0, CORE_LINES));
+  const isCited = i => cited.has("e" + (i + 1)), citedLines = [...sent.keys()].filter(isCited).length;
+  // every cited line, then the first lines sent, up to the limit
+  const first = new Set([...sent.keys()].sort((x, y) => isCited(y) - isCited(x) || sent.get(x) - sent.get(y)).slice(0, Math.max(CORE_LINES, citedLines)));
   const ids = new Map();
   for (const [nid, sim] of row.graph.n) {
     const [attr, type, src, chunk, meta] = table[nid];
     if (chunk != null) {
       const cid = D.chunk_ids[chunk];
       ids.set(nid, "k:" + cid);
-      chunkNode(D, g, cid, gold, { sim, core: gold.has(cid), graphNode: true });
+      chunkNode(D, g, cid, gold, { sim, core: gold.has(cid), state: "node" });
     } else {
       ids.set(nid, "e:" + nid);
       g.node("e:" + nid, { lane: "graph", kind: meta ? "meta" : "entity", label: attr, full: attr, type, sim, src: src.map(i => D.chunk_ids[i]) });
@@ -129,6 +143,13 @@ function graphOntology(D, c, row, gold, g) {
       nr: src.length ? null : "The source chunk of this relation is not recorded.",
     });
   });
+  // a gold chunk with no sent line still shows one of its links, to a node already on view if there is one
+  for (const n of [...g.nodes.values()]) {
+    if (n.kind !== "chunk" || !n.gold || g.links.some(l => l.core && (l.a === n.id || l.b === n.id))) continue;
+    const own = g.links.filter(l => l.a === n.id || l.b === n.id), other = l => g.nodes.get(l.a === n.id ? l.b : l.a);
+    const pick = own.find(l => other(l).core) || own[0];
+    pick.core = other(pick).core = true;
+  }
   const how = {
     "C": "the LLM extracted entities and relations with types from the ontology. Chunk nodes hold the text.",
     "C-free": "the LLM extracted entities and relations and chose the types freely, without an ontology. Chunk nodes hold the text.",
@@ -149,8 +170,19 @@ function recordedGraph(D, c, qid) {
 function buildGraph(D, c, qid) {
   const g = recordedGraph(D, c, qid);
   if (c !== "B") return g;
-  const linked = new Set(g.links.flatMap(l => [l.a, l.b]));
-  return { ...g, nodes: g.nodes.filter(n => n.kind !== "report" && (n.kind !== "chunk" || linked.has(n.id))) };
+  const orphans = g.nodes.filter(n => n.state === "orphan").length;
+  const note = orphans ? `GraphRAG also kept ${plural(orphans, "text unit")} not drawn here: no recorded entity leads to ${orphans === 1 ? "it" : "them"}. ${ORPHAN_WHY}` : "";
+  return { ...g, note, nodes: g.nodes.filter(n => n.kind !== "report" && n.state !== "orphan") };
+}
+
+/* The introduction above the two graphs; c is the condition of the right-hand graph. */
+function graphIntro(D, c) {
+  const failed = D.failed[c].length;
+  return `GraphRAG and ${c === "C-free" ? "the pipeline without an ontology (C-free)" : "the ontology pipeline"} each extracted their own entities and relations from the same ${D.chunk_ids.length} chunks. `
+    + "An entity with the same name in both was extracted twice, once by each pipeline. "
+    + `Extraction failed on ${failed} of the ${D.chunk_ids.length} chunks for ${c === "C-free" || c === "C" ? c : `C, whose extraction ${c} reuses`}, so no entity links to them`
+    + (c === "C+meta" ? "; in C+meta they can still be reached through their article." : ".")
+    + " Both graphs are shown here whichever condition is selected.";
 }
 
 function graphCounts(g) {
@@ -162,7 +194,7 @@ function graphCounts(g) {
   };
 }
 
-/* ---- the path: question -> chunks -> graph -> types -> context -> answer -------------------- */
+/* ---- the path: question -> chunks -> graph -> types -> context -> answer; in B, graph -> chunks -- */
 
 function laneNotes(c) {
   if (isVector(c)) return {
@@ -171,8 +203,8 @@ function laneNotes(c) {
     type: { title: "Ontology types", note: `${c} does not use an ontology.` },
   };
   if (c === "B") return {
-    chunk: { title: "Chunks", note: "Retrieved text units, and source chunks of the retrieved graph items." },
-    graph: { title: "Graph entities", note: "GraphRAG entities, relationships and community reports." },
+    chunk: { title: "Chunks", note: "Source chunks of the matched entities are the candidates. GraphRAG keeps them in order and stops at the first one that does not fit in 1,500 tokens. What it drops is not in its record; the candidates here come from the entities' source lists." },
+    graph: { title: "Graph entities", note: "GraphRAG compares the question only with entity descriptions. Relationships and community reports follow from the matched entities." },
     type: { title: "Ontology types", note: "B does not use an ontology. Any entity type GraphRAG assigned is not recorded in the retrieval data." },
   };
   const read = "Types were not read at retrieval time and were not sent to the generator.";
@@ -198,18 +230,32 @@ function buildPath(D, c, qid) {
     const ends = [...new Set([l.a, l.b])].filter(e => c !== "B" || g.nodes.get(e).kind === "endpoint");
     const order = l.src.slice().sort((x, y) => gold.has(y) - gold.has(x));
     if (ends.length) order.forEach((cid, i) => {
-      const n = chunkNode(D, g, cid, gold, { sourceOnly: true }), core = l.core && (i < CORE_SOURCES || gold.has(cid));
+      const n = chunkNode(D, g, cid, gold, { state: "source" }), core = l.core && (i < CORE_SOURCES || gold.has(cid));
       n.core = n.core || core;
-      for (const e of ends) g.link(n.id, e, { kind: "relsource", rel: l.rel, src: [cid], ctx: true, core, item: l.item });
+      for (const e of ends) g.link(n.id, e, { kind: "relsource", rel: l.rel, src: [cid], ctx: true, core, item: l.item, state: n.state });
     });
   }
 
-  // question -> what was retrieved
+  // the short view holds every gold chunk, also when its relation is not among the lines shown
   for (const n of [...g.nodes.values()]) {
-    if (n.kind === "question" || n.sourceOnly || n.kind === "endpoint") continue;
+    if (n.core || !n.gold || n.state !== "source") continue;
+    const own = g.links.filter(l => l.a === n.id), pick = own.find(l => g.nodes.get(l.b).core) || own[0];
+    n.core = pick.core = g.nodes.get(pick.b).core = true;
+  }
+
+  // a gold chunk that extraction kept out of the graph has no link; its box says why
+  if (c.startsWith("C")) for (const cid of gold) {
+    if (D.failed[c].includes(cid) && !g.nodes.has("k:" + cid)) chunkNode(D, g, cid, gold, { state: "failed", core: true });
+  }
+
+  // question -> what it was compared with; GraphRAG reaches chunks through entities
+  for (const n of [...g.nodes.values()]) {
+    if (n.kind === "question" || n.kind === "endpoint" || n.state === "source" || n.state === "failed") continue;
     if (isVector(c)) g.link("q", n.id, { kind: "score", score: n.rerank ?? n.cos, rank: n.rank, ctx: n.ctx, core: true });
-    else if (c === "B") g.link("q", n.id, { kind: "retrieved", nr: `GraphRAG's score between the question and this ${n.kind === "chunk" ? "text unit" : n.kind} is not recorded.`, ctx: n.ctx, core: true });
-    else g.link("q", n.id, { kind: "score", score: n.sim, ctx: n.ctx, core: true });
+    else if (c !== "B") g.link("q", n.id, { kind: "score", score: n.sim, ctx: n.ctx, core: true });
+    else if (n.kind === "entity") g.link("q", n.id, { kind: "matched", nr: "The similarity is not recorded.", ctx: n.ctx, core: true });
+    else if (n.kind === "report") g.link("q", n.id, { kind: "report", nr: "Which matched entities belong to it is not recorded in the retrieval data.", ctx: n.ctx, core: true });
+    else if (n.state === "orphan") g.link("q", n.id, { kind: "orphan", nr: "That entity is not recorded.", ctx: n.ctx, core: true });
   }
 
   // entity -> type
@@ -220,7 +266,7 @@ function buildPath(D, c, qid) {
     t.core = t.core || n.core;
     g.link(n.id, id, {
       kind: "type", src: n.src, core: n.core,
-      nr: n.kind === "meta" || n.src.length === 1 ? null : n.src.length ? "Which of its source chunks gave the type is not recorded." : "The source chunk of this entity is not recorded.",
+      nr: n.src.length ? null : "The source chunk of this entity is not recorded.",
     });
   }
 
@@ -249,26 +295,75 @@ function buildPath(D, c, qid) {
   return { ...g.done(), lanes: laneNotes(c) };
 }
 
-/* ---- plain-text explanations ---------------------------------------------------------------- */
+/* What the path view explains first: gold evidence that was missed, then gold evidence that was sent,
+   then the first retrieved item. */
+function openingTarget(model, nodes, links) {
+  const byId = new Map(nodes.map(n => [n.id, n])), kinds = ["score", "extracted", "orphan", "relsource"];
+  const onGold = links.filter(l => kinds.includes(l.kind)).map(l => ({ l, n: [l.b, l.a].map(id => byId.get(id)).find(n => n.kind === "chunk" && n.gold) }))
+    .filter(x => x.n).sort((x, y) => kinds.indexOf(x.l.kind) - kinds.indexOf(y.l.kind));
+  const missed = onGold.find(x => !x.n.ctx), failed = nodes.find(n => n.state === "failed");
+  if (missed) return { link: missed.l };
+  if (failed) return { node: failed };
+  return { link: onGold[0]?.l || links.find(l => l.a === "q") || links[0] };
+}
+
+/* ---- plain-text explanations---------------------------------------------------------------- */
 
 const list = (xs, n = 6) => xs.slice(0, n).join(", ") + (xs.length > n ? ` and ${xs.length - n} more` : "");
-const NOT_SENT = "It was retrieved but not sent to the generator; the reason is not recorded.";
+
+/* Why a chunk whose extraction failed is, or is not, in this graph; empty for every other chunk. */
+function failedNote(D, c, cid) {
+  if (!c.startsWith("C") || !D.failed[c].includes(cid)) return "";
+  if (c === "C+meta") return "Extraction failed for this chunk, so no entity links to it. Only its article node links to it.";
+  if (c === "C-nochunk") return "Extraction failed for this chunk, so no entity or relation from it is in this graph.";
+  return "Extraction failed for this chunk, so no entity links to it and it could not join the connected subgraph.";
+}
+
+/* What happened to a chunk, in a few words: the tag on its box and the gold status line. */
+function chunkStatus(c, n) {
+  if (n.state === "failed") return "extraction failed";
+  if (n.state === "candidate") return "candidate, not kept";
+  if (n.state === "source") return "source only";
+  return n.ctx ? "sent" : "not sent";
+}
+
+function goldStatus(D, c, nodes, cid) {
+  const n = nodes.find(x => x.lane === "chunk" && x.chunk === cid), failed = failedNote(D, c, cid);
+  if (n?.state === "failed") return failed;
+  const line = !n ? (c === "B" ? "not a source of any recorded entity or relationship" : c === "C-nochunk" ? "not a source of any relation that was sent" : "not in the selected subgraph")
+    : n.state === "candidate" ? "candidate, not kept by GraphRAG"
+      : n.state === "source" ? (c === "B" ? "linked only through a relationship; not among the text units GraphRAG kept" : "source of a relation that was sent; its text was not sent")
+        : n.ctx ? "text sent" : "retrieved, not sent (3,000-token limit)";
+  return failed ? `${line}. ${failed}` : line;
+}
+
+/* The recorded evidence check compares exact text; see quote_only_misses in make_report.py. */
+const factNote = (row, i) => row.quote_misses?.includes(i)
+  ? "The text of this fact was sent. The recorded check missed it only because the graph stores double quotation marks as single ones."
+  : "";
 
 function explainNode(D, c, n) {
-  const sent = n.ctx ? "" : " " + NOT_SENT;
+  const sent = n.ctx ? "" : ` ${c.startsWith("C") ? NO_LINE_SENT : NOT_SENT}`;
   switch (n.kind) {
     case "chunk": {
-      const where = `Chunk of “${n.title}” (${n.outlet}).`, g = n.gold ? " It holds gold evidence for this question." : "";
-      if (n.sourceOnly) return `${where}${g} It is shown only as the recorded source of a graph item: its text was not retrieved or sent.`;
-      if (c.startsWith("C") && !n.ctx) return `${where}${g} It is a node of the selected subgraph. None of its lines was sent to the generator; the reason is not recorded.`;
-      return `${where}${g}${n.ctx ? " Its text was sent to the generator." : sent}`;
+      const where = `Chunk of “${n.title}” (${n.outlet}).${n.gold ? " It holds gold evidence for this question." : ""}`, failed = failedNote(D, c, n.chunk);
+      const what = {
+        kept: "It is a source chunk of a matched entity. GraphRAG kept its text, and it was sent to the generator.",
+        candidate: `It is a source chunk of a matched entity, which made it a candidate. ${NOT_KEPT}`,
+        orphan: `GraphRAG kept its text, and it was sent to the generator. No recorded entity leads to it. ${ORPHAN_WHY}`,
+        source: c === "B" ? `It is linked only through a relationship. ${RELATION_ONLY}`
+          : `It is the recorded source of a relation that was sent. ${c === "C-nochunk" ? "C-nochunk has no chunk nodes, so no chunk text was sent." : "It is not a node of the selected subgraph, so its text was not sent."}`,
+        failed: "",
+        node: `It is a node of the selected subgraph. ${n.ctx ? "Its text was sent to the generator." : NO_LINE_SENT}`,
+      }[n.state] ?? (n.ctx ? "Its text was sent to the generator." : NOT_SENT);
+      return [where, failed, what].filter(Boolean).join(" ");
     }
     case "article": return "Article node, added only to group the retrieved chunks. This condition has no knowledge graph.";
-    case "report": return "GraphRAG community report: an LLM summary of a group of related entities. Its source chunks are not recorded." + sent;
-    case "endpoint": return "Named by a retrieved relationship. It was not retrieved as an entity item, so its own description and source chunks are not recorded here.";
+    case "report": return `GraphRAG community report: an LLM summary of a group of related entities. ${REPORT_PICK} Its source chunks are not recorded.`;
+    case "endpoint": return "Named by a retrieved relationship. It has no entity item in the record: either GraphRAG did not match it, or its description did not fit. Its own description and source chunks are therefore not recorded here.";
     case "meta": return `Metadata node of type ${n.type}, built from the articles' data fields, not extracted by the LLM.${sent}`;
     case "entity":
-      if (c === "B") return `GraphRAG entity, extracted by the LLM from ${plural(n.src.length, "chunk")}: ${list(n.src)}. Entities with the same name were merged.${sent}`;
+      if (c === "B") return `GraphRAG entity, extracted by the LLM from ${plural(n.src.length, "chunk")}: ${list(n.src)}. ${GRAPHRAG_BUILD}`;
       return (n.src.length ? `Entity extracted by the LLM from ${plural(n.src.length, "chunk")}: ${list(n.src)}.` : "Entity in the graph. Its source chunk is not recorded.") + ` Assigned type: ${n.type}.${sent}`;
     case "type": return c === "C-free" ? "Type chosen freely by the LLM during extraction, not taken from an ontology. It was not read at retrieval time." : `One of the ${D.ontology_classes.toLocaleString("en-US")} ontology types the LLM could choose from during extraction. It was not read at retrieval time.`;
     case "metatype": return "Fixed type of the metadata nodes, set from the articles' data fields. It is not an ontology choice and was not read at retrieval time.";
@@ -279,25 +374,27 @@ function explainNode(D, c, n) {
       bits.push(n.cited ? "The answer cites it." : "The answer does not cite it.");
       return bits.join(" ");
     }
-    case "answer": return `Answer of the shared generator: ${n.word} by strict scoring.`;
+    case "answer": return `Answer of the shared generator: ${{ ok: `${n.word} by strict scoring`, ab: "abstained; counted as incorrect by strict scoring", no: "incorrect by strict scoring" }[n.key]}.`;
     default: return "The question, as sent to every condition.";
   }
 }
 
 function explainLink(D, c, qid, l) {
   const nr = l.nr ? " " + l.nr : "";
-  const sent = l.ctx ? "" : " " + (l.item ? "This line was retrieved but not sent to the generator; the reason is not recorded." : NOT_SENT);
+  const sent = l.ctx ? "" : " " + NOT_SENT;
   switch (l.kind) {
     case "score": {
-      if (!isVector(c)) return `Cosine similarity between the question and this node's text: ${l.score.toFixed(3)}. The graph search then selected a connected subgraph (PCST) that contains this node. Whether it was one of the 50 seed nodes is not recorded per node.${l.ctx ? "" : " No line with this node was sent to the generator; the reason is not recorded."}`;
+      if (!isVector(c)) return `Cosine similarity between the question and this node's text: ${l.score.toFixed(3)}. The graph search then selected a connected subgraph (PCST) that contains this node. Whether it was one of the 50 seed nodes is not recorded per node.${l.ctx ? "" : " " + NO_LINE_SENT}`;
       const v = D.rows[c + "|" + qid].vec.find(x => "k:" + x[0] === l.b);
       if (c === "A") return `Vector similarity ${l.score.toFixed(3)}, rank ${l.rank} of ${D.chunk_ids.length}.${sent}`;
       if (v[4] == null) return `Rank ${l.rank}. Only the top 20 by vector similarity were reranked, so this chunk has no rerank score and keeps its vector order (similarity ${v[2].toFixed(3)}).${sent}`;
       return `Rerank score ${l.score.toFixed(3)}, rank ${l.rank}. Before reranking: vector similarity ${v[2].toFixed(3)}, rank ${v[3]}.${sent}`;
     }
-    case "retrieved": return `Returned by GraphRAG local search for this question.${nr}${sent}`;
-    case "extracted": return `The LLM extracted this entity from ${l.src[0]}. GraphRAG keeps ${l.src[0]} in the entity's list of source chunks.`;
-    case "relsource": return `The relation ${l.rel} was extracted from ${l.src[0]}, and it names this entity.`;
+    case "matched": return `GraphRAG matched this entity by comparing the question with entity descriptions.${nr}`;
+    case "report": return REPORT_PICK + nr;
+    case "orphan": return `GraphRAG kept this text unit, but no recorded entity leads to it. ${ORPHAN_WHY}${nr}`;
+    case "extracted": return `The matched entity made ${l.src[0]} a candidate, because the LLM had extracted the entity from this chunk when the graph was built. ${l.state === "kept" ? "GraphRAG kept its text, and it was sent to the generator." : NOT_KEPT}`;
+    case "relsource": return `The relation ${l.rel} was extracted from ${l.src[0]}, and it names this entity.${c === "B" && l.state === "source" ? " " + RELATION_ONLY : ""}`;
     case "contains": return `The LLM extracted this entity from ${l.src[0]}. The program then added the ${l.rel} link between the chunk node and the entity.${sent}`;
     case "metadata": return `${l.rel}: built from the article's data fields, not extracted by the LLM.${l.rel === "hasChunk" ? ` The article contains ${l.src[0]}.` : ""}${sent}`;
     case "relation": {
@@ -306,7 +403,7 @@ function explainLink(D, c, qid, l) {
     }
     case "type":
       if (l.b.startsWith("tm:")) return "Metadata type, set from the articles' data fields. It was not read at retrieval time.";
-      return `${c === "C-free" ? "The LLM chose this type freely during extraction." : "The LLM chose this type from the ontology during extraction."}${l.src.length ? ` The entity was extracted from ${list(l.src)}.` : ""}${nr} The type was not read at retrieval time.`;
+      return `${c === "C-free" ? "The LLM chose this type freely during extraction." : "The LLM chose this type from the ontology during extraction."}${l.src.length > 1 ? ` It comes from ${l.src[0]}, the first of ${l.src.length} chunks that named this entity. Types that later chunks gave were dropped when the nodes were merged.` : l.src.length ? ` It comes from ${l.src[0]}, the only chunk that named this entity.` : ""}${nr} The type was not read at retrieval time.`;
     case "article": return `${l.src[0]} is a chunk of this article. This is a document grouping, not a graph link.${sent}`;
     case "sent": return `Sent to the generator as context item [${l.item}].${l.src.length ? ` Source: ${list(l.src)}.` : ""}${nr}`;
     default: return `The answer cites [${l.item}].${l.src.length ? ` Source: ${list(l.src)}.` : ""}${nr}`;

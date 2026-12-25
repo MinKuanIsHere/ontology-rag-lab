@@ -62,11 +62,14 @@ async function openTab(hash, width = 1200, height = 900) {
   const shot = async (name, selector) => {
     if (!shots) return;
     mkdirSync(shots, { recursive: true });
-    const clip = await run(`const r=${selector ? `document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect()` : "document.documentElement.getBoundingClientRect()"};return {x:Math.max(0,r.x+scrollX),y:Math.max(0,r.y+scrollY),width:r.width,height:r.height,scale:1}`);
-    const { data } = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true, clip });
+    const clip = selector === "window" ? undefined : await run(`const r=${selector ? `document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect()` : "document.documentElement.getBoundingClientRect()"};return {x:Math.max(0,r.x+scrollX),y:Math.max(0,r.y+scrollY),width:r.width,height:r.height,scale:1}`);
+    const { data } = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: Boolean(clip), clip });
     writeFileSync(join(shots, `${name}.png`), Buffer.from(data, "base64"));
   };
-  return { run, key, shot, errors, requests, close: () => ws.close() };
+  const click = async (x, y) => {
+    for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 });
+  };
+  return { run, key, click, shot, errors, requests, close: () => ws.close() };
 }
 
 const state = "return {tab:document.querySelector('nav button.on').dataset.tab,shown:[...document.querySelectorAll('section.on')].map(s=>s.id).join(),q:document.querySelector('#qsel').value,c:document.querySelector('#csel').value,hash:location.hash}";
@@ -82,7 +85,9 @@ async function checkPairs(part, parts) {
       for(const lane of ["question","chunk","context","answer"])if(!count('[data-lane="'+lane+'"] .box'))say("empty lane "+lane);
       if(c[0]!=="A"&&!count('[data-lane="graph"] .box'))say("empty graph lane");
       if(c[0]==="A"&&!/does not use a graph/.test($('[data-lane="graph"]').textContent))say("no graph note");
-      if(!count("#lanes .ln")||count("#lanes .ln.on")<1)say("no links");
+      const unlinked=/Extraction failed for this chunk/.test($("#how").innerText)&&/extraction failed/.test($("#lanes .box.on")?.textContent);
+      if(!count("#lanes .ln")||(count("#lanes .ln.on")<1&&!unlinked))say("no links");
+      if(/reason (is |was )?not recorded/.test($("#path").innerText))say("says the reason is not recorded");
       if(/NaN|undefined/.test($("#lanes svg").innerHTML+$("#path").innerText))say("NaN or undefined");
       if($("#how").innerText.length<40)say("no explanation");
       if(!count("#pgB .gn")||!count("#pgC .gn")||!count("#pspace circle"))say("empty plot");
@@ -153,6 +158,55 @@ async function checkWidths() {
   }
 }
 
+// A real mouse click on boxes, nodes and lines must bring the explanation into view: its heading and
+// the start of its first sentence, without scrolling, and not covered by anything else.
+async function checkExplanationInView(width, height) {
+  let n = 0;
+  const bad = [];
+  await Promise.all([["m07", "A+"], ["m07", "B"], ["m07", "C"], ["m15", "A+"], ["m15", "B"], ["m15", "C"], ["m36", "A+"], ["m36", "B"], ["m36", "C"]].map(async ([q, c]) => {
+    const t = await openTab(`#tab=path&q=${q}&c=${encodeURIComponent(c)}`, width, height);
+    const groups = [["#lanes .box", "#how"], ["#lanes .hit", "#how"]];
+    for (const g of c === "A+" ? ["#pgB", "#pgC", "#pgdoc"] : ["#pgB", "#pgC"]) groups.push([`${g} .gn`, `${g} .how`], [`${g} .gh`, `${g} .how`]);
+    for (const [targets, panel] of groups) {
+      const count = await t.run(`return document.querySelectorAll(${JSON.stringify(targets)}).length`);
+      // first, last and evenly spread ones in between
+      for (const i of new Set([0, 1, 2, 3, 4, 5].map(k => Math.round(k * (count - 1) / 5)))) {
+        const at = await t.run(`const e=document.querySelectorAll(${JSON.stringify(targets)})[${i}];e.scrollIntoView({block:"center"});
+          const r=e.getBoundingClientRect(),pts=[];
+          if(e.getTotalLength){const m=e.getScreenCTM(),len=e.getTotalLength();for(let k=1;k<40;k++){const p=e.getPointAtLength(len*k/40);pts.push([p.x*m.a+m.e,p.y*m.d+m.f])}}
+          else pts.push([r.x+r.width/2,r.y+r.height/2]);
+          return pts.find(([x,y])=>document.elementFromPoint(x,y)?.closest(${JSON.stringify(targets)})===e)||null`);
+        if (!at) continue;  // wholly under other lines: a reader cannot click it either
+        await t.click(...at);
+        n++;
+        const why = await t.run(`const p=document.querySelector(${JSON.stringify(panel)}),h=p.querySelector("h4"),s=p.querySelector("p"),out=[];
+          if(!h)return "no explanation";
+          const range=document.createRange(),text=s.firstChild,end=text.data.search(/[.:] |[.:]$/);range.setStart(text,0);range.setEnd(text,end<0?text.length:end+1);
+          for(const [name,r] of [["heading",h.getBoundingClientRect()],["first sentence",range.getBoundingClientRect()]]){
+            if(r.top<0||r.bottom>innerHeight)out.push(name+" outside the window: "+Math.round(r.top)+" to "+Math.round(r.bottom));
+            else if(!p.contains(document.elementFromPoint(r.left+4,r.top+4))||!p.contains(document.elementFromPoint(r.left+4,r.bottom-4)))out.push(name+" covered")}
+          return out.join(", ")`);
+        if (why) bad.push(`${q} ${c} ${targets} ${i}: ${why}`);
+      }
+    }
+    if (t.errors.length) bad.push(...t.errors);
+    t.close();
+  }));
+  note(n > 300 && !bad.length, `${width} x ${height}: explanation in view after ${n} clicks, ${bad.length} problems ${bad.slice(0, 6).join("; ")}`);
+}
+
+// What a reader sees after selecting the gold chunk named in the file name.
+async function takeGoldScreenshots() {
+  const todo = [["m07", "B"], ["m15", "A+"], ["m36", "C"], ["m34", "C-free"], ["m20", "B"], ["m39", "C"], ["m07", "B", 760]];
+  await Promise.all(todo.map(async ([q, c, width]) => {
+    const t = await openTab(`#tab=path&q=${q}&c=${encodeURIComponent(c)}`, width);
+    const chunk = await t.run(`const g=[...document.querySelectorAll('#lanes [data-lane="chunk"] .box.gold')],b=g.find(e=>/not kept|not sent|failed|source only/.test(e.textContent))||g[0];
+      b.scrollIntoView({block:"center"});b.click();return b.dataset.n.slice(2)`);
+    await t.shot(`gold-${q}-${c.replace("+", "plus")}-${chunk.replace("#", "-")}${width ? `-${width}px` : ""}`, "window");
+    t.close();
+  }));
+}
+
 async function takeScreenshots() {
   const todo = [["m15-path-Aplus", "path", "m15", "A+"], ["m15-path-B", "path", "m15", "B"], ["m15-path-C", "path", "m15", "C"], ["m07-graph-A", "graph", "m07", "A"], ["m07-graph-B", "graph", "m07", "B"],
     ["m07-graph-C", "graph", "m07", "C"], ["m15-vector-space", "space", "m15", "A+"], ["m15-path-C-760px", "path", "m15", "C", 760], ["m36-path-C", "path", "m36", "C"], ["m15-trace-C", "trace", "m15", "C"], ["m01-timeline", "timeline", "m01", "C"]];
@@ -168,13 +222,14 @@ async function takeScreenshots() {
 
 try {
   const PARTS = 5;
-  const [pairs] = await Promise.all([Promise.all([...Array(PARTS).keys()].map(i => checkPairs(i, PARTS))), checkTabsAndLinks(), checkKeyboard(), checkWidths()]);
+  const [pairs] = await Promise.all([Promise.all([...Array(PARTS).keys()].map(i => checkPairs(i, PARTS))), checkTabsAndLinks(), checkKeyboard(), checkWidths(),
+    checkExplanationInView(1200, 900), checkExplanationInView(760, 900)]);
   const sum = pairs.reduce((s, p) => s + p.n, 0), bad = pairs.flatMap(p => p.bad), errors = pairs.flatMap(p => p.errors);
   note(sum === 560 && !bad.length, `${sum} pairs drawn, ${bad.length} problems ${bad.slice(0, 8).join("; ")}`);
   note(!errors.length, `JavaScript errors over all pairs: ${errors.length} ${errors.slice(0, 3).join("; ")}`);
   const outside = pairs.flatMap(p => p.requests).filter(u => !u.startsWith("file:") && !u.startsWith("about:"));
   note(!outside.length, `network requests: ${outside.length}`);
-  if (shots) await takeScreenshots();
+  if (shots) await Promise.all([takeScreenshots(), takeGoldScreenshots()]);
 } finally {
   chrome.removeAllListeners("exit");
   await new Promise(r => { chrome.on("exit", r); chrome.kill(); });
