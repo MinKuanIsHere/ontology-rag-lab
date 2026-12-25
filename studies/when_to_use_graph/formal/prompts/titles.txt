@@ -1,0 +1,10 @@
+Below is a list of 150 news articles: id, outlet, date and title. You cannot see their text.
+
+{titles}
+
+For each question below, name the one article that most likely holds the final answer. Some questions need two articles: one that explains whom or what the question describes, and one that holds the answer. Name the one that holds the answer. Always name exactly one article, even if you are not sure.
+
+{questions}
+
+Think briefly. End with one line per question in this form:
+Q1: <article id>

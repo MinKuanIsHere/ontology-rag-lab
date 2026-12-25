@@ -1,0 +1,6 @@
+Answer the question from memory. It is about events of 2023 and was written from English news articles, which you cannot see. If you are not sure, give your best guess.
+
+Question: {question}
+
+Think briefly. End with one line in this form, and separate several names with semicolons:
+ANSWER: <answer>

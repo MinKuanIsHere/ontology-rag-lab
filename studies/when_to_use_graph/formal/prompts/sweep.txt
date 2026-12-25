@@ -1,0 +1,11 @@
+Read the article. For each question, list every name in this article that is part of the answer. Use only what the article says, and copy each name as the article writes it. Most questions have no name in a given article.
+
+Article:
+{article}
+
+Questions:
+{questions}
+
+Write one line only for each question that has at least one name in the article, in this form, with nothing else:
+Q3: name; name
+If no question has a name, write: none
