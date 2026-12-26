@@ -4,6 +4,19 @@
 
 `SECRETS_DIR` is the checkout that holds the local secrets file. Compose injects it; no script reads it.
 
+**The run needs `work/`, which is not published**: the Qdrant collection, the GraphRAG output and C's graph of the first
+study. Build them with the steps in the main `README.md`, or copy the folder (without env files) into this checkout.
+The retrieval records and raw answers of this run are in `work/pilot/full/` and are not published either. Without `work/`, these commands work:
+
+```bash
+F=studies/when_to_use_graph/formal
+python3 $F/check.py; python3 $F/bm25_stemmed.py        # question rules; second keyword search
+python3 $F/full_report.py tables                       # rebuilds full_tables.md from answers.jsonl
+for t in scoring check model_checks full_analysis; do python3 -m unittest $F/test_$t.py; done
+```
+
+The whole run:
+
 ```bash
 export SECRETS_DIR=/path/to/checkout
 S=studies/when_to_use_graph; F=$S/formal; R="$S/dc.sh run --rm -T --no-deps"
@@ -22,10 +35,11 @@ $R graphrag python3 $F/full_global.py pairs            # start it with `run -d`:
 python3 $F/full_report.py lines                        # coverage and format, no scores
 $R lab      python3 $F/full_report.py score
 python3 $F/full_report.py doubtful; python3 $F/full_report.py tables
+$R graphrag python3 $F/name_counts.py                  # offline; added after the results were known
 $S/dc.sh down
 ```
 
-Every step can be started again and continues where it stopped. Run data is in `work/pilot/full/` (not in git).
+Every step can be started again and continues where it stopped.
 
 ## Order of events (UTC)
 
@@ -37,7 +51,7 @@ Every step can be started again and continues where it stopped. Run data is in `
 | 06:05 | Tables of A-wide built offline for all 40 list questions |
 | 06:07 to 07:07 | C: retrieval, then answers |
 | 07:08 | Pilot question p12 through A-wide |
-| 07:12 to 07:40 | 40 pairs of B-global and A-wide, after an independent check of the parity table |
+| 07:12 to 07:40 | 40 pairs of B-global and A-wide |
 | 07:40:55 | **Last answer stored** |
 | 07:41:17 | **Scoring started** |
 
@@ -81,7 +95,16 @@ B-global's tables have 122,544 tokens in 11 batches for every question. A-wide's
 - **A-wide.** Row id = number of the chunk, title = chunk header, content = chunk body. The table text is made by the library.
 - **Pairs.** Order shuffled with seed 20261225; the method that goes first alternates.
 - **Pilot scripts were not changed.** The filter step and the answer step were written again, because the pilot versions read answer fields (the expected filter, the gold answer) during the run.
-- **C.** The vectors of the graph nodes are stored batch by batch, so a restart would not pay for them again. The retrieval code is the study's own.
+- **C.** The vectors of the graph nodes are stored batch by batch, so a restart would not pay for them again. The retrieval code is the study's own. The script calls it once per question, so the stored vectors are read again each time; that took 12.3 of the 58 minutes and is not counted in the seconds per question.
 - **Failed calls.** A global question is repeated only if one of its calls failed for good. This never happened.
 - **Tokens per question.** A-wide also counts the query embedding of its vector search. The node vectors of C count as part of its index.
 - **Holm.** Corrected within each type. The two extra comparisons with A-wide are corrected as a pair of their own.
+
+## Corrections after a review of the report
+
+No score, question, rule or decision changed.
+
+- `full_report.py tables` failed in a checkout without `work/`, because the Holm function was imported from a script that reads files there. The function moved to `scripts/stats.py`.
+- `results.md`: corrected B-local's amount of source text and where its seven extra right answers on type 2 come from, C's 58 minutes, the reports that B-global reads, and the repeat runs of the pilot. Claims about type 2, about reading more text and about the type 1 interval are more careful. New limits: gold lists built from article text, 16 chunks without entities in C, and small true gains that this study would miss.
+- `name_counts.py` with `name_counts.md` was added after the results were known.
+- `bm25_stemmed.py` was added so that the second keyword search can be repeated.
