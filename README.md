@@ -24,16 +24,16 @@ retrieval on Qdrant answered 0.78 [0.67, 0.85] of questions with or without a cr
 reranker. Reranking raised MRR@10 from 0.64 to 0.82 and evidence recall in context from 0.62 to
 0.72, but did not change accuracy. Microsoft GraphRAG local search reached 0.53 [0.42, 0.63], lower
 than reranked vector retrieval (exact McNemar, Holm-corrected, p < 0.001). An ontology-guided
-knowledge graph with source chunks, built with the code of da Cruz et al., reached 0.66 [0.55, 0.76].
-That was no different from the same graph built without an ontology (0.65) or with metadata as typed
-nodes (0.62), and equal to a majority-answer baseline (0.65). Removing the source chunks from the
-graph context lowered accuracy to 0.47 (Holm p = 0.007). Three mechanisms explain the result:
+knowledge graph with source chunks (C), built with the code of da Cruz et al., reached 0.66
+[0.55, 0.76]. That was no different from the same graph built without an ontology (0.65) or with
+metadata as typed nodes (0.62), and equal to a majority-answer baseline (0.65). Removing the source
+chunks from C lowered accuracy to 0.47 (Holm p = 0.007). Three mechanisms explain the result of C:
 - Every question names its outlets and paraphrases each article, so each hop is a direct
   passage lookup.
-- The ontology only typed the extracted entities. Retrieval never used the types, and 97% of the
-  graph context was chunk text.
-- Each chunk was repeated once per linked entity, so the graph context held fewer distinct
-  passages.
+- The ontology only typed the extracted entities. Retrieval never used the types, and 97% of C's
+  context was chunk text.
+- C repeated a chunk once per linked entity, so its context held fewer distinct passages than that
+  of vector retrieval.
 
 Most misses were abstentions when facts were missing, not confident errors. Results come from one run
 on a subset with a sample-learned ontology; in this setting, graph structure did not replace
@@ -102,14 +102,16 @@ links documents differently (②): vector RAG matches chunks one by one; GraphRA
 by name; the ontology KG joins typed entities and keeps chunk nodes for the source text; C + meta
 also stores outlet, date and category as typed nodes. Temporal and outlet-specific questions depend
 on metadata (③), so every pipeline gets the same metadata header on every chunk. Queries, outlets,
-dates and evidence are real; what each pipeline retrieves is drawn by hand.*
+dates and evidence are real; what each pipeline retrieves is drawn by hand. The two columns on the
+right of ② are expectations from before the run, not findings; the results are in section 8.*
 
 ## 2. Scope and system
 
 ![Study pipeline](docs/architecture.svg)
 
-*Figure 2. Study pipeline. The question subset, corpus subset, chunks and gold evidence are fixed
-and hashed before any index is built. Conditions differ only in how the index is built and searched.*
+*Figure 2. Pipeline of the main study. The question subset, corpus subset, chunks and gold evidence
+are fixed and hashed before any index is built. Conditions differ only in how the index is built and
+searched. The follow-up experiment is not shown.*
 
 | Evaluated | Not evaluated |
 |---|---|
@@ -439,7 +441,7 @@ three times. Gold evidence affected: d026#1 in C (m07, m30, m52) and d138#0 in C
 | RQ1 | B and C reach more 2nd/3rd articles than A on inference + comparison | articles with evidence: A 1.50, A+ 1.82, B 0.57, C 1.18 | no (opposite) |
 | RQ1 | B, C within ±0.1 of A+ | B 0.28, C 0.47 vs 0.72 | no |
 | RQ2 | A+ strict 0.55-0.75 | 0.78 | slightly above |
-| RQ2 | no pipeline more than 0.15 below A+ | B -0.25, C-nochunk -0.31, C + meta -0.16, C -0.12 | no |
+| RQ2 | no pipeline more than 0.15 below A+ | B -0.25, C-nochunk -0.30; not more than 0.15: C + meta -0.15, C -0.11 | no (B, C-nochunk) |
 | RQ2 | C + meta best on temporal; B or C best on inference | temporal: A 0.65 best; inference: A+ 0.90 best | no |
 | RQ3 | C-nochunk ≥ 0.2 below C | -0.19 (Holm p 0.007) | direction yes, size just under |
 | RQ3 | C-free and C within 0.1 | 0.65 vs 0.66 | yes |
@@ -459,9 +461,10 @@ test them causally.
 ![Where the graph context goes](docs/fig6_context.svg)
 
 *Figure 6. What the generator received for the answerable questions, as shares of all context
-characters. The C variants spend almost all of the budget on chunk text, but a large part of it
-repeats a chunk already shown (30% of all characters). GraphRAG (B) spends about half on
-entities and community reports.*
+characters. C, C-free and C + meta spend almost all of the budget on chunk text, but a large part of
+it repeats a chunk already shown (30% of all characters for C and C-free, 35% for C + meta).
+C-nochunk has no chunk text. GraphRAG (B) spends about half on graph items such as entities and
+community reports.*
 
 **1. The questions already name the bridge.** All 60 answerable questions name at least one gold
 outlet and 59 name all of them. Each clause paraphrases one article ("the TechCrunch article
@@ -483,12 +486,12 @@ questions. They also score the same (0.66 vs 0.65). Constraining extraction to t
 embedded with the same bge-m3 model as A, and 86% of the chunks in C's context are also in A's
 top 10. A chunk enters the context only as a `chunk -- CONTAINS_ENTITY -- entity` line. The same
 chunk text is therefore repeated for each linked entity: 1.7 of the 5.6 chunk lines per question are
-repeats (31%). C's context held 3.9 distinct chunks against 6.5 for A+. PCST had a gold chunk in
+repeats (30%). C's context held 3.9 distinct chunks against 6.5 for A+. PCST had a gold chunk in
 the subgraph for 98% of questions, but it reached the context for only 75%, against 100% for A+.
 
 **4. Cross-article links are few and generic.** Only 9.8% of C's 16,607 entities occur in two or
 more articles. The most connected ones are category-like or very common: Technology (50 articles),
-Sports (47), United States (42), Google (28), Techcrunch (27). In each context, one entity carries
+Sports (47), United States (42), Google (28), Techcrunch (27). In C's contexts, one entity carries
 about a third of the chunk lines. On inference and comparison questions the context held evidence
 from 1.82 articles on average for A+, 1.18 for C and 0.57 for B.
 
@@ -584,11 +587,12 @@ On MultiHop-RAG questions that name their sources, cross-document RAG was served
 vector retrieval. A reranker improved the ranking but not the answers. GraphRAG local search and the
 ontology-guided knowledge graph answered fewer questions. The learned ontology changed only the
 labels of extracted entities, which retrieval did not use, so the result was the same with or
-without it. The graph pipelines' source-text chunks carried most of their correct answers. Before
-concluding that ontologies do not help cross-document RAG, test them on questions that hide the
-bridge, with retrieval that uses the types. The follow-up near the top did the first part: on 40
-questions that hide the bridge, neither vector nor graph retrieval did well. Retrieval that uses the
-types is still untested.
+without it. C depended on its source-text chunks: without them it lost 18 of its 33 correct answers
+to answerable questions and gained 3. This was not tested for GraphRAG. Before concluding that
+ontologies do not help cross-document RAG, test them on questions that hide the bridge, with
+retrieval that uses the types. The follow-up near the top did the first part: on 40 questions that
+hide the bridge, neither vector nor graph retrieval did well. Retrieval that uses the types is still
+untested.
 
 ## References
 

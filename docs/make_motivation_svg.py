@@ -2,7 +2,8 @@
 
 Queries, outlets, dates, titles and evidence facts are real (MultiHop-RAG, HF revision 71ac0d0).
 Which chunks each pipeline retrieves, and the node / edge types, are drawn by hand to explain the
-mechanisms; they are not experimental results.
+mechanisms; they are not experimental results. The two "expected to" columns are expectations from
+before the run, not findings.
 
 Usage: python3 docs/make_motivation_svg.py
 """
@@ -88,8 +89,10 @@ t(750, 311, "Answer: Sam Bankman-Fried  \u2014  needs all three articles, and to
 
 # ================= 2. how each pipeline connects documents =================
 t(20, 356, "② HOW EACH PIPELINE CONNECTS DOCUMENTS", 12, fill="#555", weight="700")
-for x, s in [(470, "what links the three articles"), (760, "can help when"), (1120, "can fail when")]:
+for x, s in [(470, "what links the three articles"), (760, "expected to help when"), (1120, "expected to fail when")]:
     t(x, 356, s.upper(), 11, fill="#888", weight="700")
+t(760, 340, "Both columns below are expectations from before the run, not findings. The results are in section 8.", 12,
+  fill="#b04a12")
 LANES = [("A / A+", "Vector RAG\n(+ rerank)", "#257de0"), ("B", "GraphRAG", "#7a4fd6"),
          ("C", "Ontology KG\n+ chunk", "#1f9d55"), ("C + meta", "Ontology KG\n+ metadata", "#0b7285")]
 ly = [366, 494, 622, 750]
@@ -177,7 +180,7 @@ ln(340, y + 95, 558, y + 91, color="#0b7285", dash="3 2", arrow=True)
 t(450, y + 112, "publishedBy / publishedOn / inCategory", 10, fill="#0b7285", anchor="middle")
 t(760, y + 40, "the question names outlets or dates; a typed", 11.5)
 t(760, y + 57, "path (Article \u2192 TechCrunch, Article \u2192 date)", 11.5)
-t(760, y + 74, "beats the same facts written as header text", 11.5)
+t(760, y + 74, "could work better than the same header text", 11.5)
 t(1120, y + 40, "metadata nodes add edges that crowd the", 11.5)
 t(1120, y + 57, "subgraph; a question with no outlet or", 11.5)
 t(1120, y + 74, "date gains nothing from them", 11.5)

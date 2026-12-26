@@ -42,8 +42,10 @@ out.append(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" '
 out.append(f'<rect width="{W}" height="{H}" fill="#ffffff"/>')
 out.append('<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
            'orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>')
-t(W / 2, 32, "Study pipeline: fix the subset, index and retrieve per condition, measure evidence, answer, score", 18,
+t(W / 2, 26, "Study pipeline: fix the subset, index and retrieve per condition, measure evidence, answer, score", 18,
   weight="600", anchor="middle")
+t(W / 2, 45, "Main study only (7 conditions, 80 questions). The follow-up experiment is not shown.", 12,
+  fill="#b04a12", anchor="middle")
 for x, s in [(20, "① FIX THE SUBSET (hashed)"), (320, "② INDEX (once per condition, cost logged)"),
              (690, "③ RETRIEVE (per question)"), (1000, "④ EVIDENCE REACHED?")]:
     t(x, 64, s, 11.5, fill="#555", weight="700", style=' letter-spacing="0.4"')
@@ -55,14 +57,14 @@ line([(155, 144), (155, 156)])
 box(20, 158, 270, 68, "Subset (seed 42)", ["80 questions: 20 per type (inference,", "comparison, temporal, null); 150 articles"],
     fill="#e8f1fc", stroke="#257de0")
 line([(155, 226), (155, 238)])
-box(20, 240, 270, 84, "Shared chunker", ["512 tokens, overlap 64 (~680 chunks)",
+box(20, 240, 270, 84, "Shared chunker", ["512 tokens, overlap 64 (813 chunks)",
                                          "every chunk starts with the header",
                                          "[outlet | date | category | title]"], stroke="#191919", sw=2)
 line([(155, 324), (155, 336)])
 box(20, 338, 270, 68, "Gold evidence (automatic)", ["each evidence fact -> chunk(s) that",
                                                     "contain its text; null: no evidence"], fill="#e8f1fc", stroke="#257de0")
-box(20, 422, 270, 84, "Ontology for C", ["(a) authors' learner on 10 sampled", "articles + fixed cleaning rules",
-                                                  "(b) schema.org news types  (c) ours"], fill="#fff4cc", stroke="#d4a600")
+box(20, 422, 270, 84, "Ontology for C", ["learned by the authors' code from 10", "sampled articles, then fixed cleaning rules:",
+                                                  "1,395 classes, 2,264 object properties"], fill="#fff4cc", stroke="#d4a600")
 
 # ---- lanes
 lanes_y = {"A": 76, "A+": 140, "B": 204, "C": 268, "Cf": 350, "Cn": 410, "Cm": 470}
