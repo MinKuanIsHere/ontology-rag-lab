@@ -71,7 +71,7 @@ larger one the same budget would cover less. With 40 questions of each kind, a r
 can be missed.
 
 Tests, costs and all limits are in the
-[full report of the follow-up](studies/when_to_use_graph/formal/results.md).
+[full report of the follow-up](https://github.com/MinKuanIsHere/ontology-rag-lab/blob/main/studies/when_to_use_graph/formal/results.md).
 
 ## 1. Motivation
 
