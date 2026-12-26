@@ -5,11 +5,12 @@
 > here: 80 questions, 150 news articles, one run. License: MIT (code and text); data: ODC-BY.
 
 📄 Report: [web page](https://minkuanishere.github.io/ontology-rag-lab/results/report.html) ([results/report.html](results/report.html))
-🔎 Explorer: [web page](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html) ([results/explorer.html](results/explorer.html)): vector space and knowledge graphs with
-each question's retrieval highlighted, a trace browser for every question × condition, and the
-timeline of the runs.
+🔎 Explorer: [web page](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html) ([results/explorer.html](results/explorer.html)): the path from each question
+to its answer in every condition, the GraphRAG graph and the ontology graph side by side, the vector
+space, a trace browser for every question × condition, and the timeline of the runs.
 
-**Status:** run complete (2026-12-19).
+**Status:** run complete (2026-12-19). **Corrected 2026-12-25:** evidence recall of C, C-free and
+C + meta was 0.014 too low. Accuracy and all conclusions are unchanged (section 10).
 
 ## Abstract
 
@@ -354,10 +355,10 @@ source text, so its evidence recall is 0 by construction.*
 | A | 0.62 | 0.37 [0.26, 0.49] | 0.82 | 0.95 | 0.35 | 0.64 |
 | A+ | 0.72 | 0.43 [0.32, 0.56] | 0.97 | 0.98 | 0.44 | 0.82 |
 | B | 0.28 | 0.03 [0.01, 0.11] | 0.60 | 0.78 | 0.26 | 0.50 |
-| C | 0.46 | 0.20 [0.12, 0.32] | 0.53 | 0.85 | 0.21 | 0.43 |
-| C-free | 0.45 | 0.15 [0.08, 0.26] | 0.58 | 0.83 | 0.24 | 0.47 |
+| C | 0.47 | 0.22 [0.13, 0.34] | 0.53 | 0.85 | 0.21 | 0.43 |
+| C-free | 0.47 | 0.17 [0.09, 0.28] | 0.58 | 0.83 | 0.24 | 0.47 |
 | C-nochunk | 0.00 | 0.00 [0.00, 0.06] | 0.48 | 0.72 | 0.17 | 0.33 |
-| C + meta | 0.40 | 0.13 [0.07, 0.24] | 0.53 | 0.82 | 0.22 | 0.42 |
+| C + meta | 0.42 | 0.15 [0.08, 0.26] | 0.53 | 0.82 | 0.22 | 0.42 |
 
 On "all facts in context" (non-null questions, McNemar, Holm over 6), A+ > B, A+ > C and
 C > C-nochunk at Holm p ≤ 0.002. A vs A+, C vs C-free and C vs C + meta are not significant.
@@ -398,8 +399,8 @@ three times. Gold evidence affected: d026#1 in C (m07, m30, m52) and d138#0 in C
 | RQ | Prediction (section 4.7) | Observed | Held? |
 |---|---|---|---|
 | RQ1 | A+ highest evidence recall (0.6-0.8), A 0.05-0.15 lower | A+ 0.72, A 0.62 | yes |
-| RQ1 | B and C reach more 2nd/3rd articles than A on inference + comparison | articles with evidence: A 1.50, A+ 1.82, B 0.57, C 1.12 | no (opposite) |
-| RQ1 | B, C within ±0.1 of A+ | B 0.28, C 0.46 vs 0.72 | no |
+| RQ1 | B and C reach more 2nd/3rd articles than A on inference + comparison | articles with evidence: A 1.50, A+ 1.82, B 0.57, C 1.18 | no (opposite) |
+| RQ1 | B, C within ±0.1 of A+ | B 0.28, C 0.47 vs 0.72 | no |
 | RQ2 | A+ strict 0.55-0.75 | 0.78 | slightly above |
 | RQ2 | no pipeline more than 0.15 below A+ | B -0.25, C-nochunk -0.31, C + meta -0.16, C -0.12 | no |
 | RQ2 | C + meta best on temporal; B or C best on inference | temporal: A 0.65 best; inference: A+ 0.90 best | no |
@@ -452,7 +453,7 @@ the subgraph for 98% of questions, but it reached the context for only 75%, agai
 more articles. The most connected ones are category-like or very common: Technology (50 articles),
 Sports (47), United States (42), Google (28), Techcrunch (27). In each context, one entity carries
 about a third of the chunk lines. On inference and comparison questions the context held evidence
-from 1.82 articles on average for A+, 1.12 for C and 0.57 for B.
+from 1.82 articles on average for A+, 1.18 for C and 0.57 for B.
 
 **C + meta and B.** The typed Article, Outlet and Date nodes were used as graph nodes, not as
 filters. Each Article node adds an `Article -- hasChunk -- chunk` edge, which is one more way for
@@ -500,6 +501,18 @@ chunks, so "all facts in context" stays below 0.45 for every pipeline.
 - The authors' `format_graph_context` JSON-escapes chunk text (`\u2019`, `\n`). The first
   evidence-in-context check therefore undercounted the C variants (0.19 instead of 0.46). This was
   fixed before any analysis by decoding the escapes; generated answers were not affected.
+- **Correction (2026-12-25, after publishing).** The authors' builder also saves every straight
+  double quote in chunk text as an apostrophe. The check compared text exactly, so one fact of m03
+  and one of m39 counted as "not in context" for C, C-free and C + meta although their text was
+  sent. The check now treats the two characters as the same, for every condition. The stored
+  answers were re-scored; no answer was regenerated. Evidence recall: C 0.456 → 0.469, C-free
+  0.453 → 0.467, C + meta 0.403 → 0.417. All facts in context: C 0.20 → 0.22, C-free 0.15 → 0.17,
+  C + meta 0.13 → 0.15. Articles with evidence on inference and comparison questions: C 1.125 →
+  1.175, C-free 1.175 → 1.225, C + meta 1.050 → 1.100; evidence from two or more articles: C
+  0.350 → 0.400, C-free 0.350 → 0.375, C + meta 0.325 → 0.375. Two Holm p-values on "all facts in
+  context" also moved: A+ vs C 0.0006 → 0.0012 and C vs C-nochunk 0.0020 → 0.0012; neither crosses
+  0.05. One wrong answer of C-free moved from "no fact" to "some facts" in
+  `results/error_causes.json`. Accuracy and the other conditions did not change.
 - Strict and official scoring disagree on 9 of 560 answers. Seven are m03, where "Everton" does
   not equal the gold "Everton Football Club" under strict scoring. That affects every condition
   alike.

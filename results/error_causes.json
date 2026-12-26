@@ -110,7 +110,7 @@
   },
   "C-free": {
     "m02": "abstained, no fact in context",
-    "m03": "wrong answer, no fact in context",
+    "m03": "wrong answer, some facts in context",
     "m15": "abstained, some facts in context",
     "m16": "abstained, no fact in context",
     "m21": "abstained, some facts in context",

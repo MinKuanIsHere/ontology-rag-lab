@@ -15,4 +15,10 @@ assert facts_in_context(escaped, [fact, "not in there"]) == [1, 0]
 plain = "[d001#2] Axel Springer said \u201cAI\u2019s harms\u201d were real"
 assert unescape(plain) == plain
 assert facts_in_context(plain, [fact]) == [1]
+
+# the KG authors' builder saves every straight double quote in chunk text as an apostrophe
+quoted = 'The judge called it "a clear breach" of the rules'
+stored = "(Chunk_7: '" + json.dumps(quoted.replace('"', "'"))[1:-1] + "' -- CONTAINS_ENTITY -- Judge)"
+assert facts_in_context(stored, [quoted, 'The judge called it "a minor breach"']) == [1, 0]
+assert facts_in_context(f"[d001#3] {quoted}", [quoted, quoted.replace('"', "'")]) == [1, 1]
 print("ok")

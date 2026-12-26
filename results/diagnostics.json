@@ -121,16 +121,16 @@
       "articles_with_evidence_mean": 0.575
     },
     "C": {
-      "evidence_from_2plus_articles": 0.35,
-      "articles_with_evidence_mean": 1.125
-    },
-    "C-free": {
-      "evidence_from_2plus_articles": 0.35,
+      "evidence_from_2plus_articles": 0.4,
       "articles_with_evidence_mean": 1.175
     },
+    "C-free": {
+      "evidence_from_2plus_articles": 0.375,
+      "articles_with_evidence_mean": 1.225
+    },
     "C+meta": {
-      "evidence_from_2plus_articles": 0.325,
-      "articles_with_evidence_mean": 1.05
+      "evidence_from_2plus_articles": 0.375,
+      "articles_with_evidence_mean": 1.1
     }
   }
 }

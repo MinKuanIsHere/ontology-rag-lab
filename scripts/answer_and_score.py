@@ -111,8 +111,11 @@ def score_answer(answer_line: str, gold: str, qtype: str) -> dict:
 
 
 def facts_in_context(context: str, facts: list[str]) -> list[int]:
-    ctx_sq = squash(unescape(context))
-    return [int(squash(f) in ctx_sq) for f in facts]
+    """The KG authors' builder saves every " in chunk text as ', so both count as the same character."""
+    def flat(s):
+        return squash(s).replace('"', "'")
+    ctx = flat(unescape(context))
+    return [int(flat(f) in ctx) for f in facts]
 
 
 def evidence_fields(context: str, q: dict) -> dict:

@@ -1,0 +1,58 @@
+:root{--ent:#118a7e;--meta:#8a5cc2;--hot:#118a7e;--gold:#d9560f}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #1b64be;outline-offset:2px}
+button.plain{border:0;background:none;padding:2px 0;cursor:pointer;font-weight:600}
+.cell{border:0;padding:0}
+.act{border:1px solid #b9b9b9;border-radius:6px;background:#fff;padding:4px 10px;cursor:pointer;font-size:12.5px}
+.act:hover{background:var(--panel)}.act:disabled{color:var(--ink2);cursor:default;background:#fff}
+.cardhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.cardhead h3{margin:0}
+.qtext{font-size:16px;margin:2px 0 10px;max-width:1000px}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.strip button{text-align:left;padding:7px 10px;border:1px solid #cfcfcf;border-radius:8px;background:#fff;cursor:pointer;font-size:12.5px;line-height:1.35}
+.strip button b{display:block;font-size:14px}.strip button[aria-pressed=true]{outline:2px solid var(--s1);border-color:var(--s1);background:#f3f8fe}
+.v-ok{color:#0b6b1a}.v-ab{color:#7a5600}.v-no{color:#a32222}
+.legend{margin:4px 0}.legend .sw,.legend .sq{width:14px;height:11px;border:1px solid #999;border-radius:3px;display:inline-block}
+.legend .sw.gold,.legend .sq.gold{border:2.5px solid var(--gold);background:#fff}.legend .sw.out{border-style:dashed}.legend .sw.src{border-style:dotted;background:#f0f0f0}
+.legend .sq{width:11px;border:0;border-radius:2px}.legend .sq.dia{transform:rotate(45deg) scale(.85)}
+.legend .sq.art{height:14px;border:1.4px solid #555;background:#fff}.legend .ln{width:22px;border-top:2.5px solid var(--ent);display:inline-block}.legend .ln.dash{border-top-style:dashed}
+.path{position:relative;isolation:isolate;display:grid;gap:0 34px;margin-top:8px;grid-template-columns:104px minmax(0,1fr) minmax(0,1.25fr) minmax(0,.95fr) minmax(0,1.35fr) 124px;grid-template-areas:"question chunk graph type context answer"}
+.path.entityfirst{grid-template-columns:104px minmax(0,1.2fr) minmax(0,1.05fr) minmax(0,.95fr) minmax(0,1.35fr) 124px;grid-template-areas:"question graph chunk type context answer"}
+.lane{background:var(--panel);border-radius:8px;padding:8px;min-width:0}
+.lane h4{margin:0 0 6px;font-size:13px}.lane p{margin:-4px 0 8px;font-size:11.5px;line-height:1.35;color:var(--ink2)}
+.lane h4,.lane p,.lane .none{position:relative;z-index:2;background:var(--panel)}
+#facts{margin-top:10px}.step{grid-template-columns:110px minmax(0,1fr) 64px 120px}.step>*{overflow-wrap:anywhere}
+.lane .none{font-size:12.5px;color:var(--ink2);border:1px dashed #c4c4c4;border-radius:6px;padding:8px}
+.path svg{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible;pointer-events:none}
+.path svg .ln{fill:none;stroke:#8d8d8d;stroke-width:1.3;opacity:.55}.path svg .ln.off{stroke-dasharray:4 3;opacity:.4}
+.path svg .ln.far{opacity:.22}.path svg .hit{fill:none;stroke:transparent;stroke-width:11;pointer-events:stroke;cursor:pointer}
+.path svg .ln.on{stroke:var(--hot);stroke-width:3;opacity:1}
+.box{position:relative;z-index:2;display:block;width:100%;text-align:left;margin:0 0 7px;padding:5px 7px;border:1px solid #b5b5b5;border-radius:6px;background:#fff;cursor:pointer;font-size:12px;line-height:1.3;overflow-wrap:anywhere}
+.box b{display:block;font-size:12.5px;font-weight:600}.box span{color:var(--ink2);font-size:11.5px}
+.box i{display:inline-block;font-style:normal;font-size:10.5px;border-radius:3px;padding:0 4px;margin:2px 3px 0 0;background:#ececec;color:#333}
+.box i.g{background:#fde0cc;color:#6d2b06}.box i.s{background:#dcefeb;color:#0b4f48}.box i.c{background:#dbe9fb;color:#143f7a}
+.box.out{border-style:dashed}.box.src{border-style:dotted;background:#f3f3f3}.box.gold{border-width:2.5px;border-color:var(--gold)}
+.box.on{box-shadow:0 0 0 3px var(--hot)}.box:hover{background:#f3f8fe}
+html{scroll-padding-bottom:36vh}
+.how{position:sticky;bottom:0;z-index:5;margin-top:12px;padding:12px 14px;border:1px solid #c9c9c9;border-radius:8px;background:#f1f4f8;min-height:60px;max-height:34vh;overflow:auto;box-shadow:0 -3px 10px rgba(0,0,0,.1)}.how:focus{outline:none}
+.how h4{margin:0 0 4px;font-size:13.5px;overflow-wrap:anywhere}.how p{margin:0 0 6px;max-width:900px}
+.how details{margin:4px 0}.how summary{cursor:pointer;font-size:12.5px}.how pre{white-space:pre-wrap;font:12.5px/1.45 system-ui,sans-serif;max-height:260px;overflow:auto;background:#fff;padding:8px;border-radius:6px;margin:4px 0;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;max-height:180px;overflow:auto;padding:3px}
+.chips button{border:1px solid #c4c4c4;border-radius:5px;background:#fff;font-size:12px;padding:2px 7px;cursor:pointer;text-align:left}.chips button:hover{background:#f3f8fe}
+.fact{font-size:12.5px;margin:5px 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.two.one{grid-template-columns:minmax(0,1fr)}
+.gpanel{min-width:0}.gpanel .stage{background:#fafafa;border-radius:8px;margin:6px 0}.gpanel svg{display:block;width:100%}
+.gpanel .gl{stroke:#c3c3c3;stroke-width:1.1}.gpanel .gl.dash{stroke-dasharray:4 3}.gpanel .gl.dots{stroke-dasharray:1.5 3}
+.gpanel .gl.sent{stroke:var(--ent);stroke-width:2.2}.gpanel .gl.on{stroke:#191919;stroke-width:4}
+.gpanel .gh{stroke:transparent;stroke-width:11;cursor:pointer}.gpanel .gn{cursor:pointer}
+.gpanel .gn:focus{outline:none}.gpanel .gn:focus-visible .shape,.gpanel .gn.on .shape{stroke:#191919;stroke-width:3.5}
+.gpanel text{font-size:11px;fill:#666;paint-order:stroke;stroke:#fafafa;stroke-width:3px;pointer-events:none}.gpanel text.sent{fill:#111;font-size:11.5px}
+.gpanel .lead{stroke:#999;stroke-width:.7}.gpanel .how{min-height:52px;margin-top:6px}
+.gpanel .counts{margin:2px 0;font-size:13px}
+#pspace svg{display:block}
+@media(max-width:1000px){
+ .path{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 30px;grid-template-areas:"question question question" "chunk graph type" "context context answer"}
+ .path.entityfirst{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"question question question" "graph chunk type" "context context answer"}
+ .cols,.two{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .step{grid-template-columns:110px minmax(0,1fr) 60px 110px}
+ select{max-width:100%}.bar label{max-width:100%}
+}
