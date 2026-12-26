@@ -58,9 +58,11 @@ def questions_md(qs: list[dict]) -> str:
 
 
 def differences_md(qs: list[dict]) -> str:
-    out = ["# Type 3: where the model sweep differs from the gold lists", "",
-           "The model read each of the 150 articles and named what belongs to each question. Every name that was not on our list was checked in the text.",
-           "`own` marks a name that we found while we checked another one. Generated from `questions.jsonl` by `render.py`."]
+    out = ["# Type 3: names that were checked against the gold lists", "",
+           "Two searches gave the names. In the first, the model read each of the 150 articles and named what belongs to each question (`model`).",
+           "In the second, we read every name that no list held, and searched for well-known members of closed categories (`own`; a few `own` names come from the first check).",
+           "Every name was checked in the text. `add` means gold, `optional` counts neither for nor against an answer, `reject` counts as wrong.",
+           "Generated from `questions.jsonl` by `render.py`."]
     for q in (q for q in qs if q["type"] == "aggregation"):
         m = q["sweeps"]["model"]
         out += ["", f"## {q['id']}", "", q["question"], ""]

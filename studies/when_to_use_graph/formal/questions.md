@@ -50,7 +50,7 @@ According to CNBC, what was the name of the Signal thread used by the FTX employ
 
 According to TechCrunch's Week in Review of October 7, 2023, how much funding had the cybersecurity startup IronNet raised before it shut down?
 
-- Answer: **400 million** (also: 400M)
+- Answer: **400 million** (also: 400M; 400million; 400 mn; 400mn; 400 M)
 - Fact, d032: "The Virginia-based IronNet was founded in 2014 by retired four-star general Keith Alexander and had raised more than $400 million in funding."
 
 ### d861d8c
@@ -64,7 +64,7 @@ According to The Verge, in which Manhattan neighborhood is the restaurant Thai F
 
 According to TechCrunch, how much did Expedia's advertising fees to Google reach in 2019, as its former chief operating officer told the court?
 
-- Answer: **290 million** (also: 290M; 290m)
+- Answer: **290 million** (also: 290M; 290m; 290million; 290 mn; 290mn; 290 M)
 - Fact, d098: "told the court the company’s ad fees increased tenfold from $21 million in 2015 to $290 million in 2019."
 
 ### d3b5690
@@ -85,7 +85,7 @@ According to The Age, roughly how many quality tests did Google say it ran on it
 
 According to The Age, how much did Baidu offer Geoffrey Hinton and his students to join the company in Beijing?
 
-- Answer: **12 million** (also: 12M; 12m)
+- Answer: **12 million** (also: 12M; 12m; 12million; 12 mn; 12mn; 12 M)
 - Fact, d128: "Baidu offered Hinton and his students $US12 million to join the company in Beijing"
 
 ### dc30785
@@ -106,14 +106,14 @@ According to TechCrunch, who will lead the Boston Dynamics AI Institute's resear
 
 According to TechCrunch, how large was the angel round that the Twitter alternative Pebble raised as its first outside funding?
 
-- Answer: **1.1 million** (also: 1.1M; 1.1m)
+- Answer: **1.1 million** (also: 1.1M; 1.1m; 1.1million; 1.1 mn; 1.1mn; 1.1 M)
 - Fact, d063: "a $1.1 million angel round that included investors like former Google VP Bradley Horowitz"
 
 ### d1d57c7
 
 According to Globes, how many shekels did the barriers between Israel and the Gaza Strip cost?
 
-- Answer: **3.5 billion** (also: 3.5bn; 3.5B)
+- Answer: **3.5 billion** (also: 3.5bn; 3.5B; 3.5billion; 3.5 bn; 3.5 B)
 - Fact, d088: "The cost of the barriers was NIS 3.5 billion, mostly for the below-ground section."
 
 ### d775afd
@@ -176,7 +176,7 @@ According to The Roar, to which place in the world rankings did Andy Murray slip
 
 According to Sporting News, roughly how much cap space did the Florida Panthers have available when they were listed as a possible destination for Patrick Kane?
 
-- Answer: **1.7 million** (also: 1.7M)
+- Answer: **1.7 million** (also: 1.7M; 1.7million; 1.7 mn; 1.7mn; 1.7 M)
 - Fact, d113: "The Panthers don't have a ton of cap, but with roughly $1.7 million available, they could make it work."
 
 ### d3c3108
@@ -246,7 +246,7 @@ According to Science News For Students, which leafy green vegetable did Swee Chi
 
 According to CNBC, how much were Converse's sales in the quarter that Nike reported in September 2023?
 
-- Answer: **588 million** (also: 588m; 588M)
+- Answer: **588 million** (also: 588m; 588M; 588million; 588 mn; 588mn; 588 M)
 - Fact, d010: "Sales came in at $588 million, down 9% compared to the year-ago period"
 
 ### d61e612
@@ -338,7 +338,7 @@ Economists led by Jeseo Park at one lender warned of more turbulence in the hous
 
 A defendant lost his bail after he was accused of intimidating a former chief executive by leaking her private diary. What was the largest bonus that chief executive received?
 
-- Answer: **20 million** (also: 20M; 20m)
+- Answer: **20 million** (also: 20M; 20m; 20million; 20 mn; 20mn; 20 M)
 - Hidden: Ellison
 - Clue, d014: "This was revoked in August after he was accused of intimidating Alameda’s former CEO, Caroline Ellison, by leaking her private diary."
 - Fact, d038: "she got a $200,000 salary, even as CEO, and bonuses twice a year, which ranged from $100,000 to $20 million."
@@ -362,7 +362,7 @@ A forward limped down the tunnel with a possible hamstring injury during Jamaica
 
 Alameda bought shares for Sam Bankman-Fried, who moved them to a vehicle called "Emergent Fidelity Technologies" to hide the connection. How much did the business whose shares they were report in net deposits for November 2023?
 
-- Answer: **1.4 billion** (also: 1.4bn; 1.4B)
+- Answer: **1.4 billion** (also: 1.4bn; 1.4B; 1.4billion; 1.4 bn; 1.4 B)
 - Hidden: Robinhood
 - Clue, d038: "Alameda also bought Robinhood shares for Bankman-Fried, who moved them to a vehicle called “Emergent Fidelity Technologies” to avoid association with Alameda."
 - Fact, d120: "It also said customers added about $US1.4 billion in net deposits during the month, and its own stock rose 10.3 per cent."
@@ -590,7 +590,7 @@ Tim Sweeney says that Google paid off three companies that had direct distributi
 
 Google struck a three-year agreement worth about $360 million in January 2020 so that one developer would not open an app store of its own. How much was the developer sold for?
 
-- Answer: **69bn** (also: 69 billion; 69B)
+- Answer: **69bn** (also: 69 billion; 69B; 69billion; 69 bn; 69 B)
 - Hidden: Activision
 - Clue, d090: "Google and Activision Blizzard then entered into a three-year agreement in January 2020, worth approximately $360 million"
 - Fact, d048: "Microsoft has sealed its long-awaited deal for Activision Blizzard, and it's paid $69bn"
@@ -614,7 +614,7 @@ Nick Kyrgios mocked a former tennis champion's criminal past in December 2023. W
 
 Gamers who grew up with the N64 will recall the purchase of the GoldenEye 007 developer for $375m in 2002. How much would the boss of the firm that made the purchase have spent every year on a deal with the iPhone's maker?
 
-- Answer: **15 billion** (also: 15bn; 15B)
+- Answer: **15 billion** (also: 15bn; 15B; 15billion; 15 bn; 15 B)
 - Hidden: Microsoft
 - Clue, d048: "Microsoft's shock purchase of GoldenEye 007 developer Rare for $375m in 2002"
 - Fact, d077: "Microsoft CEO Satya Nadella even said he was willing to spend $15 billion per year to get Bing into Apple’s default search"
@@ -781,7 +781,7 @@ Across all the articles, which video game streamers are named? List all of them.
 - Ninomae Ina'nis
 - Mysta Rias
 
-Optional: NagamiMugi (an independent VTuber who is interviewed (d056))
+Optional: NagamiMugi (an independent VTuber who is interviewed (d056)); Tony the Tiger (a brand figure that appeared as a VTuber (d056)); Drake (a rapper who appeared on a stream (d055))
 
 Quotes:
 
@@ -802,6 +802,9 @@ Across all the articles, which Major League Baseball teams are named? List all o
 - Los Angeles Dodgers
 - Boston Red Sox
 - New York Yankees
+- Toronto Blue Jays
+- Cincinnati Reds
+- St. Louis Cardinals
 
 Quotes:
 
@@ -809,6 +812,8 @@ Quotes:
 - d062: "When the Astros went to play against the Los Angeles Dodgers, the team they had defeated in the 2017 World Series, fans retaliated by throwing inflatable trash cans onto the field."
 - d005: "However, state residents have been known to support Boston-based teams, like the Red Sox (MLB), the Celtics (NBA), the Bruins (NHL), and the Patriots (NFL)."
 - d083: "In a hypothetical MLB matchup between the Yankees and the Red Sox, the Yankees are set as -1.5 favorites on the "run line" (baseball’s point spread)."
+- d042: "Rogers Communications is the country’s largest wireless provider and the owner of a cable television empire, the Toronto Blue Jays baseball team and other media and sports assets."
+- d046: "Cincinnati Reds: The state's MLB allegiances are a bit more split with the St. Louis Cardinals"
 
 ### a49a643
 
@@ -843,8 +848,9 @@ Across all the articles, which models of wireless headphones or earbuds are reco
 - Google Pixel Buds Pro
 - Samsung Galaxy Buds2 Pro
 - Samsung Galaxy Buds2
+- Shokz OpenRun Pro
 
-Optional: AirPods (named as the standard model without a deal (d054))
+Optional: AirPods (named as the standard model without a deal (d054)); Logitech G535 (a wireless gaming headset; not every reader counts it as headphones (d039)); HyperX Cloud Stinger 2 (gaming headphones in the same list; the text does not say if they are wireless (d039)); Beats Studio Buds (the review names them inside the paragraph on another Beats model (d036))
 
 Quotes:
 
@@ -857,6 +863,7 @@ Quotes:
 - d054: "For Samsung owners, the Galaxy Buds2 Pro (9/10, WIRED Recommends) are one of our top earbud picks."
 - d054: "A slightly more affordable version of the above, the Galaxy Buds2 (9/10, WIRED Recommends) are another one of our picks for Android users."
 - d073: "Google’s Pixel Buds Pro $ 117 $ 200 42 % off $ 117 $ 117 $ 200 42 % off Google’s Pixel Buds Pro are the company’s first earbuds to include active noise cancellation."
+- d039: "The Shokz OpenRun Pro is down to $125 for Prime Big Deal Days, which is $25 more than the lowest price we’ve tracked but still $55 below its usual going rate."
 
 ### a6548f0
 
@@ -869,6 +876,8 @@ Across all the articles, which sports trophies or competitions that carry a pers
 - Wilt Chamberlain Trophy
 - Davis Cup
 - Heisman Trophy
+
+Optional: Wills World Cup (named after a sponsor whose name comes from its founder (d097)); Benson & Hedges World Cup (named after a sponsor whose name comes from its founders (d106)); Busch Light Clash (named after a sponsor whose name comes from its founder (d092))
 
 Quotes:
 
@@ -958,7 +967,7 @@ Across all the articles, which companies are described as Chinese or as owned by
 - Baidu
 - ByteDance / TikTok
 
-Optional: CapCut (an app made by ByteDance (d131)); PDD Holdings (parent of Temu); Shein (Chinese-founded)
+Optional: CapCut (an app made by ByteDance (d131)); PDD Holdings (parent of Temu); Shein (Chinese-founded); Epic Games (a US company with a Chinese part owner (d087))
 
 Quotes:
 
@@ -1016,6 +1025,8 @@ Across all the articles, which wars that ended before the year 2000 are named? L
 - Cold War
 - Revolutionary War
 
+Optional: Falklands War (the text names the attack, not the war (d088))
+
 Quotes:
 
 - d078: "Set in a seemingly abandoned bunker that’s been sealed by explosions during World War I, your simple yet difficult task is to find an exit."
@@ -1053,7 +1064,7 @@ Across all the articles, which newspapers are named as having published a report
 - The Times
 - Newsday
 
-Optional: Miami Herald (the text cites a post by its reporter (d033)); iSport (the site of a Czech sports newspaper (d143)); The Athletic (a sports site that belongs to a newspaper (d143)); The Guardian (an outlet of the collection itself); The Independent (an outlet of the collection itself); The Age (an outlet of the collection itself); The Sydney Morning Herald (an outlet of the collection itself)
+Optional: Miami Herald (the text cites a post by its reporter (d033)); iSport (the site of a Czech sports newspaper (d143)); The Athletic (a sports site that belongs to a newspaper (d143)); The Guardian (an outlet of the collection itself); The Independent (an outlet of the collection itself); The Age (an outlet of the collection itself); The Sydney Morning Herald (an outlet of the collection itself); Las Vegas Review-Journal (only in a photo credit (d057)); The Denver Post (only in a photo credit (d122)); The Riverside Press-Enterprise (only in a photo credit (d030)); USA Today (only in a photo credit (d145)); L'Equipe (named only in a list of broadcasters (d040)); Globes (an outlet of the collection itself; it names itself as the paper that did the interview (d088)); Helena World Chronicle (a newspaper publisher that is named for its lawsuit, not for a report (d135))
 
 Quotes:
 
@@ -1075,7 +1086,7 @@ Across all the articles, which cryptocurrencies or crypto tokens are named? List
 - MobileCoin
 - BUSD
 
-Optional: Solana (named as an organisation that uses ChatGPT (d009)); Serum; Sam coins (a nickname for a group of tokens (d038))
+Optional: Solana (named as an organisation that uses ChatGPT (d009)); Serum; Sam coins (a nickname for a group of tokens (d038)); Worldcoin (a project that has a token; the text does not name the token (d107))
 
 Quotes:
 
@@ -1116,7 +1127,7 @@ Across all the articles, what acts, regulations and directives made or proposed 
 - Digital Markets Act
 - Rental/Lending Directive
 
-Optional: Code of Practice on Disinformation (a voluntary code, not an act, regulation or directive (d002))
+Optional: Code of Practice on Disinformation (a voluntary code, not an act, regulation or directive (d002)); Code of Conduct (a planned voluntary code (d002))
 
 Quotes:
 
@@ -1169,7 +1180,7 @@ Across all the articles, which lawyers, prosecutors and judges are named as taki
 - Christian Everdell
 - Lewis Kaplan
 
-Optional: Damian Williams (US attorney; watched from the audience (d025), did not speak at the trial); Cohen & Gresser (law firm, not a person)
+Optional: Damian Williams (US attorney; watched from the audience (d025), did not speak at the trial); Cohen & Gresser (law firm, not a person); Can Sun (a lawyer, but at the trial Can Sun was a witness (d026))
 
 Quotes:
 
@@ -1189,9 +1200,8 @@ Across all the articles, which players are reported as suspended or banned from 
 - Tomas Aviles
 - Reece James
 - Conor Gallagher
-- Draymond Green
 
-Optional: Marc Cucurella (the sentence can be read as a return from suspension (d123)); Michael Ray Richardson (banned decades ago (d067))
+Optional: Marc Cucurella (the sentence can be read as a return from suspension (d123)); Michael Ray Richardson (banned decades ago (d067)); Draymond Green (was gold; the text only hints at a suspension (d114))
 
 Quotes:
 
@@ -1200,7 +1210,6 @@ Quotes:
 - d033: "Defender Tomas Aviles is back from suspension and starts in the three center-back system."
 - d123: "Ben Chilwell remains unavailable for Chelsea and Malo Gusto has been missing with a knee injury, but fellow defender Reece James is available again after suspension, as is Marc Cucurella."
 - d123: "Romeo Lavia and Christopher Nkunku are likely to still be sidelined and Conor Gallagher is banned after receiving two yellow cards against Brighton."
-- d114: "Green (when he isn’t suspended) can still uncork vintage defensive performances, but his offensive game has not aged well as the league trends toward more shooting."
 
 ### aef2195
 
@@ -1232,7 +1241,7 @@ Across all the articles, which companies are reported to have been bought by Mic
 - DeepMind
 - Global Illumination
 
-Optional: Bethesda (said to be owned by Microsoft (d048)); King (came with Activision Blizzard (d048)); DNNresearch (Hinton's company, sold to Google in an auction, not named (d128))
+Optional: Bethesda (said to be owned by Microsoft (d048)); King (came with Activision Blizzard (d048)); DNNresearch (Hinton's company, sold to Google in an auction, not named (d128)); Minecraft (a game; its developer Mojang is on the list (d131))
 
 Quotes:
 
@@ -1255,7 +1264,7 @@ Across all the articles, at which US universities does a person described as a p
 - University of Washington
 - UC Berkeley
 
-Optional: Massachusetts Institute of Technology (a chemist there speaks of himself as a professor (d022); a CSAIL professor (d013)); Columbia University (Louis Brus is based there (d022)); Stanford University (Bankman-Fried's parents); University of California, San Francisco (she is called a director, not a professor (d117)); Albert Einstein College of Medicine (a medical college; not every reader counts it as a university (d117))
+Optional: Massachusetts Institute of Technology (a chemist there speaks of himself as a professor (d022); a CSAIL professor (d013)); Columbia University (Louis Brus is based there (d022)); Stanford University (Bankman-Fried's parents); University of California, San Francisco (she is called a director, not a professor (d117)); Albert Einstein College of Medicine (a medical college; not every reader counts it as a university (d117)); UCLA (the person is called a director, not a professor (d117)); Georgetown University (the person is not called a professor (d107))
 
 Quotes:
 
@@ -1280,6 +1289,8 @@ Across all the articles, which car companies or brands of car come up? List all 
 - Chevrolet
 - Audi
 
+Optional: Mustang (a model; its maker is on the list (d092)); F-150 (a model; its maker is on the list (d092)); Camaro (a model; its maker is on the list (d145)); Camry (a model; its maker is on the list (d145))
+
 Quotes:
 
 - d016: "Shares of Ford and General Motors slipped after the United Auto Workers said it would expand its limited strike to include another facility for each."
@@ -1298,6 +1309,8 @@ Across all the articles, which footballers (soccer) are reported to have taken a
 - Lautaro Martínez
 - Tessa Wullaert
 - Bruno Fernandes
+
+Optional: Yana Daniels (the sentence can be read as a penalty; it describes the shot that led to one (d080))
 
 Quotes:
 
@@ -1333,7 +1346,7 @@ Across all the articles, which American television programmes are named as havin
 - Entertainment Tonight
 - Access Hollywood
 
-Optional: The Mickey Mouse Club (Spears and Timberlake were its cast (d051)); The Pat McAfee Show (a sports talk show); Monday Night Football (a sports broadcast); Carpool Karaoke (a part of a talk show; not every reader counts it as a programme (d047)); Thursday Night Football (a sports broadcast (d043))
+Optional: The Mickey Mouse Club (Spears and Timberlake were its cast (d051)); The Pat McAfee Show (a sports talk show); Monday Night Football (a sports broadcast); Carpool Karaoke (a part of a talk show; not every reader counts it as a programme (d047)); Thursday Night Football (a sports broadcast (d043)); Whose Line Is It Anyway? (named as the show that a performer is known from (d003)); Make Some Noise (a show of a streaming service that had a guest (d003)); Manningcast (a sports broadcast, like Monday Night Football (d020))
 
 Quotes:
 
@@ -1372,7 +1385,7 @@ Across all the articles, which cryptocurrency exchanges, lenders and trading fir
 - Voyager
 - Modulo
 
-Optional: Robinhood (a stock broker that also trades crypto (d038, d120)); Paradigm (an investment firm (d026, d028, d031))
+Optional: Robinhood (a stock broker that also trades crypto (d038, d120)); Paradigm (an investment firm (d026, d028, d031)); Jane Street (a trading firm, not said to trade cryptocurrency (d025)); Moomoo (a trading platform, like Robinhood (d120))
 
 Quotes:
 
@@ -1392,7 +1405,7 @@ Across all the articles, which messaging apps or services are named? List all of
 - Beeper
 - Discord
 
-Optional: Messenger (only in the name of an app in a chart: WhatsApp Messenger (d131)); Snapchat (can be called a messaging app; the text does not say so (d009)); Skype (a call service that also carries messages (d008))
+Optional: Messenger (only in the name of an app in a chart: WhatsApp Messenger (d131)); Snapchat (can be called a messaging app; the text does not say so (d009)); Skype (a call service that also carries messages (d008)); Zoom (a call service that also carries messages, like Skype (d018)); SuperChat (a chat app, but the user writes to a machine (d009))
 
 Quotes:
 
@@ -1428,33 +1441,23 @@ Quotes:
 - d104: "whose interim head coach Biello says his players are on a "mission" to progress."
 - d099: "In March last year Graham Arnold seemed a dead man walking – the Socceroos World Cup qualification campaign was lurching towards failure"
 
-### aae5a41
+### a2f534d
 
-Across all the articles, which market research, analytics or polling organisations are cited for data or for a comment by an analyst? List all of them.
+Across all the articles, which analytics companies are cited for figures on how much an app or a website is used, downloaded or spent on? List all of them.
 
 - data.ai
 - Appfigures
-- Pew Research Center
-- Statista
 - Similarweb
-- Gartner
-- Forrester
 - Apptopia
-- Acumen Research
 
-Optional: LSEG (a supplier of financial data (d010)); Refinitiv (the former name of LSEG (d010)); StreetAccount (a supplier of financial data (d010)); American Psychological Association (a professional society that ran a poll (d130))
+Optional: Semrush (gives a number of searches, not the use of one website (d069)); Statista (was gold; gives the revenue of a games company, not of one app (d048)); Pew Research Center (was gold; a survey on what people feel when they use social media (d035)); StreamElements (comments on viewing numbers but gives no figure (d055))
 
 Quotes:
 
 - d009: "After launching for iOS and Androidin May and July, ChatGPT’s have topped 110 million combined installs and have reached nearly $30 million in consumer spending, according to a market analysis by data.ai."
 - d009: "But revenue growth has now begun to slow, according to new data from market intelligence firm Appfigures — dropping from 30% to 20% in September."
-- d035: "Nearly seven in 10 Gen Zers say they experience anxiety when viewing climate change content on social media, according to a 2021 Pew Research report."
-- d048: "According to Statista, the firm raked in $5.89bn in 2022 from microtransactions, downloadable content and royalties - more than three times the $1.6bn it made from selling the games themselves."
 - d135: "This could have a major impact on publishers’ traffic going forward, as Google today drives nearly 40% of their traffic, according to data from Similarweb."
-- d107: "Altman’s exit “is indeed shocking as he has been the face of” generative AI technology, said Gartner analyst Arun Chandrasekaran."
-- d107: "Forrester analyst Rowan Curran speculated that Altman’s departure, “while sudden,” did not likely reflect deeper business problems."
 - d131: "Data from Apptopia, reported by Bloomberg, noted that consumers were spending"
-- d009: "assuming the rather optimistic prediction from Acumen Research comes true"
 
 ### a975325
 
@@ -1490,6 +1493,8 @@ Across all the articles, which web browsers are named? List all of them.
 - Brave
 - Tor
 
+Optional: Web MIDI Browser (a browser for one purpose (d142)); DuckDuckGo (named here as a search engine; it also has a browser of that name (d077))
+
 Quotes:
 
 - d001: "Later, after a closed session in the courtroom and a break for lunch, Google lawyer John Schmidtlein led Cue through a history of the Google / Apple partnership, and a history of the Safari browser."
@@ -1513,6 +1518,11 @@ Across all the articles, which US federal agencies or departments are named? Lis
 - Food and Drug Administration
 - National Security Agency
 - Federal Reserve
+- DARPA
+- National Institutes of Health
+- US Patent and Trademark Office
+
+Optional: Department of the Treasury (named only in the title of a former secretary; elsewhere the word stands for bonds (d009)); Voice of America (a broadcaster that is part of a federal agency (d118)); US European Command (a military command, not an agency or a department (d149)); US Army (a military service, named only in a rank (d149)); US attorney's office for the Southern District of New York (an office of the Department of Justice, which is on the list (d025))
 
 Quotes:
 
@@ -1523,6 +1533,9 @@ Quotes:
 - d073: "Both offer health and fitness-tracking features powered by Fitbit, allowing you to enjoy special features like FDA-cleared EKGs."
 - d032: "Former NSA director’s startup shutters: IronNet, a once-promising cybersecurity startup founded by a former NSA director, has shuttered and laid off its remaining staff following its collapse."
 - d027: "Even before the Federal Reserve began hiking interest rates to fight inflation last year, pushing mortgage rates to a 23-year high this month, years of surging home prices left some experts warning that the housing market was a massive bubble ready to pop."
+- d013: "Nine years later, he became a program manager at DARPA."
+- d117: "To help make long-acting ART suitable for young children, the National Institutes of Health is supporting research into how to best adapt drugs approved for adults, she noted."
+- d009: "Last month, the company petitioned the USPTO to speed up the process, citing the “myriad infringements and counterfeit apps” beginning to spring into existence."
 
 ### a545bac
 
@@ -1535,7 +1548,7 @@ Across all the articles, which streaming services are named as showing a live sp
 - Paramount+
 - Peacock
 
-Optional: DAZN (shows boxing worldwide (d053, d116); named for Canada in d020); Telemundo Deportes en Vivo (an app of a TV channel (d040)); NBA League Pass (a gift with a bet (d019)); Amazon (called a network; not called a streaming service (d043))
+Optional: DAZN (shows boxing worldwide (d053, d116); named for Canada in d020); Telemundo Deportes en Vivo (an app of a TV channel (d040)); NBA League Pass (a gift with a bet (d019)); Amazon (called a network; not called a streaming service (d043)); BetMGM (a betting app that also streams games (d019))
 
 Quotes:
 
@@ -1598,6 +1611,7 @@ Across all the articles, which grounds outside England are mentioned by name as 
 - BMO Field
 - Independence Park
 - San Siro
+- AAMI Park
 
 Quotes:
 
@@ -1608,6 +1622,7 @@ Quotes:
 - d104: "Shamar Nicholson fired in Jamaica's equaliser 13 minutes after the break but their opponents will seal their place at Copa America if they avoid defeat in the second leg at Ontario's BMO Field on Tuesday."
 - d104: "In a game rearranged for Saturday after heavy rain flooded parts of Kingston's Independence Park on Friday, David capitalised on a skilful turn and cross from Cyle Larin to score his 26th international goal as part of a dominant first half in which his side had four of the five attempts on target."
 - d012: "We lost a game at San Siro [to Sassuolo] that I don’t think we deserved but we conceded two goals from our errors, so we had to win today.”"
+- d099: "Australia starts the road to north America in Melbourne at AAMI Park on Thursday night, before travelling to the Middle East to play Palestine next Wednesday (1.00am AEDT)."
 
 ## Type 4: date or outlet constraint
 
@@ -1651,7 +1666,7 @@ According to TechCrunch, and not other outlets, since what year has Google had i
 
 According to The Age, and not other outlets, at more than how much is OpenAI valued?
 
-- Answer: **80 billion** (also: 80bn; 80B; 123 billion)
+- Answer: **80 billion** (also: 80bn; 80B; 123 billion; 80billion; 80 bn; 80 B; 123billion; 123 bn; 123bn; 123 B; 123B)
 - Fact, d128: "OpenAI is valued at more than $US80 billion ($A123 billion), according to two people familiar with the company’s latest funding round, although Musk and Altman’s partnership didn’t make it."
 - Articles left by the constraint: 6
 - Decoy, d009: "Altogether the VCs have put in just over $300 million at a valuation of $27 billion to $29 billion." (answer: $27 billion to $29 billion)
@@ -1768,7 +1783,7 @@ In articles published between October 10 and October 15, 2023, how many dollars 
 
 According to CBSSports.com, and not other outlets, how many people watched the first Chiefs game that Taylor Swift attended?
 
-- Answer: **24.3 million** (also: 24.3m; 24.3 m; 24.3)
+- Answer: **24.3 million** (also: 24.3m; 24.3 m; 24.3; 24.3million; 24.3 mn; 24.3mn)
 - Fact, d043: "24.3 million people watched the game, making it the No. 1 game last week"
 - Articles left by the constraint: 5
 - Decoy, d067: "The October 1 matchup between the Chiefs and the Jets drew 27 million viewers." (answer: 27 million)
@@ -1786,7 +1801,7 @@ In articles published between December 1 and December 10, 2023, in which month a
 
 According to CNBC, and not other outlets, how large was the hole in Alameda's books that the firm could not repay?
 
-- Answer: **14 billion** (also: 14bn; 14B)
+- Answer: **14 billion** (also: 14bn; 14B; 14billion; 14 bn; 14 B)
 - Fact, d028: "He said they ultimately decided against such a move, because he and Bankman-Fried were aware that Alameda had no way to repay the roughly $14 billion hole in its books."
 - Articles left by the constraint: 4
 - Decoy, d031: "Wang figured that Alameda owed FTX about $11 billion." (answer: 11 billion)

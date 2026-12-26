@@ -1,5 +1,6 @@
 """Tests of the search ranking and the rule checks. Run: python3 -m unittest studies/when_to_use_graph/formal/test_check.py"""
 import copy
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -7,6 +8,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bm25  # noqa: E402
 import check  # noqa: E402
+import pilot  # noqa: E402
+import scoring  # noqa: E402
 
 CHUNKS = [
     {"chunk_id": "a#0", "doc_id": "d1", "text": "The striker limped off in Kingston with an injury"},
@@ -104,6 +107,31 @@ class Constraint(unittest.TestCase):
     def test_articles_left(self):
         self.assertEqual(len(check.articles_left({"outlets": ["A"]}, self.META)), 4)
         self.assertEqual(len(check.articles_left({"outlets": ["A"], "date_from": "2023-10-03"}, self.META)), 2)
+
+
+class QuestionSet(unittest.TestCase):
+    """The answers in questions.jsonl under the scoring rules."""
+
+    def setUp(self):
+        self.qs = pilot.load_jsonl(check.QUESTIONS)
+
+    def test_every_gold_and_optional_name_is_accepted(self):
+        for q in (q for q in self.qs if q["type"] == "aggregation"):
+            names = [i["name"] for i in q["gold_items"] + q["optional_items"]]
+            for mark in ("; ", ", "):
+                r = scoring.score_list(mark.join(names), q["gold_items"], q["optional_items"])
+                self.assertEqual((q["id"], r["precision"], r["recall"], r["list_wrong"]), (q["id"], 1.0, 1.0, []))
+
+    def test_short_spellings_of_millions_and_billions(self):
+        units = {"million": ("million", "mn", "M"), "billion": ("billion", "bn", "B"), "bn": ("billion", "bn", "B")}
+        found = 0
+        for q in (q for q in self.qs if q["type"] != "aggregation"):
+            m = re.fullmatch(r"([\d.]+) ?(million|billion|bn)", q["answer"])
+            for unit in units[m[2]] if m else ():
+                found += 1
+                for line in (f"${m[1]} {unit}", f"${m[1]}{unit}"):
+                    self.assertEqual((q["id"], line, scoring.score_short(line, q["answer"], q["aliases"])), (q["id"], line, 1))
+        self.assertGreater(found, 0)
 
 
 if __name__ == "__main__":

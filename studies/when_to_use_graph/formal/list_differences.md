@@ -1,13 +1,20 @@
-# Type 3: where the model sweep differs from the gold lists
+# Type 3: names that were checked against the gold lists
 
-The model read each of the 150 articles and named what belongs to each question. Every name that was not on our list was checked in the text.
-`own` marks a name that we found while we checked another one. Generated from `questions.jsonl` by `render.py`.
+Two searches gave the names. In the first, the model read each of the 150 articles and named what belongs to each question (`model`).
+In the second, we read every name that no list held, and searched for well-known members of closed categories (`own`; a few `own` names come from the first check).
+Every name was checked in the text. `add` means gold, `optional` counts neither for nor against an answer, `reject` counts as wrong.
+Generated from `questions.jsonl` by `render.py`.
 
 ## a641e41
 
 Across all the articles, which video game streamers are named? List all of them.
 
-No name differs.
+| Name | Articles | Decision | Quote | Reason | Found by |
+|---|---|---|---|---|---|
+| Tony the Tiger | d056 | optional | d056: "Remember the Tony the Tiger VTuber in August of 2022?" | a brand figure that appeared as a VTuber | own |
+| Drake | d055 | optional | d055: "everyone was salivating over Drake and what his livestream appearance signaled" | a rapper who appeared on a stream | own |
+| Snoop Dogg | d055 | reject | d055: "endorsed by celebrities like Snoop Dogg" | not said to stream | own |
+| FaZe Clan | d055 | reject | d055: "FaZe Clan, a gaming lifestyle brand" | an organisation | own |
 
 ## a2895df
 
@@ -18,6 +25,9 @@ Not counted after the pattern search: Giants (NFL) and Rangers (NHL) are other t
 | Name | Articles | Decision | Quote | Reason | Found by |
 |---|---|---|---|---|---|
 | Miami Heat | d014 | reject | d014: "the naming rights for the Miami Heat’s home arena" | a basketball team | model |
+| Toronto Blue Jays | d042 | add | d042: "the Toronto Blue Jays baseball team" | a team of this league | own |
+| Cincinnati Reds | d046 | add | d046: "Cincinnati Reds: The state's MLB allegiances are a bit more split with the St. Louis Cardinals" | a team of this league | own |
+| St. Louis Cardinals | d046 | add | d046: "Cincinnati Reds: The state's MLB allegiances are a bit more split with the St. Louis Cardinals" | a team of this league; the Cardinals of Louisville and Arizona in other articles are not | own |
 
 Items the model missed, kept because of the quote:
 
@@ -33,7 +43,13 @@ No name differs.
 
 Across all the articles, which models of wireless headphones or earbuds are recommended as a deal? List all of them.
 
-No name differs.
+| Name | Articles | Decision | Quote | Reason | Found by |
+|---|---|---|---|---|---|
+| Shokz OpenRun Pro | d039 | add | d039: "The Shokz OpenRun Pro is down to $125 for Prime Big Deal Days" | wireless headphones in a list of deals, like the other items | own |
+| Logitech G535 | d039 | optional | d039: "If you’re looking for a wireless headset, the Logitech G535 is back down to $80" | a wireless gaming headset; not every reader counts it as headphones | own |
+| HyperX Cloud Stinger 2 | d039 | optional | d039: "the HyperX Cloud Stinger 2, is on sale for $36" | gaming headphones in the same list; the text does not say if they are wireless | own |
+| Beats Studio Buds | d036 | optional | d036: "the Studio Buds fit better than most buds" | the review names them inside the paragraph on another Beats model | own |
+| Anker Soundcore Motion + | d039 | reject | d039: "Anker’s Soundcore Motion +" | a speaker | own |
 
 Items the model missed, kept because of the quote:
 
@@ -46,6 +62,13 @@ Across all the articles, which sports trophies or competitions that carry a pers
 | Name | Articles | Decision | Quote | Reason | Found by |
 |---|---|---|---|---|---|
 | Ashes | d147 | reject | d147: "Australia retained the Ashes" | not named after a person | model |
+| Wills World Cup | d097 | optional | d097: "1996 Wills World Cup, against Sri Lanka" | named after a sponsor whose name comes from its founder | own |
+| Benson & Hedges World Cup | d106 | optional | d106: "1992, Match 12, Benson & Hedges World Cup, Brisbane" | named after a sponsor whose name comes from its founders | own |
+| Busch Light Clash | d092 | optional | d092: "NASCAR Cup Series Busch Light Clash" | named after a sponsor whose name comes from its founder | own |
+| Prudential Cup | d097 | reject | d097: "the 1983 Prudential Cup in England" | the sponsor's name is not a person's, as with the Reliance Cup | own |
+| Carabao Cup | d082 | reject | d082: "the quarter-finals of the Carabao Cup" | the sponsor's name is not a person's | own |
+| Qatar Cup | d071 | reject | d071: "the inaugural and prestigious Qatar Cup" | named after a country | own |
+| Commissioner's Trophy | d062 | reject | d062: "The Coomissioner’s Trophy was still legitimate" | named after an office, not a person | own |
 
 Items the model missed, kept because of the quote:
 
@@ -65,6 +88,8 @@ Not counted after the pattern search: ABBA Arena (London, d057), Brighton Homes 
 | Kaseya Center | d014 | reject | d014: "the naming rights for the Miami Heat’s home arena" | the text does not give this name | model |
 | MetLife Stadium | d020 | reject | d020: "MetLife Stadium" | an open-air football stadium | model |
 | FTX arena | d079 | optional | d079: "the Bahamian prime minister was at the FTX arena" | a former name of the arena in Miami; the text does not say where it is | model |
+| Sphere | d057 | reject | d057: "The Sphere does a similar thing" | a concert venue | own |
+| Minute Maid Park | d062 | reject | d062: "center field at Minute Maid Park" | a baseball ground | own |
 
 Items the model missed, kept because of the quote:
 
@@ -98,6 +123,7 @@ Not counted after the pattern search: Kellen Moore coaches the Chargers' offense
 | Jeff Brohm | d017 | reject | d017: "in its first season under coach Jeff Brohm" | coaches Louisville, a college team | model |
 | Kirby Smart | d017 | reject | d017: "coach Kirby Smart and company shouldn't sleep on the Wildcats" | coaches Georgia, a college team | model |
 | Marvin Lewis | d046 | reject | d046: "under Marvin Lewis with seven playoff appearances between 2005-15" | a former coach | model |
+| Kellen Moore | d041 | reject | d041: "will be coaching the Chargers offense on Sunday" | not a head coach | own |
 
 Items the model missed, kept because of the quote:
 
@@ -112,6 +138,16 @@ Not counted after the pattern search: Hololive (d056) closed a Chinese division 
 | Name | Articles | Decision | Quote | Reason | Found by |
 |---|---|---|---|---|---|
 | Apple | d009 | reject | d009: "Apple" | a US company | model |
+| Epic Games | d087 | optional | d087: "Epic is 40 percent owned by Chinese company Tencent" | a US company with a Chinese part owner | own |
+| Oppo | d098 | reject | d098: "Android smartphone makers (like Samsung or Oppo)" | the text does not say where the firm is from | own |
+| OnePlus | d090 | reject | d090: "one agreement it had made with the OEM OnePlus" | the text does not say where the firm is from | own |
+| Hoyoverse | d078 | reject | d078: "Honkai: Star Rail is Hoyoverse’s answer" | the text does not say where the firm is from | own |
+| Anker | d039 | reject | d039: "Google, Samsung and Anker" | the text does not say where the firm is from | own |
+| Hisense | d039 | reject | d039: "The Hisense U6K is one of the more affordable TVs" | the text does not say where the firm is from | own |
+| Ecovacs | d034 | reject | d034: "Ecovacs’ newest flagship robot" | the text does not say where the firm is from | own |
+| Ayaneo | d096 | reject | d096: "handhelds coming out of companies like Ayaneo, ASUS, Ayn, Logitech, Retroid and Razer" | the text does not say where the firm is from; the same holds for Ayn and Retroid | own |
+| Riot Games | d078 | reject | d078: "Developer: Riot Games" | the text does not name an owner | own |
+| Supercell | d132 | reject | d132: "Activision and Riot and Supercell had direct distribution plans" | the text does not name an owner | own |
 
 Items the model missed, kept because of the quote:
 
@@ -127,6 +163,9 @@ Across all the articles, which universities outside the United States employ a p
 | Stanford University | d009 | reject | d009: "New research from Stanford University shows" | in the United States | model |
 | Jon Copley | d006 | reject | d006: "says ocean explorer Jon Copley" | a person; the University of Southampton is on the list | model |
 | Swee Ching Tan | d084 | reject | d084: "He’s a materials scientist at the National University of Singapore" | a person; the university is on the list | model |
+| University of Oxford | d118 | reject | d118: "he was an undergraduate at the University of Oxford" | named for a student | own |
+| CAPRISA | d117 | reject | d117: "Quarraisha Abdool Karim, CAPRISA" | a research centre, not a university | own |
+| Australian Strategic Policy Institute | d148 | reject | d148: "technical specialist at the Australian Strategic Policy Institute" | a think tank | own |
 
 Items the model missed, kept because of the quote:
 
@@ -143,7 +182,12 @@ No name differs.
 
 Across all the articles, which wars that ended before the year 2000 are named? List all of them.
 
-No name differs.
+| Name | Articles | Decision | Quote | Reason | Found by |
+|---|---|---|---|---|---|
+| Falklands War | d088 | optional | d088: "the Argentine surprise attack on Britain's Falkland Islands in 1982" | the text names the attack, not the war | own |
+| Second Lebanon War | d088 | reject | d088: "relates to the Second Lebanon War" | fought in 2006 | own |
+| Attack on Pearl Harbor | d088 | reject | d088: "the Japanese attack on the US naval base at Pearl Harbor in 1941" | an attack inside World War II, which is on the list | own |
+| Holocaust | d118 | reject | d118: "the most terrible massacre since the Holocaust" | not a war | own |
 
 Items the model missed, kept because of the quote:
 
@@ -193,6 +237,16 @@ Across all the articles, which newspapers are named as having published a report
 | Axios | d009 | reject | d009: "Axios" | a news site | model |
 | Futurism | d009 | reject | d009: "Futurism" | a news site | model |
 | TMZ | d051 | reject | d051: "TMZ" | a news site | model |
+| Las Vegas Review-Journal | d057 | optional | d057: "Credit: Las Vegas Review-Journal via AP" | only in a photo credit | own |
+| The Denver Post | d122 | optional | d122: "Denver Post via Getty Images" | only in a photo credit | own |
+| The Riverside Press-Enterprise | d030 | optional | d030: "The Riverside Press-Enterprise via Getty Images" | only in a photo credit | own |
+| USA Today | d145 | optional | d145: "USA Today via Reuters" | only in a photo credit | own |
+| L'Equipe | d040 | optional | d040: "France (L'Equipe Web)" | named only in a list of broadcasters | own |
+| Globes | d088 | optional | d088: "tells "Globes."" | an outlet of the collection itself; it names itself as the paper that did the interview | own |
+| Helena World Chronicle | d135 | optional | d135: "Helena World Chronicle, which owns and publishes two weekly newspapers in Arkansas" | a newspaper publisher that is named for its lawsuit, not for a report | own |
+| Politico | d009 | reject | d009: "which owns Business Insider and Politico" | a news site; no report of it is named | own |
+| The Daily Bugle | d081 | reject | d081: "Being a journalist at The Daily Bugle" | a newspaper in a video game | own |
+| Bhekisisa | d117 | reject | d117: "recently told the South African news outlet Bhekisisa" | a news site | own |
 
 Items the model missed, kept because of the quote:
 
@@ -205,6 +259,7 @@ Across all the articles, which cryptocurrencies or crypto tokens are named? List
 | Name | Articles | Decision | Quote | Reason | Found by |
 |---|---|---|---|---|---|
 | Twitter | d007 | reject | d007: "If he wrote things on Twitter" | a social network | model |
+| Worldcoin | d107 | optional | d107: "a biometric and cryptocurrency project" | a project that has a token; the text does not name the token | own |
 
 ## a8f8b30
 
@@ -230,6 +285,9 @@ Not counted after the pattern search: Acts of the US, the UK, Australia and Chin
 |---|---|---|---|---|---|
 | European Board for Digital Services | d044 | reject | d044: "an advisory body, called the European Board for Digital Services" | a body, not a law | model |
 | Code of Practice on Disinformation | d002 | optional | d002: "voluntary Code of Practice on Disinformation" | a voluntary code, not an act, regulation or directive | own |
+| Code of Conduct | d002 | optional | d002: "transform the Code of Practice into a Code of Conduct" | a planned voluntary code | own |
+| Geneva Convention | d044 | reject | d044: "in line with standards established by the Geneva Convention" | an international treaty | own |
+| WIPO Performances and Phonograms Treaty | d115 | reject | d115: "the WIPO Performances and Phonograms Treaty of 1996" | an international treaty | own |
 
 ## a6c5cd9
 
@@ -266,6 +324,10 @@ Not counted after the pattern search: Josh Naftalis (d026), Christopher LaVigne 
 | John J. Ray III | d007 | reject | d007: "What’s left of FTX is now being led by John J. Ray III" | runs the bankrupt company; no part in the trial | model |
 | Josh Naftalis | d026 | reject | d026: "As former federal prosecutor Josh Naftalis told TechCrunch" | comments from outside the trial | model |
 | Adam Yedidia | d079 | reject | d079: "had testified that he’d asked Bankman-Fried" | a witness, not a lawyer, prosecutor or judge | model |
+| Can Sun | d026 | optional | d026: "FTX’s former general counsel Can Sun" | a lawyer, but at the trial Can Sun was a witness | own |
+| Christopher LaVigne | d007 | reject | d007: "says Christopher LaVigne, a litigation partner" | comments from outside the trial | own |
+| Hermine Wong | d007 | reject | d007: "says Hermine Wong, the former head of policy at Coinbase" | comments from outside the trial | own |
+| Yesha Yadav | d007 | reject | d007: "asks Yesha Yadav, a law professor at Vanderbilt University" | comments from outside the trial | own |
 
 ## a7d2655
 
@@ -278,12 +340,12 @@ Not counted after the pattern search: Mel Tucker (d112) is a coach; Luhnow and H
 | Jeff Luhnow | d062 | reject | d062: "MLB suspended the disgraced GM and the skipper for the 2020 season" | a manager, not a player; 2020 | model |
 | A.J. Hinch | d062 | reject | d062: "MLB suspended the disgraced GM and the skipper for the 2020 season" | a manager, not a player; 2020 | model |
 | Mel Tucker | d112 | reject | d112: "Tucker was promptly suspended before the school fired him" | a coach, not a player | model |
+| Draymond Green | d114 | optional | d114: "Green (when he isn’t suspended) can still uncork vintage defensive performances" | was gold; the text only hints at a suspension | own |
 
 Items the model missed, kept because of the quote:
 
 - Tomas Aviles. d033: "Defender Tomas Aviles is back from suspension and starts in the three center-back system."
 - Reece James. d123: "Ben Chilwell remains unavailable for Chelsea and Malo Gusto has been missing with a knee injury, but fellow defender Reece James is available again after suspension, as is Marc Cucurella."
-- Draymond Green. d114: "Green (when he isn’t suspended) can still uncork vintage defensive performances, but his offensive game has not aged well as the league trends toward more shooting."
 
 ## aef2195
 
@@ -298,6 +360,10 @@ Across all the articles, which companies are reported to have been bought by Mic
 | Name | Articles | Decision | Quote | Reason | Found by |
 |---|---|---|---|---|---|
 | OpenAI | d002 d137 | reject | d128: "Altman and OpenAI had formed a for-profit company under the original nonprofit" | Microsoft invested in it and did not buy it | model |
+| Minecraft | d131 | optional | d131: "Microsoft-owned Minecraft" | a game; its developer Mojang is on the list | own |
+| Fitbit | d073 | reject | d073: "fitness-tracking features powered by Fitbit" | no purchase is reported | own |
+| Android | d063 | reject | d063: "Android co-founder Rich Miner" | no purchase is reported | own |
+| YouTube | d128 | reject | d128: "the cat breakthrough on YouTube" | no purchase is reported | own |
 
 Items the model missed, kept because of the quote:
 
@@ -320,6 +386,12 @@ Across all the articles, at which US universities does a person described as a p
 | Luis Ceze | d108 | reject | d108: "University of Washington computer science professor and OctoML CEO" | a person; the university is on the list | model |
 | University of California, San Francisco | d117 | optional | d117: "director of the University of California, San Francisco Center for AIDS Research" | she is called a director, not a professor | model |
 | Albert Einstein College of Medicine | d117 | optional | d117: "a professor of medicine who now studies complications of HIV at the Albert Einstein College of Medicine" | a medical college; not every reader counts it as a university | model |
+| UCLA | d117 | optional | d117: "co-director of UCLA's Center for HIV Identification" | the person is called a director, not a professor | own |
+| Georgetown University | d107 | optional | d107: "Helen Toner of the Georgetown Center for Security and Emerging Technology" | the person is not called a professor | own |
+| Carnegie Mellon University | d013 | reject | d013: "Raibert founded the lab at Carnegie Mellon University (CMU) in 1980" | a post of the past | own |
+| Olin College | d013 | reject | d013: "transferring from MIT to Olin in 2001" | a post of the past | own |
+| Texas A&M University | d109 | reject | d109: "Texas A&M University" | the author is a doctoral student | own |
+| University of Denver | d085 | reject | d085: "two NCAA team titles with the University of Denver" | named for a student | own |
 
 Items the model missed, kept because of the quote:
 
@@ -337,6 +409,10 @@ Not counted after the pattern search: Jerome Ford (d041) and Simone Ferrari (d02
 | Name | Articles | Decision | Quote | Reason | Found by |
 |---|---|---|---|---|---|
 | Samsung | d087 | reject | d087: "every Samsung Galaxy phone" | a phone maker | model |
+| Mustang | d092 | optional | d092: "in his Ford Mustang" | a model; its maker is on the list | own |
+| F-150 | d092 | optional | d092: "But we sell more F-150s to NASCAR fans" | a model; its maker is on the list | own |
+| Camaro | d145 | optional | d145: "Driving the #1 Chevrolet Camaro" | a model; its maker is on the list | own |
+| Camry | d145 | optional | d145: "#11 Toyota Camry driver" | a model; its maker is on the list | own |
 
 Items the model missed, kept because of the quote:
 
@@ -355,6 +431,8 @@ Not counted after the pattern search: Rugby penalty kickers are not footballers.
 | Giannis Antetokounmpo | d021 | reject | d021: "If you were to bet $50 on Giannis Antetokounmpo to have over 7.5 rebounds" | a basketball player | model |
 | Scott McTominay | d123 | reject | d123: "It's a woeful penalty from Fernandes" | scored twice from open play; Bruno Fernandes took the penalty | model |
 | James Ward-Prowse | d127 | reject | d127: "he hit the post, the rebound fell perfectly for the midfielder" | scored from open play | model |
+| Yana Daniels | d080 | optional | d080: "Stanway handballed Daniels’ 83rd minute spot" | the sentence can be read as a penalty; it describes the shot that led to one | own |
+| Andrew Redmayne | d099 | reject | d099: "Andrew Redmayne – who saved the decisive spot kick" | the goalkeeper; the taker is not named | own |
 
 Items the model missed, kept because of the quote:
 
@@ -364,7 +442,9 @@ Items the model missed, kept because of the quote:
 
 Across all the articles, which footballers (soccer) are reported to have scored two or more goals in one match in autumn 2023? List all of them.
 
-No name differs.
+| Name | Articles | Decision | Quote | Reason | Found by |
+|---|---|---|---|---|---|
+| Hayley Miller | d060 | reject | d060: "captain Hayley Miller (two goals)" | Australian rules football, as with every "two goals" in d060 and d086 | own |
 
 ## a10dc42
 
@@ -375,6 +455,12 @@ Across all the articles, which American television programmes are named as havin
 | Access Hollywood | d047 | add | d047: "she added in an interview with Access Hollywood" | a US programme that interviewed Taylor Swift | model |
 | Carpool Karaoke | d047 | optional | d047: "Perry confirmed the situation on James Corden's Carpool Karaoke" | a part of a talk show; not every reader counts it as a programme | model |
 | Thursday Night Football | d043 | optional | d043: ""Thursday Night Football."" | a sports broadcast | model |
+| Whose Line Is It Anyway? | d003 | optional | d003: "You got Whose Line Is It Anyway?’s Wayne Brady on Make Some Noise this season" | named as the show that a performer is known from | own |
+| Make Some Noise | d003 | optional | d003: "You got Whose Line Is It Anyway?’s Wayne Brady on Make Some Noise this season" | a show of a streaming service that had a guest | own |
+| Manningcast | d020 | optional | d020: "Week 4 also marks the return of the "Manningcast"" | a sports broadcast, like Monday Night Football | own |
+| ABC News | d051 | reject | d051: "in a statement sent by her representative to ABC News" | a news organisation, not a programme | own |
+| The Todd Show in the Morning | d047 | reject | d047: "New York radio's The Todd Show in the Morning" | a radio programme | own |
+| Coronation Street | d064 | reject | d064: "played Gordon Clegg in Coronation Street" | a British programme | own |
 
 ## a4ffc2d
 
@@ -401,6 +487,10 @@ Across all the articles, which cryptocurrency exchanges, lenders and trading fir
 | MobileCoin | d031 | reject | d031: "loss from an exploit in MobileCoin" | a token, not an exchange, lender or trading firm | model |
 | Citibank | d079 | reject | d079: "Misplacing $900 million is a five-alarm fire even for Citibank" | a bank | model |
 | Virgin Atlantic | d133 | reject | d133: "Virgin Atlantic" | an airline | model |
+| Jane Street | d025 | optional | d025: "Jane Street, the high-frequency trading firm" | a trading firm, not said to trade cryptocurrency | own |
+| Moomoo | d120 | optional | d120: "Moomoo market strategist Jessica Amir" | a trading platform, like Robinhood | own |
+| K5 | d068 | reject | d068: "celebrity-connected venture firm K5" | a venture capital firm | own |
+| CoinDesk | d014 | reject | d014: "after CoinDesk published a copy of Alameda’s balance sheet" | a news site | own |
 
 Items the model missed, kept because of the quote:
 
@@ -419,6 +509,8 @@ Across all the articles, which messaging apps or services are named? List all of
 | Instagram Threads | d131 | reject | d131: "Meta’s new app Instagram Threads" | a social network | model |
 | Threads | d131 | reject | d131: "Threads, an Instagram app" | a social network | model |
 | Skype | d008 | optional | d008: "a Skype call between a group of high school students" | a call service that also carries messages | own |
+| Zoom | d018 | optional | d018: "what must have been a hell of a Zoom meeting" | a call service that also carries messages, like Skype | own |
+| SuperChat | d009 | optional | d009: "a new AI chat app called SuperChat" | a chat app, but the user writes to a machine | own |
 
 ## af15a70
 
@@ -429,23 +521,41 @@ Not counted after the pattern search: Club managers; Jon Dahl Tomasson is a form
 | Name | Articles | Decision | Quote | Reason | Found by |
 |---|---|---|---|---|---|
 | Graham Arnold | d099 | add | d099: "In March last year Graham Arnold seemed a dead man walking – the Socceroos World Cup qualification campaign was lurching towards failure" | coach of Australia; missed by the pattern search | model |
+| Frank Farina | d099 | reject | d099: "taking him clear of Frank Farina" | a former coach | own |
+| Guus Hiddink | d099 | reject | d099: "first as an assistant to Farina and then Guus Hiddink" | a former coach | own |
+| Ange Postecoglou | d127 | reject | d127: "Ange Postecoglou’s men were sitting pretty at 1-0 up" | coaches a club | own |
 
-## aae5a41
+## a2f534d
 
-Across all the articles, which market research, analytics or polling organisations are cited for data or for a comment by an analyst? List all of them.
+Across all the articles, which analytics companies are cited for figures on how much an app or a website is used, downloaded or spent on? List all of them.
 
 | Name | Articles | Decision | Quote | Reason | Found by |
 |---|---|---|---|---|---|
-| Acumen Research | d009 | add | d009: "assuming the rather optimistic prediction from Acumen Research comes true" | a market research firm that is cited for data; missed by the pattern search | model |
-| LSEG | d010 | optional | d010: "based on a survey of analysts by LSEG, formerly known as Refinitiv" | a supplier of financial data | model |
-| Refinitiv | d010 | optional | d010: "based on a survey of analysts by LSEG, formerly known as Refinitiv" | the former name of LSEG | model |
-| StreetAccount | d010 | optional | d010: "according to StreetAccount" | a supplier of financial data | model |
-| American Psychological Association | d130 | optional | d130: "In a recent poll from the American Psychological Association" | a professional society that ran a poll | model |
-
-Items the model missed, kept because of the quote:
-
-- Gartner. d107: "Altman’s exit “is indeed shocking as he has been the face of” generative AI technology, said Gartner analyst Arun Chandrasekaran."
-- Forrester. d107: "Forrester analyst Rowan Curran speculated that Altman’s departure, “while sudden,” did not likely reflect deeper business problems."
+| Semrush | d069 | optional | d069: "according to Semrush, a company that provides keyword research and other popular SEO tools" | gives a number of searches, not the use of one website | own |
+| Statista | d048 | optional | d048: "According to Statista, the firm raked in $5.89bn in 2022 from microtransactions, downloadable content and royalties" | was gold; gives the revenue of a games company, not of one app | own |
+| Pew Research Center | d035 | optional | d035: "according to a 2021 Pew Research report" | was gold; a survey on what people feel when they use social media | own |
+| StreamElements | d055 | optional | d055: "says StreamElements’ public relations director Chase" | comments on viewing numbers but gives no figure | own |
+| Acumen Research | d009 | reject | d009: "assuming the rather optimistic prediction from Acumen Research comes true" | was gold; a forecast for a market, outside the narrower question | model |
+| LSEG | d010 | reject | d010: "based on a survey of analysts by LSEG, formerly known as Refinitiv" | was optional; company results, outside the narrower question | model |
+| Refinitiv | d010 | reject | d010: "based on a survey of analysts by LSEG, formerly known as Refinitiv" | was optional; company results, outside the narrower question | model |
+| StreetAccount | d010 | reject | d010: "according to StreetAccount" | was optional; company results, outside the narrower question | model |
+| American Psychological Association | d130 | reject | d130: "In a recent poll from the American Psychological Association" | was optional; a poll on stress, outside the narrower question | model |
+| Gartner | d107 | reject | d107: "said Gartner analyst Arun Chandrasekaran" | was gold; a comment without figures, outside the narrower question | own |
+| Forrester | d107 | reject | d107: "Forrester analyst Rowan Curran" | was gold; a comment without figures, outside the narrower question | own |
+| PitchBook | d137 | reject | d137: "per PitchBook data" | money raised by a startup, outside the narrower question | own |
+| Economist Intelligence Unit | d149 | reject | d149: "analyst at the Economist Intelligence Unit" | a comment on a war, outside the narrower question | own |
+| Bankrate | d035 | reject | d035: "according to a Bankrate survey from July" | a survey on money worries, outside the narrower question | own |
+| Fidelity | d035 | reject | d035: "One Fidelity survey backs this argument" | a survey on saving, outside the narrower question | own |
+| Edelman | d035 | reject | d035: "according to a 2023 Edelman report" | a survey of workers, outside the narrower question | own |
+| Jefferies | d010 | reject | d010: "Jefferies conducted a survey on U.S. consumer spending" | a survey on clothes, outside the narrower question | own |
+| CME Group | d120 | reject | d120: "according to data from CME Group" | data on interest rates, outside the narrower question | own |
+| Institute for the Study of War | d149 | reject | d149: "Analysts at the Institute for the Study of War" | a comment on a war, outside the narrower question | own |
+| Royal United Services Institute | d149 | reject | d149: "defense analyst at the Royal United Services Institute" | a comment on a war, outside the narrower question | own |
+| SlashNext | d009 | reject | d009: "According to a new report by SlashNext" | a count of phishing emails, outside the narrower question | own |
+| Atomico | d137 | reject | d137: "VC firm Atomico’s annual deep dive into the funding landscape in Europe" | a report on funding, outside the narrower question | own |
+| Civic Data | d148 | reject | d148: "Marketing and advisory agency Civic Data has issued a warning to its clients" | a warning on privacy, outside the narrower question | own |
+| WhoScored | d033 | reject | d033: "the second-highest rated player by WhoScored" | ratings of players, outside the narrower question | own |
+| OptaJoe | d127 | reject | d127: "OptaJoe (@OptaJoe)" | football numbers, outside the narrower question | own |
 
 ## a975325
 
@@ -470,6 +580,9 @@ Not counted after the pattern search: "Operation Protective Edge" (d088, d118).
 | Bing Search | d002 | reject | d002: "Bing Search" | a search engine | model |
 | Google Search | d002 | reject | d002: "Google" | a search engine | model |
 | Bing | d009 d077 | reject | d077: "get Bing into Apple’s default search" | a search engine | model |
+| Web MIDI Browser | d142 | optional | d142: "There’s the iOS Web MIDI Browser" | a browser for one purpose | own |
+| DuckDuckGo | d077 | optional | d077: "other search engine companies, like DuckDuckGo, Brave or Microsoft’s Bing" | named here as a search engine; it also has a browser of that name | own |
+| Chrome OS | d087 | reject | d087: "current Android (and Chrome, and Chrome OS) boss Hiroshi Lockheimer" | an operating system | own |
 
 Items the model missed, kept because of the quote:
 
@@ -482,6 +595,19 @@ Across all the articles, which US federal agencies or departments are named? Lis
 | Name | Articles | Decision | Quote | Reason | Found by |
 |---|---|---|---|---|---|
 | 60 Minutes | d018 | reject | d018: "In an interview broadcast yesterday on 60 Minutes" | a television programme | model |
+| DARPA | d013 | add | d013: "he became a program manager at DARPA" | an agency of the Department of Defense | own |
+| National Institutes of Health | d117 | add | d117: "the National Institutes of Health is supporting research" | an agency of the health department | own |
+| US Patent and Trademark Office | d009 | add | d009: "petitioned the USPTO" | an agency of the Department of Commerce | own |
+| Department of the Treasury | d009 | optional | d009: "former U.S. Treasury Secretary Larry Summers" | named only in the title of a former secretary; elsewhere the word stands for bonds | own |
+| Voice of America | d118 | optional | d118: "by the Voice of America" | a broadcaster that is part of a federal agency | own |
+| US European Command | d149 | optional | d149: "former deputy commander of the U.S. European Command" | a military command, not an agency or a department | own |
+| US Army | d149 | optional | d149: "retired Army Lt. Gen. Stephen Twitty" | a military service, named only in a rank | own |
+| US attorney's office for the Southern District of New York | d025 | optional | d025: "U.S. attorney for the Southern District of New York" | an office of the Department of Justice, which is on the list | own |
+| Supreme Court | d019 | reject | d019: "the US Supreme Court made a pivotal decision" | a court | own |
+| Congress | d115 | reject | d115: "The US Congress extended copyright protections" | the legislature | own |
+| House Financial Services Committee | d014 | reject | d014: "a House Financial Services Committee hearing" | a committee of the legislature | own |
+| Social Security | d019 | reject | d019: "Social Security number" | a kind of number; the agency is not named | own |
+| EPA | d128 | reject | d128: "Credit: EPA" | a European photo agency | own |
 
 Items the model missed, kept because of the quote:
 
@@ -498,6 +624,9 @@ Not counted after the pattern search: Optus Sport, OneSoccer and Stan Sport serv
 | Name | Articles | Decision | Quote | Reason | Found by |
 |---|---|---|---|---|---|
 | Amazon | d043 | optional | d043: "games broadcast across all five networks (CBS, NBC, Fox, ESPN and Amazon)" | called a network; not called a streaming service | model |
+| BetMGM | d019 | optional | d019: "is the only one that offers live streaming of NBA games" | a betting app that also streams games | own |
+| CONCACAF Go | d104 | reject | d104: "available to stream via CONCACAF's Go app and YouTube channel" | named for viewers outside the United States, as are YouTube and OneSoccer | own |
+| ESPN2 | d020 | reject | d020: "an alternate broadcast presentation on ESPN2" | a television channel | own |
 
 ## a1b57d9
 
@@ -508,6 +637,7 @@ Not counted after the pattern search: Donald Trump, Bill Clinton and Tony Blair 
 | Name | Articles | Decision | Quote | Reason | Found by |
 |---|---|---|---|---|---|
 | Israel's prime minister | d037 | reject | d037: "Israel’s prime minister declaring “we are at war”" | not named here; Benjamin Netanyahu is on the list | model |
+| Ali Khamenei | d037 | reject | d037: "Iran’s supreme leader, Ayatollah Khamenei" | neither president nor prime minister | own |
 
 Items the model missed, kept because of the quote:
 
@@ -528,7 +658,12 @@ Across all the articles, which grounds outside England are mentioned by name as 
 
 Not counted after the pattern search: English grounds; American football, rugby and cricket grounds.
 
-No name differs.
+| Name | Articles | Decision | Quote | Reason | Found by |
+|---|---|---|---|---|---|
+| AAMI Park | d099 | add | d099: "in Melbourne at AAMI Park on Thursday night" | ground of a World Cup qualifier of Australia | own |
+| OL Stadium | d029 | reject | d029: "Luke McLaughlin at OL Stadium" | the match is rugby (quote from the byline) | own |
+| Stade de France | d052 | reject | d052: "at the Stade de France after the final whistle" | the match is rugby | own |
+| Heritage Bank Stadium | d086 | reject | d086: "Heritage Bank Stadium" | the match is Australian rules football, as at Ikon Park and GMHBA Stadium | own |
 
 Items the model missed, kept because of the quote:
 
