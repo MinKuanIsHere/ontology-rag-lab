@@ -16,9 +16,10 @@ def tokens(s: str) -> list[str]:
 
 
 class Index:
-    def __init__(self, chunks: list[dict]):
+    def __init__(self, chunks: list[dict], tokenize=tokens):
+        self.tokenize = tokenize
         self.ids = [c["chunk_id"] for c in chunks]
-        self.counts = [Counter(tokens(c["text"])) for c in chunks]
+        self.counts = [Counter(tokenize(c["text"])) for c in chunks]
         self.lengths = [sum(c.values()) for c in self.counts]
         self.mean = sum(self.lengths) / len(self.lengths)
         n_docs = Counter(t for c in self.counts for t in c)
@@ -27,7 +28,7 @@ class Index:
     def order(self, query: str) -> list[str]:
         """All chunk ids, best first. Ties keep corpus order."""
         scores = [0.0] * len(self.ids)
-        for t in tokens(query):
+        for t in self.tokenize(query):
             if t in self.idf:
                 for i, c in enumerate(self.counts):
                     if c[t]:
