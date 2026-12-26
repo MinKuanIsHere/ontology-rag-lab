@@ -50,6 +50,7 @@ def tokens_by_question(trace: list[dict], questions: list[dict]) -> dict[tuple[s
     for r in trace:
         if r.get("model_alias") == "embed-b":
             text = r["input"] if isinstance(r["input"], str) else r["input"][0]
+            text = text["content"] if isinstance(text, dict) else text
             if text in by_text:
                 out["B-local", by_text[text]] += pilot.tokens(r)
         elif r.get("qid") in ids and r.get("condition") in ("A", *ORDER):

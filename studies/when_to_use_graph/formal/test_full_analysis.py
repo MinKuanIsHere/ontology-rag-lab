@@ -108,7 +108,7 @@ class Report(unittest.TestCase):
         qs = [{"id": "q1", "question": "Who?"}]
         call = lambda **k: {"prompt_tokens": 10, "completion_tokens": 1, "input": None, **k}  # noqa: E731
         trace = [call(condition="A", qid="q1"), call(condition="A+", qid="q1"), call(condition="A+", qid="p01"),
-                 call(condition="question_checks", qid="q1"), call(model_alias="embed-b", input=["Who?"]),
+                 call(condition="question_checks", qid="q1"), call(model_alias="embed-b", input=[{"role": "user", "content": "Who?"}]),
                  call(model_alias="embed-b", input="Other?")]
         self.assertEqual(dict(fr.tokens_by_question(trace, qs)), {("A", "q1"): 11, ("A+", "q1"): 11, ("B-local", "q1"): 11})
 
