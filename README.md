@@ -2,15 +2,17 @@
 
 > **Personal experiment** by [MinKuanIsHere](https://github.com/MinKuanIsHere). This is not a
 > service and not a validated product. Results hold only for the setup, data and versions described
-> here: 80 questions, 150 news articles, one run. License: MIT (code and text); data: ODC-BY.
+> here: 150 news articles, 80 questions in the main study and 160 new ones in a follow-up experiment,
+> each answered once per method. License: MIT (code and text); data: ODC-BY.
 
 📄 Report: [web page](https://minkuanishere.github.io/ontology-rag-lab/results/report.html) ([results/report.html](results/report.html))
 🔎 Explorer: [web page](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html) ([results/explorer.html](results/explorer.html)): the path from each question
 to its answer in every condition, the GraphRAG graph and the ontology graph side by side, the vector
 space, a trace browser for every question × condition, and the timeline of the runs.
 
-**Status:** run complete (2026-12-19). **Corrected 2026-12-25:** evidence recall of C, C-free and
-C + meta was 0.014 too low. Accuracy and all conclusions are unchanged (section 10).
+**Status:** main study complete (2026-12-19); follow-up experiment complete (2026-12-26).
+**Corrected 2026-12-25:** evidence recall of C, C-free and C + meta in the main study was 0.014 too
+low. Accuracy and all conclusions are unchanged (section 10).
 
 ## Abstract
 
@@ -36,6 +38,40 @@ graph context lowered accuracy to 0.47 (Holm p = 0.007). Three mechanisms explai
 Most misses were abstentions when facts were missing, not confident errors. Results come from one run
 on a subset with a sample-learned ontology; in this setting, graph structure did not replace
 retrieving the right passages.
+
+## Follow-up: which kind of question needs which retrieval?
+
+This is a separate experiment on the same 150 articles, with 160 new questions, 40 of each kind. Its
+numbers cannot be compared with those of the 80 questions in the other sections. The decision rules
+were fixed before any answer was scored.
+
+Vector methods: **A+** (vector search with a reranker), **A+filter** (A+ after a model has read the
+date or outlet limit from the question) and **A-wide** (reads about 240 text chunks in batches, then
+combines its notes). Graph methods: **B-local** (GraphRAG local search, called B in the other
+sections), **B-global** (GraphRAG global search, which reads 330 summaries in batches; its engine,
+prompts and amount of text are the same as A-wide's) and **C** (graph built with an ontology).
+
+| Kind of question, with a shortened example | Correct answers of 40 | Recommendation |
+|---|---|---|
+| **Direct lookup.** "According to The Verge, in which Manhattan neighborhood is the restaurant Thai Food Near Me?" | Vector: A+ 40. Graph: B-local 40, C 37. | Vector retrieval |
+| **Hidden link**: the question describes one article, the answer is in another. "Travis Kelce makes a podcast with his brother. Which team did the brother's side play on December 18, 2023?" | Vector: A+ 6. Graph: B-local 8, C 0. | Vector retrieval by the rule, but no method solved these |
+| **List across all articles.** "Which video game streamers are named?" | Vector: A+ 5, A-wide 29. Graph: B-local 4, B-global 12, C 2. | Not enough evidence; vector retrieval for now |
+| **Limited by date or outlet.** "According to Engadget, and not other outlets, what is the price of the discounted 15-inch MacBook Air?" | Vector: A+ 36, A+filter 39. Graph: B-local 23, C 25. | Vector retrieval |
+
+**What we saw.** No graph method was clearly better than A+ on any kind of question (clearly: at least
+0.20 more accurate, with p < 0.05 after correction for several tests). Hidden links were hardly solved
+by any method: A+ found the described article for 39 of 40 questions, but the sentence with the answer
+for only 6. For lists, B-global was 0.175 more accurate than A+, too much to dismiss and too little to
+be a clear gain, so the rule says "not enough evidence". A-wide was right on more than twice as many
+lists as B-global, but it used about 157,000 tokens per question, about ten times as many as A+.
+
+**Limits.** The experiment covers 150 news articles, one answering model and one run. The ontology
+behind C is weak, so C says little about a good one. A-wide reads about 30% of this collection; in a
+larger one the same budget would cover less. With 40 questions of each kind, a real but moderate gain
+can be missed.
+
+Tests, costs and all limits are in the
+[full report of the follow-up](studies/when_to_use_graph/formal/results.md).
 
 ## 1. Motivation
 
@@ -79,10 +115,10 @@ and hashed before any index is built. Conditions differ only in how the index is
 |---|---|
 | **A**: vector RAG written by us: bge-m3 embeddings in Qdrant v1.20.4, exact cosine search | Approximate (HNSW) search; hybrid BM25 + vector retrieval |
 | **A+**: A with reranking (Qdrant top-20, BGE-Reranker-V2-M3) | Other rerankers; reranking inside B or C |
-| **B**: the official `graphrag` package 3.3.0 [5], local search; only the context it builds is used | GraphRAG global and DRIFT search; prompt auto-tuning |
+| **B**: the official `graphrag` package 3.3.0 [5], local search; only the context it builds is used | GraphRAG global search (only in the follow-up) and DRIFT search; prompt auto-tuning |
 | **C**: the ontology-guided KG code of [6] at commit `a1d324d`, unchanged, with an adapter for models and chunks | Ontologies from a relational database (RIGOR) |
 | **C-free**, **C-nochunk**, **C + meta**: one-change ablations of C, same code | Other ablations |
-| Metadata as a text header on every chunk, for every condition; metadata as typed graph nodes in C + meta only | Metadata filters on the vector store (e.g. Qdrant payload filters driven by parsed queries) |
+| Metadata as a text header on every chunk, for every condition; metadata as typed graph nodes in C + meta only | Metadata filters on the vector store, driven by parsed queries (only in the follow-up) |
 | 80 MultiHop-RAG questions, 150 English news articles | The full benchmark (2,556 questions, 609 articles); other domains and languages |
 | One generator (Qwen4-35B-A3B), one judge (gemma-4-31B-it), one embedding model (bge-m3) | Other models; iterative or agentic retrieval |
 | | HippoRAG [4] and OG-RAG [7]: cited, not run |
@@ -265,7 +301,8 @@ question, latency and tokens, including reasoning tokens. The API key is injecte
 | `src/`, `adapters/` | gateway client and settings; adapters around Microsoft GraphRAG and the authors' KG code |
 | `scripts/` | subset, vector pipeline, ontology recovery and cleaning, answering and scoring, analysis, report |
 | `prompts/`, `docs/` | the shared generator prompt; figures and the scripts that draw Figures 1-2 |
-| `results/` | answers and scores (`raw.jsonl`), statistics, diagnostics, gzipped gateway traces, `report.html`, `explorer.html` |
+| `results/` | main study: answers and scores (`raw.jsonl`), statistics, diagnostics, gzipped gateway traces, `report.html`, `explorer.html` |
+| `studies/when_to_use_graph/` | follow-up: a small pilot, and in `formal/` the 160 questions, scoring rules, answers, tables, report (`results.md`) and run log |
 | `gateway/`, `docker/`, `docker-compose.yml`, `env.sample` | LiteLLM gateway config and trace logger; the five containers; settings template |
 
 **Steps.** All commands run from the repository root, with Docker. First copy `env.sample` to `.env`
@@ -463,7 +500,9 @@ GraphRAG's local search fills its budget with entity descriptions, relationships
 reports, and keeps only a few source units. Most of its misses (31 of 38) were "Insufficient
 information" with facts missing.
 
-**When might an ontology help?** These are hypotheses, not tested here:
+**When might an ontology help?** These are hypotheses, not tested on the 80 questions. The follow-up near
+the top tried hidden links, lists, and a date and outlet filter for vector retrieval, but not an
+ontology whose types are used for retrieval:
 - questions that do not name the source or the bridge entity;
 - retrieval that uses the types and metadata, for example as filters on dates or outlets;
 - a graph context that shows each chunk once, plus its typed relations;
@@ -491,7 +530,7 @@ agree. For A+, 7 of 18 misses still had all facts in context, so the remaining e
 reasoning, not retrieval. The 3,000-token cap holds about 6 chunks, while a question needs 2-5 gold
 chunks, so "all facts in context" stays below 0.45 for every pipeline.
 
-**How to improve** (not tested here):
+**How to improve** (not tested on these questions; the follow-up tried a date and outlet filter):
 - de-duplicate chunk text in C's context;
 - seed C with the reranker's top chunks, then add their graph neighbours;
 - use dates and outlets as retrieval filters;
@@ -547,7 +586,9 @@ ontology-guided knowledge graph answered fewer questions. The learned ontology c
 labels of extracted entities, which retrieval did not use, so the result was the same with or
 without it. The graph pipelines' source-text chunks carried most of their correct answers. Before
 concluding that ontologies do not help cross-document RAG, test them on questions that hide the
-bridge, with retrieval that uses the types.
+bridge, with retrieval that uses the types. The follow-up near the top did the first part: on 40
+questions that hide the bridge, neither vector nor graph retrieval did well. Retrieval that uses the
+types is still untested.
 
 ## References
 

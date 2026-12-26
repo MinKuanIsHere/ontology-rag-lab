@@ -336,8 +336,8 @@ def md_to_html(md, link_fix, figure):
 def readme_sections():
     md = (STUDY / "README.md").read_text(encoding="utf-8")
     title = re.search(r"^# (.*)$", md, re.M).group(1)
-    abstract = re.search(r"## Abstract\n(.*?)\n## ", md, re.S).group(1).strip()
-    body = md[md.index("## 1. Motivation"):]
+    found = re.search(r"## Abstract\n(.*?)\n(?=## )", md, re.S)
+    abstract, body = found.group(1).strip(), md[found.end():]
     body = re.sub(r"## 7\. How to reproduce.*?(?=\n## 8\.)", "", body, flags=re.S)  # README only
     return title, abstract, body
 
@@ -408,9 +408,10 @@ def build_report():
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title>
 <style>{REPORT_CSS}</style></head><body><main>
 <h1>{esc(title)}</h1>
-<div class="meta">{esc(author)} · run 2026-12-19 · report generated {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC<br>{esc(versions)}</div>
+<div class="meta">{esc(author)} · main study 2026-12-19, follow-up 2026-12-26 · report generated {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC<br>{esc(versions)}</div>
 {correction_box(body_html)}<div class="disclaimer">This is a personal experiment. It is not a service and not a validated evaluation product.
-Results apply only to the setup described here: 80 questions, 150 news articles, one run.</div>
+Results apply only to the setup described here: 150 news articles, 80 questions in the main study and 160 new ones in a
+follow-up experiment, each answered once per method.</div>
 <p class="links">Interactive companion: <a href="explorer.html">explorer.html</a>: the path from each question
 to its answer in every condition, the GraphRAG graph and the ontology graph side by side, the vector space,
 a trace browser for every question × condition, and the timeline of the runs.</p>
