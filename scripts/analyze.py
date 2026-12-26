@@ -15,7 +15,7 @@ from pathlib import Path
 
 STUDY = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(STUDY / "scripts"))
-from stats import fmt_p, mcnemar_exact, percentile, wilson  # noqa: E402
+from stats import fmt_p, holm, mcnemar_exact, percentile, wilson  # noqa: E402
 
 EXP = json.loads((STUDY / "experiment.json").read_text(encoding="utf-8"))
 CONDS = [c["id"] for c in EXP["conditions"]]
@@ -40,15 +40,6 @@ def mean(xs):
 def rate(k, n):
     lo, hi = wilson(k, n)
     return {"k": k, "n": n, "rate": k / n if n else None, "ci": [lo, hi]}
-
-
-def holm(ps: list[float]) -> list[float]:
-    order = sorted(range(len(ps)), key=lambda i: ps[i])
-    adj, running = [0.0] * len(ps), 0.0
-    for rank, i in enumerate(order):
-        running = max(running, min(1.0, (len(ps) - rank) * ps[i]))
-        adj[i] = running
-    return adj
 
 
 def main() -> None:

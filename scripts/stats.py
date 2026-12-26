@@ -22,6 +22,16 @@ def mcnemar_exact(b, c):
     return min(1.0, 2 * tail)
 
 
+def holm(ps: list[float]) -> list[float]:
+    """Holm-adjusted p-values, in the order of the input."""
+    order = sorted(range(len(ps)), key=lambda i: ps[i])
+    adj, running = [0.0] * len(ps), 0.0
+    for rank, i in enumerate(order):
+        running = max(running, min(1.0, (len(ps) - rank) * ps[i]))
+        adj[i] = running
+    return adj
+
+
 def percentile(xs, q):
     """Linear-interpolation percentile, q in [0, 100]."""
     if not xs:

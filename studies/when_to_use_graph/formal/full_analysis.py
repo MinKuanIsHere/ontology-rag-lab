@@ -12,8 +12,7 @@ from statistics import median
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import full_common as fc  # noqa: E402
-from scripts.analyze import holm  # noqa: E402
-from scripts.stats import mcnemar_exact, percentile, wilson  # noqa: E402
+from scripts.stats import holm, mcnemar_exact, percentile, wilson  # noqa: E402
 
 GRAPH = ("B-global", "B-local", "C")
 FAMILIES = {"direct_lookup": [("B-local", "A+"), ("C", "A+")], "hidden_link": [("B-local", "A+"), ("C", "A+")],
