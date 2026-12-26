@@ -1,6 +1,6 @@
 # Log: the question set of the full study
 
-This folder holds 160 questions, 40 of each type, with gold answers and scoring rules. No retrieval method has been run on them, and the writer did not see any result of the pilot. The set is not frozen: a person checks a random sample first.
+This folder holds 160 questions, 40 of each type, with gold answers and scoring rules. No retrieval method has been run on them, and the writer did not see any result of the pilot. The set was frozen on 2026-12-26 with SHA-256 `006e8ba0dfc4a3aa4ba3159258e5b827e38a3428c01e45b0095eed28dcd25378` (`questions.sha256`), after a person checked 20 random questions, 5 of each type, and accepted all of them.
 
 ## Files
 
